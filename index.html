@@ -10,7 +10,9 @@
 </head>
 <body>
   <div class="app-shell">
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close menu" hidden></button>
     <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
       <a class="brand" href="#" data-page="home">
         <span class="brand-mark">C<span>.</span></span>
         <span><b>catvers</b><small>typing studio</small></span>
@@ -37,7 +39,7 @@
 
     <main class="main-area">
       <header class="topbar">
-        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
         <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Dashboard</b></div>
         <div class="top-actions">
           <span class="keyboard-status"><i></i> Keyboard ready</span>

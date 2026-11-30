@@ -1,8 +1,12 @@
 const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('[data-page]')], crumb=document.getElementById('crumb');
-function go(page){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+page));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===page));const active=nav.find(n=>n.dataset.page===page);crumb.textContent=active?active.textContent.trim():({lesson:'Lesson 01'}[page]||page);document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+function go(page){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+page));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===page));const active=nav.find(n=>n.dataset.page===page);crumb.textContent=active?active.textContent.trim():({lesson:'Lesson 01'}[page]||page);setSidebar(false);window.scrollTo({top:0,behavior:'smooth'});}
 nav.forEach(n=>n.addEventListener('click',()=>go(n.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+function setSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('sidebarScrim').hidden=!open;document.getElementById('menuBtn').setAttribute('aria-expanded',open?'true':'false');}
+document.getElementById('menuBtn').addEventListener('click',()=>setSidebar(!document.getElementById('sidebar').classList.contains('open')));
+document.getElementById('sidebarClose').addEventListener('click',()=>setSidebar(false));
+document.getElementById('sidebarScrim').addEventListener('click',()=>setSidebar(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
 const toast=document.getElementById('toast');function notify(s){toast.textContent=s;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
 const prompt='asdf jkl; asdf jkl; dad sad lad ask fall flask';
 const practiceInput=document.getElementById('practiceInput');let practiceStart=0,practiceTimer=null;
