@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Typing Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f2ec;
+        --surface: #fffdf7;
+        --surface-2: #eceade;
+        --ink: #1b1d1f;
+        --ink-dim: rgba(27, 29, 31, 0.42);
+        --muted: #71695c;
+        --line: #ddd8ca;
+        --accent: #c2410c;
+        --accent-ink: #fff7ed;
+        --accent-soft: rgba(194, 65, 12, 0.13);
+        --good: #177245;
+        --bad: #cf222e;
+        --bad-soft: rgba(207, 34, 46, 0.14);
+        --key-bg: #edeae0;
+        --key-edge: #cfc9b8;
+        --key-ink: #3c3a34;
+        --shadow: 0 1px 2px rgba(60, 50, 20, 0.06), 0 10px 30px -18px rgba(60, 50, 20, 0.25);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121416;
+          --surface: #1a1d20;
+          --surface-2: #22262a;
+          --ink: #edeae2;
+          --ink-dim: rgba(237, 234, 226, 0.38);
+          --muted: #9b968a;
+          --line: #2e3236;
+          --accent: #fb923c;
+          --accent-ink: #1c1005;
+          --accent-soft: rgba(251, 146, 60, 0.16);
+          --good: #4cc38a;
+          --bad: #ff7b72;
+          --bad-soft: rgba(255, 123, 114, 0.16);
+          --key-bg: #26292d;
+          --key-edge: #3b4045;
+          --key-ink: #c9cdd2;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.45;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .seg {
+        display: inline-flex;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .seg button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      }
+      .seg button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .toolbar .spacer { flex: 1; }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { filter: brightness(1.07); color: var(--accent-ink); }
+      .durations { display: none; }
+      .durations.show { display: inline-flex; }
+      .seg { flex-wrap: wrap; }
+      .seg button { min-height: 44px; }
+
+      /* ---------- Course / Lessons ---------- */
+      .course { display: none; margin-top: 16px; }
+      .course.show { display: block; }
+      .course-head {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 16px 18px;
+      }
+      .course-head-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .course-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+      .course-count { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+      .course-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+      .course-bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+      .course-bar > div { height: 100%; width: 0%; background: var(--good); border-radius: 99px; transition: width .3s ease; }
+      .lesson-detail {
+        margin-top: 12px; background: var(--surface); border: 1px solid var(--accent);
+        border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px;
+      }
+      .lesson-detail .ld-kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+      .lesson-detail h2 { margin: 4px 0 6px; font-size: 21px; line-height: 1.2; }
+      .lesson-detail p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .focus-keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; align-items: center; }
+      .focus-keys .fk-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
+      .fkey {
+        min-width: 36px; height: 36px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center;
+        background: var(--key-bg); border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 8px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px; color: var(--key-ink); text-transform: uppercase;
+      }
+      .goal-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+      .goal-pill { font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 6px 12px; }
+      .goal-pill.done { background: var(--good); color: #fff; }
+      .level { margin-top: 14px; }
+      .level-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px; margin-bottom: 8px; }
+      .level-head .lv-title { font-weight: 800; font-size: 15.5px; }
+      .level-head .lv-title span { color: var(--accent); margin-right: 6px; }
+      .level-head .lv-prog { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+      .level-head .lv-desc { width: 100%; color: var(--muted); font-size: 13px; margin-top: 1px; }
+      .lesson-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .lesson-btn {
+        appearance: none; text-align: left; width: 100%; min-height: 56px; cursor: pointer;
+        display: flex; align-items: center; gap: 11px; padding: 10px 12px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font: inherit;
+        box-shadow: var(--shadow);
+      }
+      .lesson-btn:active { transform: scale(.99); }
+      .lesson-btn .num {
+        flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        background: var(--surface-2); border: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 13px;
+      }
+      .lesson-btn.done .num { background: var(--good); border-color: var(--good); color: #fff; }
+      .lesson-btn.active { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+      .lesson-btn.active .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .lesson-btn .lt { flex: 1; min-width: 0; }
+      .lesson-btn .lt b { display: block; font-size: 14.5px; line-height: 1.25; }
+      .lesson-btn .lt small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lesson-btn .stars { flex: 0 0 auto; font-size: 12px; color: var(--accent); letter-spacing: 1px; white-space: nowrap; }
+      .key.focus-key { box-shadow: inset 0 0 0 2px var(--accent); border-color: var(--accent); }
+      .verdict { display: none; margin: 10px auto 0; max-width: 520px; font-size: 15px; font-weight: 600; line-height: 1.45; }
+      .verdict.show { display: block; }
+      .verdict.pass { color: var(--good); }
+      .verdict.retry { color: var(--muted); }
+      .verdict .vstars { display: block; font-size: 26px; letter-spacing: 4px; color: var(--accent); margin-bottom: 2px; }
+      #nextLessonBtn { display: none; }
+      #nextLessonBtn.show { display: inline-flex; }
+
+      /* ---------- Home & account ---------- */
+      .home-hero { padding: 18px 2px 4px; }
+      .home-hero h1 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 500;
+        font-size: clamp(30px, 7vw, 44px); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 10px;
+      }
+      .home-hero h1 em { color: var(--accent); }
+      .home-hero p { margin: 0; color: var(--muted); font-size: 16px; max-width: 560px; }
+      .home-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+      .home-point { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; }
+      .home-point b { display: block; font-size: 15px; }
+      .home-point span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.4; }
+      .auth-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .auth-card h2 { margin: 0 0 4px; font-size: 19px; }
+      .auth-card .auth-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+      .auth-status {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; margin-bottom: 14px;
+      }
+      .auth-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); flex: 0 0 auto; }
+      .auth-status.on .dot { background: var(--good); }
+      .google-btn {
+        width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 11px;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--key-edge); border-radius: 12px;
+        font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; padding: 10px 16px;
+      }
+      .google-btn:hover { border-color: var(--accent); }
+      .google-btn:focus-visible, .auth-form input:focus-visible, .guest-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .auth-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+      .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .auth-tabs { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 14px; }
+      .auth-tabs button {
+        flex: 1; appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit;
+        font-size: 14.5px; font-weight: 700; padding: 8px 10px; border-radius: 7px; cursor: pointer; min-height: 44px;
+      }
+      .auth-tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+      .auth-form { display: none; }
+      .auth-form.show { display: block; }
+      .auth-form label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 5px; }
+      .auth-form .field { margin-bottom: 12px; }
+      .auth-form input {
+        width: 100%; min-height: 48px; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      }
+      .auth-form .btn, .guest-btn { width: 100%; min-height: 50px; justify-content: center; font-size: 15.5px; }
+      .auth-msg { display: none; margin-top: 12px; font-size: 14px; line-height: 1.5; border-radius: 10px; padding: 10px 12px; }
+      .auth-msg.show { display: block; }
+      .auth-msg.info { background: var(--accent-soft); color: var(--ink); }
+      .auth-msg.err { background: var(--bad-soft); color: var(--ink); }
+      .auth-msg.ok { background: var(--surface-2); color: var(--ink); border: 1px solid var(--good); }
+      .guest-btn {
+        appearance: none; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+        background: transparent; border: 1px dashed var(--key-edge); border-radius: 12px; color: var(--ink);
+        font: inherit; font-weight: 700; cursor: pointer; padding: 10px 16px;
+      }
+      .guest-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .user-chip {
+        display: none; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px 6px 13px; max-width: 100%;
+      }
+      .user-chip.show { display: inline-flex; }
+      .user-chip .uc-mail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+      .user-chip button {
+        appearance: none; border: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700;
+        border-radius: 999px; padding: 5px 11px; cursor: pointer; min-height: 32px; border: 1px solid var(--line);
+      }
+
+      /* ---------- App bar: fullscreen & zoom ---------- */
+      .appbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+      .appbar .abtn {
+        appearance: none; min-height: 44px; display: inline-flex; align-items: center; gap: 7px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+        font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; cursor: pointer; box-shadow: var(--shadow);
+      }
+      .appbar .abtn:hover { border-color: var(--accent); color: var(--accent); }
+      .appbar .abtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .appbar .spacer { flex: 1; }
+      .zoom-group { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+      .zoom-group button {
+        appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; cursor: pointer;
+        min-width: 46px; min-height: 44px; font-size: 19px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .zoom-group button:hover { color: var(--accent); }
+      .zoom-group button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .zoom-group .zval { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: var(--muted); min-width: 48px; text-align: center; }
+      .exit-fs {
+        display: none; position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; z-index: 999;
+        appearance: none; min-height: 46px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink); border: 0; font: inherit; font-size: 14.5px; font-weight: 700;
+        box-shadow: 0 6px 20px rgba(0,0,0,.3); align-items: center; gap: 7px;
+      }
+      .exit-fs.show { display: inline-flex; }
+
+      /* ---------- Learn selection (home) ---------- */
+      .learn-head { font-size: 17px; font-weight: 800; margin: 20px 2px 10px; }
+      .learn-list { display: grid; gap: 10px; }
+      .learn-card {
+        appearance: none; width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+        display: flex; align-items: center; gap: 14px; padding: 16px; min-height: 76px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+      }
+      .learn-card:hover, .learn-card:focus-visible { border-color: var(--accent); outline: none; }
+      .learn-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .learn-card .lc-badge {
+        flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+        background: var(--accent-soft); color: var(--accent); font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 15px;
+      }
+      .learn-card .lc-main { flex: 1; min-width: 0; }
+      .learn-card .lc-main b { display: block; font-size: 16.5px; line-height: 1.25; }
+      .learn-card .lc-main span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; line-height: 1.4; }
+      .learn-card .lc-arrow { flex: 0 0 auto; color: var(--accent); font-size: 20px; font-weight: 700; }
+      .kbd-tip {
+        margin-top: 14px; font-size: 13.5px; color: var(--muted); background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; line-height: 1.5;
+      }
+      .kbd-tip b { color: var(--ink); }
+
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 18px 0 12px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px 12px;
+        box-shadow: var(--shadow);
+      }
+      .stat .label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat .value {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .value small { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+      .progress {
+        height: 5px;
+        background: var(--surface-2);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .progress > div {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 99px;
+        transition: width 0.18s ease;
+      }
+
+      /* ---------- Typing card ---------- */
+      .card {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 26px 28px 22px;
+        cursor: text;
+      }
+      .attribution {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 15px;
+        color: var(--muted);
+        margin: 0 0 10px;
+        min-height: 20px;
+      }
+      .viewport {
+        --lh: 42px;
+        height: calc(var(--lh) * 3);
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      }
+      #textInner {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 24px;
+        line-height: var(--lh);
+        letter-spacing: 0.01em;
+        transition: transform 0.22s ease;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .word { display: inline-block; white-space: nowrap; }
+      .ch { color: var(--ink-dim); border-radius: 3px; }
+      .ch.space { display: inline-block; width: 0.3em; }
+      .ch.ok { color: var(--good); font-weight: 600; }
+      .ch.bad { color: var(--bad); background: var(--bad-soft); font-weight: 600; }
+      .ch.space.bad { background: var(--bad-soft); }
+      .ch.current { position: relative; }
+      .ch.current::before {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: 4px;
+        bottom: 4px;
+        width: 2.5px;
+        border-radius: 2px;
+        background: var(--accent);
+        animation: blink 1.05s steps(1) infinite;
+      }
+      .ch.space.current { background: var(--accent-soft); }
+      .ch.space.current::before { display: none; }
+      @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .ch.current::before { animation: none; }
+        #textInner { transition: none; }
+      }
+
+      .focus-hint {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 55%, transparent);
+        backdrop-filter: blur(2.5px);
+        -webkit-backdrop-filter: blur(2.5px);
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--ink);
+        text-align: center;
+        padding: 16px;
+      }
+      .focus-hint.hidden { display: none; }
+      .caps-warn {
+        display: none;
+        margin-top: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--bad);
+      }
+      .caps-warn.show { display: block; }
+
+      .hint-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+        margin: 16px 2px 0;
+        font-size: 15px;
+        color: var(--muted);
+        min-height: 24px;
+      }
+      .hint-line .next-key {
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 600;
+        font-size: 17px;
+        color: var(--ink);
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 1px 9px;
+      }
+
+      /* ---------- Keyboard ---------- */
+      .keyboard {
+        margin-top: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 14px;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .krow { display: flex; gap: 6px; margin-bottom: 6px; }
+      .krow:last-child { margin-bottom: 0; }
+      .key {
+        flex: 1 1 0;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--key-bg);
+        border: 1px solid var(--key-edge);
+        border-bottom-width: 3px;
+        border-radius: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--key-ink);
+        text-transform: uppercase;
+        transition: background 0.08s ease, transform 0.08s ease, border-color 0.08s ease;
+      }
+      .key.wide { flex-grow: 1.6; font-size: 11.5px; letter-spacing: 0.04em; }
+      .key.xwide { flex-grow: 2.2; font-size: 11.5px; letter-spacing: 0.04em; }
+      .key.space { flex-grow: 6.4; }
+      .key.next {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 600;
+      }
+      .key.pressed { transform: translateY(2px); border-bottom-width: 1px; }
+      .key.hit-good { background: var(--good); border-color: var(--good); color: #fff; }
+      .key.hit-bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+      /* ---------- Results ---------- */
+      .results {
+        display: none;
+        margin-top: 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 24px 28px 26px;
+        text-align: center;
+      }
+      .results.show { display: block; }
+      .results .big-wpm {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 64px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .results .big-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .results .best {
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 600;
+        min-height: 20px;
+      }
+      .results .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 20px 0 22px;
+        text-align: center;
+      }
+      .results .grid .cell .v {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 22px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .results .grid .cell .k {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .results .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .results .actions .btn { min-height: 44px; padding: 10px 22px; font-size: 15px; }
+
+      .shortcuts {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .shortcuts kbd {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: var(--ink);
+      }
+
+      #capture {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        width: 10px;
+        height: 10px;
+        opacity: 0;
+        border: 0;
+        padding: 0;
+        pointer-events: none;
+        font-size: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .wrap { padding: 14px 10px 36px; }
+        .toolbar { gap: 8px; }
+        .toolbar .seg[aria-label="Practice mode"], .seg { max-width: 100%; }
+        .seg button { flex: 1 1 auto; padding: 8px 10px; }
+        .toolbar .spacer { display: none; }
+        .toolbar .btn { flex: 1 1 auto; justify-content: center; min-height: 44px; }
+        .lesson-list { grid-template-columns: 1fr; }
+        .lesson-btn { min-height: 60px; padding: 12px; }
+        .lesson-btn .lt small { white-space: normal; }
+        .course-head, .lesson-detail { padding: 14px; border-radius: 14px; }
+        .home-points { grid-template-columns: 1fr; }
+        .auth-card { padding: 16px 14px; border-radius: 14px; }
+        .home-hero { padding-top: 8px; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .stat .value { font-size: 25px; }
+        .card { padding: 18px 16px 16px; }
+        .viewport { --lh: 36px; }
+        #textInner { font-size: 20px; }
+        .keyboard { padding: 9px; }
+        .krow { gap: 4px; margin-bottom: 4px; }
+        .key { height: 42px; font-size: 12.5px; border-radius: 6px; }
+        .key.wide, .key.xwide { font-size: 9.5px; }
+        .results { padding: 20px 16px 22px; }
+        .results .grid { grid-template-columns: repeat(2, 1fr); }
+        .results .big-wpm { font-size: 52px; }
+        .seg button { padding: 6px 10px; font-size: 13.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <button type="button" class="exit-fs" id="exitFsBtn" aria-label="Exit fullscreen">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v4a1 1 0 0 1-1 1H3"/><path d="M21 8h-4a1 1 0 0 1-1-1V3"/><path d="M3 16h4a1 1 0 0 1 1 1v4"/><path d="M16 21v-4a1 1 0 0 1 1-1h4"/></svg>
+      Exit fullscreen
+    </button>
+    <main class="wrap" id="wrapEl">
+      <!-- App bar: fullscreen + zoom, visible on every screen -->
+      <div class="appbar">
+        <button type="button" class="abtn" id="fsBtn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <span id="fsBtnLabel">Fullscreen</span>
+        </button>
+        <div class="spacer"></div>
+        <div class="zoom-group" role="group" aria-label="Zoom controls">
+          <button type="button" id="zoomOutBtn" aria-label="Zoom out">−</button>
+          <span class="zval" id="zoomVal">100%</span>
+          <button type="button" id="zoomInBtn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <!-- ============ HOME SCREEN ============ -->
+      <div id="homeView">
+        <div class="home-hero">
+          <h1>Learn typing the proper way, <em>lesson by lesson.</em></h1>
+          <p>A full typing course on your phone — connect any Bluetooth or USB keyboard and practice. No app to install, no desktop software needed.</p>
+        </div>
+
+        <div class="home-points">
+          <div class="home-point"><b>6 levels · 27 lessons</b><span>Home row to full speed, in the same order as Typing Master.</span></div>
+          <div class="home-point"><b>Live WPM &amp; accuracy</b><span>Every lesson has a goal. Beat it to earn up to 3 stars.</span></div>
+          <div class="home-point"><b>Made for mobile</b><span>Big tap targets, on-screen keyboard guide and finger hints.</span></div>
+        </div>
+
+        <div class="learn-head" id="learnHead">What do you want to learn?</div>
+        <div class="learn-list" role="list" aria-labelledby="learnHead">
+          <button type="button" class="learn-card" data-enter="lessons">
+            <span class="lc-badge">L1–6</span>
+            <span class="lc-main"><b>Full Typing Course</b><span>Start at Level 1 — home row basics — and climb to capitals, numbers and speed.</span></span>
+            <span class="lc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="learn-card" data-enter="sentences">
+            <span class="lc-badge">Aa</span>
+            <span class="lc-main"><b>Free Practice</b><span>Sentences, word practice and finger drills — jump in anywhere, no order.</span></span>
+            <span class="lc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="learn-card" data-enter="timed">
+            <span class="lc-badge">30s</span>
+            <span class="lc-main"><b>Speed Test</b><span>Timed tests of 15, 30 or 60 seconds. How fast are your fingers today?</span></span>
+            <span class="lc-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p class="kbd-tip"><b>Keyboard tip:</b> pair your keyboard with the phone first (Bluetooth settings, or an OTG cable for USB), then tap a course above and just start typing.</p>
+
+        <!-- Account -->
+        <section class="auth-card" aria-label="Your account" style="margin-top:16px;">
+          <h2>Your account</h2>
+          <p class="auth-sub">Log in or create an ID to keep your lesson progress and best scores together.</p>
+          <div class="auth-status" id="authStatus"><span class="dot"></span><span id="authStatusText">Accounts not connected yet</span></div>
+
+          <button type="button" class="google-btn" id="googleBtn">
+            <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            Continue with Google
+          </button>
+
+          <div class="auth-divider">OR WITH EMAIL</div>
+
+          <div class="auth-tabs" role="group" aria-label="Login or create account">
+            <button type="button" data-authtab="login" aria-pressed="true">Login</button>
+            <button type="button" data-authtab="signup" aria-pressed="false">Create ID</button>
+          </div>
+
+          <form class="auth-form show" id="loginForm" autocomplete="on">
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required />
+            </div>
+            <button type="submit" class="btn primary">Log in</button>
+          </form>
+
+          <form class="auth-form" id="signupForm" autocomplete="on">
+            <div class="field">
+              <label for="signupName">Your name</label>
+              <input id="signupName" type="text" autocomplete="name" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="signupPass">Create a password</label>
+              <input id="signupPass" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+            </div>
+            <button type="submit" class="btn primary">Create my ID</button>
+          </form>
+
+          <div class="auth-msg" id="authMsg" role="status"></div>
+
+          <button type="button" class="guest-btn" id="guestBtn">Continue without an account — start practicing →</button>
+        </section>
+      </div>
+
+      <!-- ============ PRACTICE SCREEN ============ -->
+      <div id="appView" hidden>
+      <!-- Mode + actions -->
+      <div class="toolbar">
+        <button type="button" class="btn" id="homeBtn" aria-label="Back to home screen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          Home
+        </button>
+        <span class="user-chip" id="userChip"><span class="uc-mail" id="userMail"></span><button type="button" id="logoutBtn">Log out</button></span>
+        <div class="seg" role="group" aria-label="Practice mode">
+          <button type="button" data-mode="lessons" aria-pressed="true">Lessons</button>
+          <button type="button" data-mode="sentences" aria-pressed="false">Sentences</button>
+          <button type="button" data-mode="words" aria-pressed="false">Words</button>
+          <button type="button" data-mode="drills" aria-pressed="false">Drills</button>
+          <button type="button" data-mode="timed" aria-pressed="false">Timed test</button>
+        </div>
+        <div class="seg durations" id="durations" role="group" aria-label="Test length">
+          <button type="button" data-dur="15" aria-pressed="false">15s</button>
+          <button type="button" data-dur="30" aria-pressed="true">30s</button>
+          <button type="button" data-dur="60" aria-pressed="false">60s</button>
+        </div>
+        <div class="spacer"></div>
+        <button type="button" class="btn" id="soundBtn" aria-pressed="true">Sound: On</button>
+        <button type="button" class="btn" id="newBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          New text
+        </button>
+      </div>
+
+      <!-- Lessons course -->
+      <section class="course show" id="coursePanel" aria-label="Typing course">
+        <div class="course-head">
+          <div class="course-head-top">
+            <div class="course-title">Typing Course — Beginner to Speed</div>
+            <div class="course-count" id="courseCount">0 / 27 done</div>
+          </div>
+          <div class="course-sub">Follow the levels in order, just like Typing Master. Finish a lesson at its goal speed &amp; accuracy to earn stars and mark it complete. Tap any lesson to start it below.</div>
+          <div class="course-bar" aria-hidden="true"><div id="courseBar"></div></div>
+        </div>
+        <div class="lesson-detail" id="lessonDetail"></div>
+        <div id="levelList"></div>
+      </section>
+
+      <!-- Live stats -->
+      <div class="stats" aria-live="off">
+        <div class="stat"><div class="label">Speed</div><div class="value"><span id="stWpm">0</span><small> wpm</small></div></div>
+        <div class="stat"><div class="label">Accuracy</div><div class="value"><span id="stAcc">100</span><small> %</small></div></div>
+        <div class="stat"><div class="label">Time</div><div class="value" id="stTime">0:00</div></div>
+        <div class="stat"><div class="label">Characters</div><div class="value"><span id="stChars">0</span><small> / <span id="stTotal">0</span></small></div></div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+      <!-- Typing area -->
+      <section class="card" id="typeCard" aria-label="Typing area">
+        <p class="attribution" id="attribution"></p>
+        <div class="viewport">
+          <div id="textInner" class="mono"></div>
+        </div>
+        <div class="focus-hint" id="focusHint">Click here, then just start typing</div>
+        <p class="caps-warn" id="capsWarn">Caps Lock is on</p>
+      </section>
+
+      <p class="hint-line" id="hintLine"></p>
+
+      <!-- On-screen keyboard -->
+      <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+
+      <!-- Results -->
+      <section class="results" id="results" aria-label="Your result">
+        <div class="big-wpm" id="rWpm">0</div>
+        <div class="big-label">Words per minute</div>
+        <div class="best" id="rBest"></div>
+        <div class="verdict" id="rVerdict"></div>
+        <div class="grid">
+          <div class="cell"><div class="v" id="rAcc">0%</div><div class="k">Accuracy</div></div>
+          <div class="cell"><div class="v" id="rCorrect">0</div><div class="k">Correct chars</div></div>
+          <div class="cell"><div class="v" id="rErrors">0</div><div class="k">Mistakes</div></div>
+          <div class="cell"><div class="v" id="rTime">0s</div><div class="k">Time taken</div></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="nextBtn">Next text</button>
+          <button type="button" class="btn primary" id="nextLessonBtn">Next lesson →</button>
+          <button type="button" class="btn" id="retryBtn">Retry this text</button>
+        </div>
+      </section>
+
+      <p class="shortcuts">Correct key turns <b style="color:var(--good)">green</b> · Wrong key turns <b style="color:var(--bad)">red</b> and vibrates — type the correct key to move on, no skipping &nbsp;·&nbsp; <kbd>Tab</kbd> restart &nbsp;·&nbsp; <kbd>Enter</kbd> next after finishing</p>
+
+      <input id="capture" type="text" tabindex="-1" aria-hidden="true" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+      </div><!-- /appView -->
+    </main>
+
+    <!-- Supabase Auth library (classic build). Used only when SUPABASE_CONFIG below is filled in. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+      "use strict";
+
+      /* ---------------- Content ---------------- */
+      var SENTENCES = [
+        { text: "The quick brown fox jumps over the lazy dog.", by: "The classic pangram — it uses every letter of the alphabet" },
+        { text: "To be, or not to be, that is the question.", by: "William Shakespeare" },
+        { text: "Be yourself; everyone else is already taken.", by: "Oscar Wilde" },
+        { text: "I think, therefore I am.", by: "René Descartes" },
+        { text: "The only thing we have to fear is fear itself.", by: "Franklin D. Roosevelt" },
+        { text: "That which does not kill us makes us stronger.", by: "Friedrich Nietzsche" },
+        { text: "In the middle of difficulty lies opportunity.", by: "Attributed to Albert Einstein" },
+        { text: "It always seems impossible until it is done.", by: "Attributed to Nelson Mandela" },
+        { text: "Stay hungry, stay foolish.", by: "Steve Jobs" },
+        { text: "Simplicity is the ultimate sophistication.", by: "Attributed to Leonardo da Vinci" },
+        { text: "Practice makes a person perfect, so keep typing a little every day and your fingers will soon fly over the keys.", by: "A practice sentence" },
+        { text: "Reading good books opens the mind, and writing your own words helps you understand the world a little better.", by: "A practice sentence" },
+        { text: "The monsoon rain arrived in the evening, and the whole village smelled of wet earth and fresh green leaves.", by: "A practice sentence" },
+        { text: "A good student asks questions, takes clear notes, and revises the lesson once more before going to sleep.", by: "A practice sentence" },
+        { text: "Hard work done quietly every single day beats a big effort made only once in a while.", by: "A practice sentence" },
+        { text: "Keep your eyes on the screen, rest your fingers on the home row, and let the words come to you.", by: "A practice sentence" }
+      ];
+
+      var WORD_LIST = ("the of and a to in is you that it he was for on are as with his they I at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run").split(" ");
+
+      var DRILLS = [
+        "asdf jkl; asdf jkl; fdsa ;lkj fdsa ;lkj asdf jkl;",
+        "fff jjj ddd kkk sss lll aaa ;;; fff jjj ddd kkk",
+        "fj fj dk dk sl sl a; a; jf jf kd kd ls ls ;a ;a",
+        "fall fall jall jall lass lass dall dall asks asks",
+        "the the and and for for are are but but not not you you",
+        "123 456 789 098 765 432 111 222 333 444 555 666",
+        "dad dad sad sad lad lad glad glad flag flag flask flask",
+        "type type fast fast slow slow grow grow flow flow keys keys"
+      ];
+
+      /* ---------------- Course: levels & lessons ---------------- */
+      var COURSE = [
+        { level: "Level 1", name: "Home Row Basics", desc: "Rest your fingers on A S D F · J K L ; — every typist starts here.", lessons: [
+          { title: "F & J — Index fingers", focus: ["f","j"], tip: "Feel the small bumps on F and J. Left index on F, right index on J. Keep returning to them.", goalWpm: 8, goalAcc: 90, text: "fff jjj fjf jfj jff jjf fj fj jf jf fff jjj fjf jfj ff jj fj fj" },
+          { title: "D & K — Middle fingers", focus: ["d","k","f","j"], tip: "Add your middle fingers: D (left) and K (right). Move only the finger that types.", goalWpm: 9, goalAcc: 90, text: "ddd kkk dk dk kd kd fdf jkj df df kj kj ddd kkk fdk jkd dkf kjd" },
+          { title: "S & L — Ring fingers", focus: ["s","l","d","k"], tip: "Ring fingers reach S and L. Keep your wrists relaxed and fingers curved.", goalWpm: 10, goalAcc: 90, text: "sss lll sl sl ls ls dsk kls sld lks ss ll sk sk ls ls sss lll dsl ksd" },
+          { title: "A & ; — Pinky fingers", focus: ["a",";","s","l"], tip: "Your pinkies finish the home row: A on the left, ; on the right. Slow and correct beats fast.", goalWpm: 10, goalAcc: 91, text: "aaa ;;; a; a; ;a ;a asa ;l; asdf jkl; a; ;a as as la la aaa ;;; fdsa ;lkj" },
+          { title: "G & H + Home-row words", focus: ["g","h"], tip: "Index fingers stretch one key inward for G and H, then come home. Now make real words!", goalWpm: 12, goalAcc: 91, text: "ggg hhh gh gh hg hg fall fall lass lass glad glad dash dash half half flag flag salad salad" }
+        ]},
+        { level: "Level 2", name: "Top Row", desc: "Reach up from home row — and always come back home.", lessons: [
+          { title: "E & I — Reach up", focus: ["e","i"], tip: "Left middle finger up to E, right middle finger up to I. Return to D and K after each press.", goalWpm: 11, goalAcc: 91, text: "eee iii ei ei ie ie ded kik fed jik eee iii die die lie lie side side like like" },
+          { title: "R & U — Index reach up", focus: ["r","u"], tip: "Index fingers stretch up: R (left) and U (right). Feel F and J again on the way back.", goalWpm: 12, goalAcc: 91, text: "rrr uuu ru ru ur ur frf juj rur uru fur fur rug rug sure sure rule rule fire fire" },
+          { title: "T & Y — The wide stretch", focus: ["t","y"], tip: "T and Y are the farthest top-row keys for your index fingers. Stretch, type, come home.", goalWpm: 12, goalAcc: 92, text: "ttt yyy ty ty yt yt ftf jyj try try yet yet duty duty city city ty ty yt yt ttt yyy" },
+          { title: "W O Q P — Top-row edges", focus: ["w","o","q","p"], tip: "W and O use ring fingers; Q and P use pinkies. Pinkies are weak at first — give them time.", goalWpm: 13, goalAcc: 92, text: "www ooo qqq ppp wo wo qp qp wow wow pop pop quo quo pow pow qwerty poiuy wwww oooo pppp" },
+          { title: "Top-row words", focus: ["q","w","e","r","t","y","u","i","o","p"], tip: "Full top row in real words now. Look at the screen, not your hands.", goalWpm: 15, goalAcc: 92, text: "type type write write power power quiet quiet pretty pretty tower tower poetry poetry equip equip" }
+        ]},
+        { level: "Level 3", name: "Bottom Row", desc: "Reach down for the bottom row without lifting your whole hand.", lessons: [
+          { title: "V & N, B & M", focus: ["v","n","b","m"], tip: "Index fingers curl down: V and B on the left, N and M on the right.", goalWpm: 13, goalAcc: 92, text: "vvv nnn bbb mmm vn vn bm bm van van man man ban ban moon moon verb verb number number" },
+          { title: "C & Comma", focus: ["c",","], tip: "Left middle finger down to C; right middle finger down to the comma. Keep the movement small.", goalWpm: 13, goalAcc: 92, text: "ccc ,,, c, c, cat cat can can come come nice nice, rice rice, dance dance, ccc ,,, comma comma" },
+          { title: "X . Z / — Bottom edges", focus: ["x",".","z","/"], tip: "Ring and pinky fingers take the edge keys: X and full stop, Z and slash.", goalWpm: 14, goalAcc: 92, text: "xxx ... zzz /// x. x. z/ z/ box box. fox fox. zoo zoo/ zip zip/ next next. exact exact." },
+          { title: "Bottom-row words", focus: ["z","x","c","v","b","n","m"], tip: "Mix all three rows now in short, common words.", goalWpm: 16, goalAcc: 92, text: "come come move move bank bank zinc zinc brave brave cabin cabin monkey monkey bounce bounce" }
+        ]},
+        { level: "Level 4", name: "Words & Sentences", desc: "All letters together — build rhythm on real English.", lessons: [
+          { title: "Most common words", focus: [], tip: "These 20 words make up a huge part of everyday English. Type them until they feel automatic.", goalWpm: 18, goalAcc: 93, text: "the of and a to in is you that it he was for on are as with his they at be this have from or one" },
+          { title: "Short sentences", focus: [], tip: "First full sentences. Keep a steady rhythm — do not rush the space bar.", goalWpm: 18, goalAcc: 93, text: "The sun is hot. We go to school. She has a red bag. He can run fast. I like my new book." },
+          { title: "Everyday sentences", focus: [], tip: "Longer lines now. If you make a mistake, Backspace and fix it — accuracy first.", goalWpm: 20, goalAcc: 93, text: "Practice a little every day and your speed will grow. Reading and typing together make learning easy and fun." },
+          { title: "First paragraph", focus: [], tip: "A full paragraph without stopping. Breathe, relax your shoulders, and keep your eyes on the text.", goalWpm: 20, goalAcc: 93, text: "Typing is a skill that improves with daily practice. When your fingers know the keys by heart, you can think about your ideas instead of the keyboard, and your work becomes faster and easier." }
+        ]},
+        { level: "Level 5", name: "Shift, Capitals & Punctuation", desc: "Hold Shift with the opposite pinky to the letter you are typing.", lessons: [
+          { title: "Capital letters", focus: ["Shift"], tip: "Capital on the left side? Use the right Shift. Capital on the right side? Use the left Shift.", goalWpm: 15, goalAcc: 92, text: "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz" },
+          { title: "Names & places", focus: ["Shift"], tip: "Names of people, places, days and months always start with a capital letter.", goalWpm: 17, goalAcc: 93, text: "India Delhi Odisha Monday January Rahul Priya Sunday March Mumbai Friday August Kavita December" },
+          { title: "Punctuation marks", focus: [".",",","?","!","'"], tip: "Full stop, comma, question mark, exclamation and apostrophe — the marks that make writing clear.", goalWpm: 17, goalAcc: 93, text: "Hello, how are you? I am fine, thank you! It is a good day, is it not? Yes, it is. Do not worry, we can do it!" },
+          { title: "Mixed sentences", focus: ["Shift",".","?"], tip: "Capitals and punctuation together in real sentences. Take your time with Shift.", goalWpm: 19, goalAcc: 93, text: "My name is Arjun. I live in Odisha, India. Do you like English? Yes, I love it! We study on Monday and Friday." }
+        ]},
+        { level: "Level 6", name: "Numbers & Speed", desc: "The number row, then pure speed building for your final test.", lessons: [
+          { title: "Numbers 1 to 5", focus: ["1","2","3","4","5"], tip: "Number row fingers match the letter below them: 1 pinky, 2 ring, 3 middle, 4 and 5 index.", goalWpm: 13, goalAcc: 92, text: "111 222 333 444 555 12 23 34 45 123 234 345 12345 54321 111 555 135 246 352 415" },
+          { title: "Numbers 6 to 0", focus: ["6","7","8","9","0"], tip: "Right hand takes 6 to 0. Your right index covers both 6 and 7 from its home on J's row reach.", goalWpm: 13, goalAcc: 92, text: "666 777 888 999 000 67 78 89 90 678 789 890 67890 09876 666 000 680 790 867 970" },
+          { title: "Numbers in real life", focus: ["0","1","2","3"], tip: "Dates, marks, prices and phone-style numbers — the numbers you actually type every day.", goalWpm: 16, goalAcc: 93, text: "I scored 95 marks in 2024. The book costs 250 rupees. My class has 40 students. We start at 9 am and finish at 4 pm." },
+          { title: "Speed builder", focus: [], tip: "Push your pace on this one — but if accuracy falls below the goal, slow down a little and rebuild.", goalWpm: 25, goalAcc: 92, text: "Speed comes from accuracy, not from rushing. When every key is correct, your fingers move with confidence, your rhythm stays smooth, and your words per minute climb on their own, day after day." },
+          { title: "Final challenge", focus: [], tip: "The full test: every letter, capitals and punctuation. Beat the goal and you have completed the course!", goalWpm: 28, goalAcc: 93, text: "The Quick Brown Fox Jumps Over The Lazy Dog! Can you type all 26 letters, use capitals correctly, and still stay accurate? Practice daily, trust your fingers, and you will type faster than you ever thought possible." }
+        ]}
+      ];
+      var FLAT_LESSONS = [];
+      COURSE.forEach(function(lv, li) { lv.lessons.forEach(function(ls, si) { FLAT_LESSONS.push({ levelIdx: li, lessonIdx: si, level: lv, data: ls }); }); });
+
+      /* ---------------- Keyboard layout ---------------- */
+      var ROWS = [
+        ["1","2","3","4","5","6","7","8","9","0","-","="],
+        ["q","w","e","r","t","y","u","i","o","p","[","]","\\"],
+        ["a","s","d","f","g","h","j","k","l",";","'"],
+        ["z","x","c","v","b","n","m",",",".","/"]
+      ];
+      var FINGERS = {};
+      "1qaz".split("").forEach(function(k){ FINGERS[k] = "Left pinky"; });
+      "2wsx".split("").forEach(function(k){ FINGERS[k] = "Left ring finger"; });
+      "3edc".split("").forEach(function(k){ FINGERS[k] = "Left middle finger"; });
+      "45rtfgvb".split("").forEach(function(k){ FINGERS[k] = "Left index finger"; });
+      "67yuhjnm".split("").forEach(function(k){ FINGERS[k] = "Right index finger"; });
+      "8ik,".split("").forEach(function(k){ FINGERS[k] = "Right middle finger"; });
+      "9ol.".split("").forEach(function(k){ FINGERS[k] = "Right ring finger"; });
+      "0p;/'[]-=".split("").forEach(function(k){ FINGERS[k] = "Right pinky"; });
+      FINGERS[" "] = "Either thumb";
+      FINGERS["\\"] = "Right pinky";
+
+      /* ================================================================
+         SUPABASE CONFIG — fill these in to switch on accounts.
+         Paste YOUR Supabase project URL and anon (public) key here:
+           var SUPABASE_CONFIG = {
+             url: "https://YOUR-PROJECT.supabase.co",
+             anonKey: "YOUR-ANON-KEY"
+           };
+         Until then the site runs fully as a guest app and the login
+         buttons explain that accounts are not connected yet.
+         In Supabase: enable the Google provider under
+         Authentication → Providers, and add this site's address
+         under Authentication → URL Configuration.
+         ================================================================ */
+      var SUPABASE_CONFIG = {
+        url: "",      // ← your Supabase project URL goes here
+        anonKey: ""   // ← your Supabase anon key goes here
+      };
+      var supabaseClient = null;
+      function initSupabase() {
+        try {
+          if (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase && window.supabase.createClient) {
+            supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+          }
+        } catch (e) { supabaseClient = null; }
+        return supabaseClient;
+      }
+
+      /* ---------------- State ---------------- */
+      var els = {
+        inner: document.getElementById("textInner"),
+        attribution: document.getElementById("attribution"),
+        card: document.getElementById("typeCard"),
+        hint: document.getElementById("focusHint"),
+        caps: document.getElementById("capsWarn"),
+        hintLine: document.getElementById("hintLine"),
+        keyboard: document.getElementById("keyboard"),
+        results: document.getElementById("results"),
+        capture: document.getElementById("capture"),
+        wpm: document.getElementById("stWpm"),
+        acc: document.getElementById("stAcc"),
+        time: document.getElementById("stTime"),
+        chars: document.getElementById("stChars"),
+        total: document.getElementById("stTotal"),
+        bar: document.getElementById("progressBar"),
+        durations: document.getElementById("durations"),
+        coursePanel: document.getElementById("coursePanel"),
+        lessonDetail: document.getElementById("lessonDetail"),
+        levelList: document.getElementById("levelList"),
+        courseCount: document.getElementById("courseCount"),
+        courseBar: document.getElementById("courseBar"),
+        verdict: document.getElementById("rVerdict"),
+        nextLessonBtn: document.getElementById("nextLessonBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        newBtn: document.getElementById("newBtn"),
+        homeView: document.getElementById("homeView"),
+        appView: document.getElementById("appView"),
+        wrap: document.getElementById("wrapEl"),
+        authMsg: document.getElementById("authMsg"),
+        authStatus: document.getElementById("authStatus"),
+        authStatusText: document.getElementById("authStatusText"),
+        userChip: document.getElementById("userChip"),
+        userMail: document.getElementById("userMail")
+      };
+
+      var mode = "lessons";
+      var currentLesson = 0;        // index into FLAT_LESSONS
+      var lessonStars = {};         // flatIdx -> 1..3, this session
+      var currentUser = null;       // Supabase user when logged in
+      var appOpen = false;          // practice screen visible?
+      var duration = 30;
+      var text = "";
+      var charEls = [];
+      var states = [];           // "pending" | "ok" | "bad"
+      var pos = 0;
+      var started = false;
+      var finished = false;
+      var startStamp = 0;
+      var timerId = null;
+      var correctChars = 0;
+      var errorPresses = 0;
+      var totalPresses = 0;
+      var currentSentence = null;
+      var soundOn = true;
+      var audioCtx = null;
+      var bestWpm = {};          // best per mode, this session only
+      var lineHeight = 42;
+
+      /* ---------------- Sound ---------------- */
+      function click(good) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.value = good ? 1180 : 220;
+          gain.gain.setValueAtTime(0.035, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.05);
+        } catch (e) { /* sound is optional */ }
+      }
+
+      /* ---------------- Keyboard build ---------------- */
+      var keyEls = {};
+      function buildKeyboard() {
+        ROWS.forEach(function(row) {
+          var r = document.createElement("div");
+          r.className = "krow";
+          row.forEach(function(k) {
+            var d = document.createElement("div");
+            d.className = "key";
+            d.textContent = k;
+            keyEls[k] = d;
+            r.appendChild(d);
+          });
+          els.keyboard.appendChild(r);
+        });
+        var last = document.createElement("div");
+        last.className = "krow";
+        var shiftL = document.createElement("div"); shiftL.className = "key xwide"; shiftL.textContent = "Shift"; keyEls["shiftL"] = shiftL;
+        var space = document.createElement("div"); space.className = "key space"; space.textContent = ""; keyEls[" "] = space;
+        var shiftR = document.createElement("div"); shiftR.className = "key xwide"; shiftR.textContent = "Shift"; keyEls["shiftR"] = shiftR;
+        last.appendChild(shiftL); last.appendChild(space); last.appendChild(shiftR);
+        els.keyboard.appendChild(last);
+      }
+
+      function flashKey(ch, good) {
+        var el = keyEls[ch.toLowerCase()];
+        if (!el) return;
+        el.classList.add("pressed", good ? "hit-good" : "hit-bad");
+        setTimeout(function() { el.classList.remove("pressed", "hit-good", "hit-bad"); }, 130);
+      }
+
+      /* ---------------- Text generation ---------------- */
+      function randomWords(n) {
+        var out = [];
+        for (var i = 0; i < n; i++) out.push(WORD_LIST[Math.floor(Math.random() * WORD_LIST.length)]);
+        return out.join(" ");
+      }
+      function pick(arr, avoid) {
+        var item;
+        do { item = arr[Math.floor(Math.random() * arr.length)]; } while (arr.length > 1 && item === avoid);
+        return item;
+      }
+      function makeText() {
+        if (mode === "lessons") {
+          currentSentence = null;
+          return FLAT_LESSONS[currentLesson].data.text;
+        }
+        if (mode === "sentences") {
+          currentSentence = pick(SENTENCES, currentSentence);
+          return currentSentence.text;
+        }
+        currentSentence = null;
+        if (mode === "words") return randomWords(42);
+        if (mode === "drills") return pick(DRILLS, text);
+        return randomWords(70); // timed
+      }
+
+      /* ---------------- Course rendering ---------------- */
+      function starStr(n) { return n ? "★★★".slice(0, n) + "☆☆☆".slice(0, 3 - n) : ""; }
+      function doneCount() { return Object.keys(lessonStars).length; }
+
+      function renderCourse() {
+        var done = doneCount();
+        els.courseCount.textContent = done + " / " + FLAT_LESSONS.length + " done";
+        els.courseBar.style.width = (FLAT_LESSONS.length ? (done / FLAT_LESSONS.length) * 100 : 0) + "%";
+        els.levelList.innerHTML = "";
+        COURSE.forEach(function(lv, li) {
+          var flatStart = 0;
+          for (var x = 0; x < li; x++) flatStart += COURSE[x].lessons.length;
+          var lvDone = lv.lessons.filter(function(_, si) { return lessonStars[flatStart + si]; }).length;
+          var sec = document.createElement("div"); sec.className = "level";
+          var head = document.createElement("div"); head.className = "level-head";
+          var t = document.createElement("div"); t.className = "lv-title";
+          var sp = document.createElement("span"); sp.textContent = lv.level.replace("Level ", "L");
+          t.appendChild(sp); t.appendChild(document.createTextNode(lv.name));
+          var pr = document.createElement("div"); pr.className = "lv-prog"; pr.textContent = lvDone + "/" + lv.lessons.length;
+          var ds = document.createElement("div"); ds.className = "lv-desc"; ds.textContent = lv.desc;
+          head.appendChild(t); head.appendChild(pr); head.appendChild(ds);
+          sec.appendChild(head);
+          var list = document.createElement("div"); list.className = "lesson-list";
+          lv.lessons.forEach(function(ls, si) {
+            var flat = flatStart + si;
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lesson-btn" + (lessonStars[flat] ? " done" : "") + (flat === currentLesson && mode === "lessons" ? " active" : "");
+            b.setAttribute("aria-label", "Start lesson: " + ls.title);
+            var num = document.createElement("span"); num.className = "num"; num.textContent = lessonStars[flat] ? "✓" : String(si + 1);
+            var main = document.createElement("span"); main.className = "lt";
+            var bt = document.createElement("b"); bt.textContent = ls.title;
+            var sm = document.createElement("small");
+            sm.textContent = ls.focus.length ? "Keys: " + ls.focus.join(" ").toUpperCase() + " · Goal " + ls.goalWpm + " wpm" : "Goal " + ls.goalWpm + " wpm · " + ls.goalAcc + "% accuracy";
+            main.appendChild(bt); main.appendChild(sm);
+            b.appendChild(num); b.appendChild(main);
+            if (lessonStars[flat]) { var st = document.createElement("span"); st.className = "stars"; st.textContent = starStr(lessonStars[flat]); b.appendChild(st); }
+            b.addEventListener("click", function() { selectLesson(flat); });
+            list.appendChild(b);
+          });
+          sec.appendChild(list);
+          els.levelList.appendChild(sec);
+        });
+        renderLessonDetail();
+        applyFocusKeys();
+      }
+
+      function renderLessonDetail() {
+        var item = FLAT_LESSONS[currentLesson];
+        var ls = item.data;
+        var stars = lessonStars[currentLesson] || 0;
+        els.lessonDetail.innerHTML = "";
+        var k = document.createElement("div"); k.className = "ld-kicker";
+        k.textContent = item.level.level + " · " + item.level.name + " — Lesson " + (item.lessonIdx + 1) + " of " + item.level.lessons.length;
+        var h = document.createElement("h2"); h.textContent = ls.title;
+        var p = document.createElement("p"); p.textContent = ls.tip;
+        els.lessonDetail.appendChild(k); els.lessonDetail.appendChild(h); els.lessonDetail.appendChild(p);
+        if (ls.focus.length) {
+          var fk = document.createElement("div"); fk.className = "focus-keys";
+          var lab = document.createElement("span"); lab.className = "fk-label"; lab.textContent = "Focus keys";
+          fk.appendChild(lab);
+          ls.focus.forEach(function(f) {
+            var s = document.createElement("span"); s.className = "fkey"; s.textContent = f;
+            fk.appendChild(s);
+          });
+          els.lessonDetail.appendChild(fk);
+        }
+        var gr = document.createElement("div"); gr.className = "goal-row";
+        var g1 = document.createElement("span"); g1.className = "goal-pill"; g1.textContent = "Goal: " + ls.goalWpm + "+ WPM";
+        var g2 = document.createElement("span"); g2.className = "goal-pill"; g2.textContent = "Accuracy: " + ls.goalAcc + "%+";
+        gr.appendChild(g1); gr.appendChild(g2);
+        if (stars) { var g3 = document.createElement("span"); g3.className = "goal-pill done"; g3.textContent = "Completed " + starStr(stars); gr.appendChild(g3); }
+        els.lessonDetail.appendChild(gr);
+      }
+
+      function applyFocusKeys() {
+        Object.keys(keyEls).forEach(function(k) { keyEls[k].classList.remove("focus-key"); });
+        if (mode !== "lessons") return;
+        FLAT_LESSONS[currentLesson].data.focus.forEach(function(f) {
+          var key = f.toLowerCase();
+          if (f === "Shift") { if (keyEls["shiftL"]) keyEls["shiftL"].classList.add("focus-key"); if (keyEls["shiftR"]) keyEls["shiftR"].classList.add("focus-key"); return; }
+          if (keyEls[key]) keyEls[key].classList.add("focus-key");
+        });
+      }
+
+      function selectLesson(flat) {
+        currentLesson = Math.max(0, Math.min(flat, FLAT_LESSONS.length - 1));
+        if (mode !== "lessons") setMode("lessons");
+        text = "";
+        renderCourse();
+        reset(true);
+        focusCapture();
+        els.card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      /* ---------------- Rendering ---------------- */
+      function renderText() {
+        els.inner.innerHTML = "";
+        charEls = [];
+        states = [];
+        var words = text.split(" ");
+        words.forEach(function(word, wi) {
+          var w = document.createElement("span");
+          w.className = "word";
+          word.split("").forEach(function(c) {
+            var s = document.createElement("span");
+            s.className = "ch";
+            s.textContent = c;
+            w.appendChild(s);
+            charEls.push(s);
+            states.push("pending");
+          });
+          els.inner.appendChild(w);
+          if (wi < words.length - 1) {
+            var sp = document.createElement("span");
+            sp.className = "ch space";
+            sp.textContent = " ";
+            els.inner.appendChild(sp);
+            charEls.push(sp);
+            states.push("pending");
+          }
+        });
+        els.total.textContent = text.length;
+        measureLines();
+        updateCursor();
+      }
+
+      function measureLines() {
+        if (charEls.length) lineHeight = charEls[0].offsetHeight || lineHeight;
+      }
+
+      function updateCursor() {
+        charEls.forEach(function(el, i) {
+          el.classList.toggle("current", i === pos && !finished);
+        });
+        // Scroll so the current line sits in the middle of the 3-line window
+        if (charEls[pos]) {
+          var line = Math.round(charEls[pos].offsetTop / lineHeight);
+          var shift = Math.max(0, line - 1);
+          els.inner.style.transform = "translateY(" + (-shift * lineHeight) + "px)";
+        }
+        updateNextKey();
+        updateStats(0);
+      }
+
+      function updateNextKey() {
+        Object.keys(keyEls).forEach(function(k) { keyEls[k].classList.remove("next"); });
+        if (finished || pos >= text.length) { els.hintLine.textContent = ""; return; }
+        var ch = text[pos];
+        var lower = ch.toLowerCase();
+        if (keyEls[lower]) keyEls[lower].classList.add("next");
+        if (ch !== lower) { // uppercase: needs Shift
+          var hand = "67yuhjnm8ik,9ol.0p;/'[]-=".indexOf(lower) >= 0 ? "shiftL" : "shiftR";
+          if (keyEls[hand]) keyEls[hand].classList.add("next");
+        }
+        var shown = ch === " " ? "Space" : ch;
+        var finger = FINGERS[lower] || "";
+        els.hintLine.innerHTML = "";
+        var a = document.createElement("span"); a.textContent = "Next key:";
+        var b = document.createElement("span"); b.className = "next-key"; b.textContent = shown;
+        var c = document.createElement("span"); c.textContent = finger ? "· " + finger : "";
+        els.hintLine.appendChild(a); els.hintLine.appendChild(b); els.hintLine.appendChild(c);
+      }
+
+      /* ---------------- Stats ---------------- */
+      function elapsedSec() {
+        if (!started) return 0;
+        return (Date.now() - startStamp) / 1000;
+      }
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+      }
+      function liveWpm(sec) {
+        if (sec < 2) return 0;
+        return Math.round((correctChars / 5) / (sec / 60));
+      }
+      function updateStats(sec) {
+        if (typeof sec !== "number") sec = elapsedSec();
+        els.wpm.textContent = liveWpm(sec);
+        els.acc.textContent = totalPresses === 0 ? 100 : Math.round(((totalPresses - errorPresses) / totalPresses) * 100);
+        if (mode === "timed" && started && !finished) {
+          els.time.textContent = fmtTime(Math.max(0, duration - sec));
+          els.bar.style.width = Math.min(100, (sec / duration) * 100) + "%";
+        } else {
+          els.time.textContent = fmtTime(sec);
+          els.bar.style.width = (text.length ? (pos / text.length) * 100 : 0) + "%";
+        }
+        els.chars.textContent = pos;
+      }
+
+      /* ---------------- Test flow ---------------- */
+      function reset(newText) {
+        stopTimer();
+        if (newText || !text) text = makeText();
+        pos = 0; started = false; finished = false;
+        correctChars = 0; errorPresses = 0; totalPresses = 0;
+        els.results.classList.remove("show");
+        els.verdict.className = "verdict";
+        els.verdict.textContent = "";
+        els.nextLessonBtn.classList.remove("show");
+        els.nextBtn.style.display = mode === "lessons" ? "none" : "";
+        els.newBtn.lastChild.textContent = mode === "lessons" ? " Restart lesson" : " New text";
+        if (mode === "sentences" && currentSentence) {
+          els.attribution.textContent = "— " + currentSentence.by;
+        } else if (mode === "lessons") {
+          var it = FLAT_LESSONS[currentLesson];
+          els.attribution.textContent = it.level.level + " · Lesson " + (it.lessonIdx + 1) + " — " + it.data.title;
+        } else {
+          els.attribution.textContent = "";
+        }
+        renderText();
+        applyFocusKeys();
+        updateStats(0);
+        els.time.textContent = mode === "timed" ? fmtTime(duration) : "0:00";
+        showHint(true);
+      }
+      function startTimer() {
+        started = true;
+        startStamp = Date.now();
+        timerId = setInterval(function() {
+          var sec = elapsedSec();
+          updateStats(sec);
+          if (mode === "timed" && sec >= duration) finish();
+        }, 200);
+      }
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+      function finish() {
+        if (finished) return;
+        finished = true;
+        stopTimer();
+        var sec = Math.max(elapsedSec(), 1);
+        if (mode === "timed") sec = Math.min(sec, duration);
+        var wpm = Math.round((correctChars / 5) / (sec / 60));
+        var acc = totalPresses === 0 ? 100 : Math.round(((totalPresses - errorPresses) / totalPresses) * 100);
+        document.getElementById("rWpm").textContent = wpm;
+        document.getElementById("rAcc").textContent = acc + "%";
+        document.getElementById("rCorrect").textContent = correctChars;
+        document.getElementById("rErrors").textContent = errorPresses;
+        document.getElementById("rTime").textContent = fmtTime(sec);
+        var bestEl = document.getElementById("rBest");
+        if (!bestWpm[mode] || wpm > bestWpm[mode]) {
+          bestWpm[mode] = wpm;
+          bestEl.textContent = wpm > 0 ? "Your best this session — nice work!" : "";
+        } else {
+          bestEl.textContent = "Best this session: " + bestWpm[mode] + " wpm";
+        }
+        if (mode === "lessons") {
+          var ls = FLAT_LESSONS[currentLesson].data;
+          var passed = wpm >= ls.goalWpm && acc >= ls.goalAcc;
+          els.verdict.innerHTML = "";
+          if (passed) {
+            var stars = (wpm >= Math.ceil(ls.goalWpm * 1.4) && acc >= 97) ? 3 : (wpm >= Math.ceil(ls.goalWpm * 1.15) && acc >= 95) ? 2 : 1;
+            if (!lessonStars[currentLesson] || stars > lessonStars[currentLesson]) lessonStars[currentLesson] = stars;
+            var vs = document.createElement("span"); vs.className = "vstars"; vs.textContent = starStr(stars);
+            els.verdict.appendChild(vs);
+            var isLast = currentLesson >= FLAT_LESSONS.length - 1;
+            els.verdict.appendChild(document.createTextNode(isLast
+              ? "Course complete! You beat the final challenge — every level is done. Keep practicing in Speed Test to go even faster."
+              : "Lesson complete! You beat the goal of " + ls.goalWpm + " WPM and " + ls.goalAcc + "% accuracy."));
+            els.verdict.className = "verdict show pass";
+            if (!isLast) els.nextLessonBtn.classList.add("show");
+            renderCourse();
+          } else {
+            var need = [];
+            if (wpm < ls.goalWpm) need.push("speed " + wpm + " of " + ls.goalWpm + " WPM");
+            if (acc < ls.goalAcc) need.push("accuracy " + acc + " of " + ls.goalAcc + "%");
+            els.verdict.textContent = "So close — goal not met yet (" + need.join(" · ") + "). Retry the lesson; slow down a little and aim for clean, correct keys.";
+            els.verdict.className = "verdict show retry";
+          }
+          document.getElementById("retryBtn").textContent = "Retry lesson";
+        } else {
+          document.getElementById("retryBtn").textContent = "Retry this text";
+        }
+        els.results.classList.add("show");
+        updateCursor();
+        els.results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      /* ---------------- Typing logic (strict) ----------------
+         Correct key  -> character turns green, cursor moves forward.
+         Wrong key    -> that spot turns red, phone vibrates briefly,
+                         and the cursor does NOT move. The user must
+                         type the correct character to continue.
+                         No skipping ahead on a mistake, ever. */
+      function buzz() {
+        try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) { /* vibration is optional */ }
+      }
+      function typeChar(ch) {
+        if (finished || pos >= text.length) return;
+        if (!started) { startTimer(); showHint(false); }
+        var expected = text[pos];
+        totalPresses++;
+        if (ch === expected) {
+          states[pos] = "ok";
+          charEls[pos].classList.remove("bad");
+          charEls[pos].classList.add("ok");
+          correctChars++;
+          flashKey(ch, true);
+          click(true);
+          pos++;
+        } else {
+          states[pos] = "bad";
+          charEls[pos].classList.add("bad");
+          errorPresses++;
+          flashKey(ch, false);
+          click(false);
+          buzz();
+          // pos stays exactly here — correct key required to move on
+        }
+        // Timed mode: keep words coming
+        if (mode === "timed" && text.length - pos < 90) appendWords(30);
+        updateCursor();
+        if (mode !== "timed" && pos >= text.length) finish();
+      }
+
+      function backspace() {
+        if (finished) return;
+        // First Backspace on a red spot just clears the mistake, staying in place
+        if (pos < text.length && states[pos] === "bad") {
+          states[pos] = "pending";
+          charEls[pos].classList.remove("bad");
+          updateCursor();
+          return;
+        }
+        if (pos === 0) return;
+        pos--;
+        if (states[pos] === "ok") correctChars--;
+        states[pos] = "pending";
+        charEls[pos].classList.remove("ok", "bad");
+        updateCursor();
+      }
+
+      function appendWords(n) {
+        var extra = randomWords(n);
+        text = text + " " + extra;
+        function addSpace() {
+          var sp = document.createElement("span");
+          sp.className = "ch space";
+          sp.textContent = " ";
+          els.inner.appendChild(sp);
+          charEls.push(sp); states.push("pending");
+        }
+        addSpace(); // the joining space
+        extra.split(" ").forEach(function(word, wi, arr) {
+          var w = document.createElement("span");
+          w.className = "word";
+          word.split("").forEach(function(c) {
+            var s = document.createElement("span");
+            s.className = "ch";
+            s.textContent = c;
+            w.appendChild(s);
+            charEls.push(s); states.push("pending");
+          });
+          els.inner.appendChild(w);
+          if (wi < arr.length - 1) addSpace();
+        });
+        els.total.textContent = text.length;
+      }
+
+      /* ---------------- Focus / hint ---------------- */
+      function showHint(show) {
+        els.hint.classList.toggle("hidden", !show);
+      }
+      function focusCapture() {
+        try { els.capture.focus({ preventScroll: true }); } catch (e) { els.capture.focus(); }
+      }
+      els.card.addEventListener("click", function() { focusCapture(); showHint(false); });
+      els.capture.addEventListener("focus", function() { showHint(false); });
+      els.capture.addEventListener("blur", function() { if (!finished) showHint(true); });
+
+      /* ---------------- Input events ---------------- */
+      document.addEventListener("keydown", function(e) {
+        if (!appOpen) return; // home screen: typing keys do nothing yet
+        if (e.key === "Tab") {
+          e.preventDefault();
+          reset(false);
+          focusCapture();
+          return;
+        }
+        if (finished && e.key === "Enter") {
+          e.preventDefault();
+          if (mode === "lessons" && els.nextLessonBtn.classList.contains("show")) selectLesson(currentLesson + 1);
+          else { reset(true); focusCapture(); }
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.getModifierState) {
+          els.caps.classList.toggle("show", e.getModifierState("CapsLock"));
+        }
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          backspace();
+          return;
+        }
+        if (e.key && e.key.length === 1) {
+          e.preventDefault();
+          typeChar(e.key);
+        }
+        // "Unidentified" keys (some mobile keyboards) fall through to the input event
+      });
+
+      // Mobile keyboards that report keys via input events instead of keydown
+      els.capture.addEventListener("input", function(e) {
+        var data = e.data;
+        els.capture.value = "";
+        if (e.inputType === "deleteContentBackward") { backspace(); return; }
+        if (data) {
+          for (var i = 0; i < data.length; i++) typeChar(data[i]);
+        }
+      });
+      // Keep the capture field empty so keydown stays the primary path on desktop
+      els.capture.addEventListener("keyup", function() { els.capture.value = ""; });
+
+      /* ---------------- Views: home <-> practice ---------------- */
+      function showHome() {
+        appOpen = false;
+        stopTimer();
+        els.appView.hidden = true;
+        els.homeView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function enterApp(targetMode) {
+        appOpen = true;
+        els.homeView.hidden = true;
+        els.appView.hidden = false;
+        if (targetMode && targetMode !== mode) setMode(targetMode);
+        else { text = ""; reset(true); }
+        window.scrollTo({ top: 0 });
+        focusCapture();
+      }
+      function setMode(m) {
+        mode = m;
+        document.querySelectorAll("[data-mode]").forEach(function(b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+        els.durations.classList.toggle("show", m === "timed");
+        els.coursePanel.classList.toggle("show", m === "lessons");
+        text = "";
+        renderCourse();
+        reset(true);
+      }
+
+      /* ---------------- Controls ---------------- */
+      document.querySelectorAll("[data-mode]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          setMode(btn.getAttribute("data-mode"));
+          focusCapture();
+        });
+      });
+      document.querySelectorAll("[data-enter]").forEach(function(card) {
+        card.addEventListener("click", function() { enterApp(card.getAttribute("data-enter")); });
+      });
+      document.getElementById("homeBtn").addEventListener("click", showHome);
+      document.getElementById("guestBtn").addEventListener("click", function() { enterApp("lessons"); });
+      document.querySelectorAll("[data-dur]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll("[data-dur]").forEach(function(b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          duration = parseInt(btn.getAttribute("data-dur"), 10);
+          text = "";
+          reset(true);
+          focusCapture();
+        });
+      });
+      document.getElementById("newBtn").addEventListener("click", function() { reset(true); focusCapture(); });
+      document.getElementById("nextBtn").addEventListener("click", function() { reset(true); focusCapture(); });
+      els.nextLessonBtn.addEventListener("click", function() { selectLesson(currentLesson + 1); });
+      document.getElementById("retryBtn").addEventListener("click", function() { reset(false); focusCapture(); });
+      var soundBtn = document.getElementById("soundBtn");
+      soundBtn.addEventListener("click", function() {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "Sound: On" : "Sound: Off";
+        soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        focusCapture();
+      });
+
+      window.addEventListener("resize", function() { measureLines(); updateCursor(); });
+
+      /* ---------------- Fullscreen ---------------- */
+      var fsBtn = document.getElementById("fsBtn");
+      var fsBtnLabel = document.getElementById("fsBtnLabel");
+      var exitFsBtn = document.getElementById("exitFsBtn");
+      function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+      function syncFsUi() {
+        var on = isFullscreen();
+        fsBtnLabel.textContent = on ? "Exit fullscreen" : "Fullscreen";
+        fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        exitFsBtn.classList.toggle("show", on);
+        setTimeout(function() { measureLines(); updateCursor(); }, 60);
+      }
+      function toggleFullscreen() {
+        try {
+          if (isFullscreen()) {
+            var p = document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen && document.webkitExitFullscreen());
+            if (p && p.catch) p.catch(function() {});
+          } else {
+            var el = document.documentElement;
+            var req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (req) {
+              var r = req.call(el);
+              if (r && r.catch) r.catch(function() { fsBtnLabel.textContent = "Fullscreen not allowed here"; setTimeout(syncFsUi, 1600); });
+            } else {
+              fsBtnLabel.textContent = "Fullscreen not supported";
+              setTimeout(syncFsUi, 1600);
+            }
+          }
+        } catch (e) { /* fullscreen is optional */ }
+      }
+      fsBtn.addEventListener("click", toggleFullscreen);
+      exitFsBtn.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", syncFsUi);
+      document.addEventListener("webkitfullscreenchange", syncFsUi);
+
+      /* ---------------- Zoom ---------------- */
+      var zoomLevel = 1;
+      var zoomVal = document.getElementById("zoomVal");
+      function applyZoom() {
+        els.wrap.style.zoom = zoomLevel;
+        zoomVal.textContent = Math.round(zoomLevel * 100) + "%";
+        setTimeout(function() { measureLines(); updateCursor(); }, 40);
+      }
+      document.getElementById("zoomInBtn").addEventListener("click", function() {
+        zoomLevel = Math.min(1.6, Math.round((zoomLevel + 0.1) * 10) / 10); applyZoom();
+        if (appOpen) focusCapture();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", function() {
+        zoomLevel = Math.max(0.7, Math.round((zoomLevel - 0.1) * 10) / 10); applyZoom();
+        if (appOpen) focusCapture();
+      });
+
+      /* ---------------- Accounts (Supabase Auth) ---------------- */
+      function authMessage(msg, kind) {
+        els.authMsg.textContent = msg;
+        els.authMsg.className = "auth-msg show " + (kind || "info");
+      }
+      var NOT_CONNECTED_MSG = "Accounts are not connected yet — this site is ready for Supabase Auth, but no Supabase project is linked. Once the project URL and anon key are added in the SUPABASE_CONFIG at the top of the page code, Google login, Login and Create ID will work right here. Till then, tap \u201CContinue without an account\u201D and practice freely.";
+      function syncAuthUi() {
+        var connected = !!supabaseClient;
+        els.authStatus.classList.toggle("on", connected);
+        els.authStatusText.textContent = connected ? "Accounts connected (Supabase)" : "Accounts not connected yet";
+        if (currentUser) {
+          els.userMail.textContent = currentUser.email || "Logged in";
+          els.userChip.classList.add("show");
+        } else {
+          els.userChip.classList.remove("show");
+        }
+      }
+      document.querySelectorAll("[data-authtab]").forEach(function(tab) {
+        tab.addEventListener("click", function() {
+          document.querySelectorAll("[data-authtab]").forEach(function(t) { t.setAttribute("aria-pressed", "false"); });
+          tab.setAttribute("aria-pressed", "true");
+          var which = tab.getAttribute("data-authtab");
+          document.getElementById("loginForm").classList.toggle("show", which === "login");
+          document.getElementById("signupForm").classList.toggle("show", which === "signup");
+          els.authMsg.className = "auth-msg";
+        });
+      });
+      document.getElementById("googleBtn").addEventListener("click", function() {
+        if (!supabaseClient) { authMessage(NOT_CONNECTED_MSG, "info"); return; }
+        authMessage("Opening Google sign-in…", "info");
+        supabaseClient.auth.signInWithOAuth({ provider: "google" }).then(function(res) {
+          if (res.error) authMessage("Google sign-in could not start: " + res.error.message, "err");
+        });
+      });
+      document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!supabaseClient) { authMessage(NOT_CONNECTED_MSG, "info"); return; }
+        var email = document.getElementById("loginEmail").value.trim();
+        var pass = document.getElementById("loginPass").value;
+        authMessage("Logging in…", "info");
+        supabaseClient.auth.signInWithPassword({ email: email, password: pass }).then(function(res) {
+          if (res.error) { authMessage("Login failed: " + res.error.message, "err"); return; }
+          currentUser = res.data.user;
+          syncAuthUi();
+          authMessage("Welcome back! You are logged in as " + (currentUser.email || "") + ".", "ok");
+          enterApp("lessons");
+        });
+      });
+      document.getElementById("signupForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!supabaseClient) { authMessage(NOT_CONNECTED_MSG, "info"); return; }
+        var name = document.getElementById("signupName").value.trim();
+        var email = document.getElementById("signupEmail").value.trim();
+        var pass = document.getElementById("signupPass").value;
+        authMessage("Creating your ID…", "info");
+        supabaseClient.auth.signUp({ email: email, password: pass, options: { data: { full_name: name } } }).then(function(res) {
+          if (res.error) { authMessage("Could not create ID: " + res.error.message, "err"); return; }
+          if (res.data.session) {
+            currentUser = res.data.user;
+            syncAuthUi();
+            authMessage("Your ID is created and you are logged in. Welcome, " + name + "!", "ok");
+            enterApp("lessons");
+          } else {
+            authMessage("Your ID is created! Please check your email to confirm it, then log in.", "ok");
+          }
+        });
+      });
+      document.getElementById("logoutBtn").addEventListener("click", function() {
+        if (supabaseClient) supabaseClient.auth.signOut();
+        currentUser = null;
+        syncAuthUi();
+        showHome();
+      });
+
+      /* ---------------- Init ---------------- */
+      buildKeyboard();
+      initSupabase();
+      syncAuthUi();
+      if (supabaseClient) {
+        supabaseClient.auth.getSession().then(function(res) {
+          if (res.data && res.data.session) { currentUser = res.data.session.user; syncAuthUi(); }
+        });
+        supabaseClient.auth.onAuthStateChange(function(_event, session) {
+          currentUser = session ? session.user : null;
+          syncAuthUi();
+        });
+      }
+      renderCourse();
+      reset(true);
+      showHome();
+    </script>
+  </body>
+</html>
