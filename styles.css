@@ -39,3 +39,5 @@ body.dark{--bg:#121416;--panel:#1a1d20;--panel2:#22262a;--line:#2e3236;--text:#e
 #page-practice .visual-keyboard{transform:scale(.92);transform-origin:top center}
 #page-practice .typing-metrics{padding:9px 0;margin-bottom:9px}
 }
+
+@media(max-width:720px){.topbar .mobile-menu{display:flex;align-items:center;justify-content:center;flex:0 0 auto}}
