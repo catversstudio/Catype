@@ -83,7 +83,7 @@ document.addEventListener('keydown',e=>{if(document.getElementById('gameDemo')&&
 function applyTheme(v){document.body.classList.toggle('dark',v==='dark');document.body.classList.toggle('light',v!=='dark');let s=document.getElementById('themeSelect');if(s)s.value=v;let d=document.getElementById('darkModeToggle');if(d)d.checked=(v==='dark');try{localStorage.setItem('catversTheme',v)}catch(e){}}
 let _ts=document.getElementById('themeSelect');if(_ts)_ts.addEventListener('change',e=>applyTheme(e.target.value));
 let _dm=document.getElementById('darkModeToggle');if(_dm){_dm.checked=document.body.classList.contains('dark');_dm.addEventListener('change',e=>applyTheme(e.target.checked?'dark':'light'));}
-try{if(localStorage.getItem('catversThemeV2')!=='1'){localStorage.setItem('catversThemeV2','1');applyTheme('light');}else{applyTheme(localStorage.getItem('catversTheme')||'light');}}catch(e){applyTheme('light');}
+try{if(localStorage.getItem('catversThemeV3')!=='1'){localStorage.setItem('catversThemeV3','1');applyTheme('light');}else{applyTheme(localStorage.getItem('catversTheme')||'light');}}catch(e){applyTheme('light');}
 let _kt=document.getElementById('keyboardToggle');if(_kt)_kt.addEventListener('change',e=>{let kp=document.querySelector('.keyboard-panel');if(kp)kp.style.display=e.target.checked?'block':'none'});
 let _snd=document.getElementById('soundToggle');if(_snd)_snd.addEventListener('change',()=>notify('Sound preference saved for this demo'));
 
