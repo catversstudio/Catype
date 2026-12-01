@@ -12,6 +12,7 @@ function showControls(){document.body.classList.remove('controls-hidden');docume
 document.getElementById('hideTopbar').addEventListener('click',hideControls);
 document.getElementById('showControlsFab').addEventListener('click',showControls);
 document.getElementById('menuBtn').addEventListener('click',()=>{let _w=isSidebarOpen();showControls();setSidebar(!_w)});
+let _dd=document.getElementById('dashDate');if(_dd)_dd.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase()+', YOUR NEXT CHAPTER STARTS HERE';
 document.getElementById('sidebarClose').addEventListener('click',()=>setSidebar(false));
 document.getElementById('sidebarScrim').addEventListener('click',()=>setSidebar(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
@@ -19,7 +20,7 @@ const toast=document.getElementById('toast');function notify(s){toast.textConten
 const prompt='asdf jkl; asdf jkl; dad sad lad ask fall flask';
 const practiceInput=document.getElementById('practiceInput');let practiceStart=0,practiceTimer=null,practiceLastSec=-1,practiceLastKey=null;let practiceAccepted='',practiceTotalKeys=0,practiceMistakes=0;let testAccepted='',testTotalKeys=0,testMistakes=0;
 const practicePromptEl=document.getElementById('practicePrompt');
-function buildPrompt(el,text){el.textContent='';[...text].forEach(ch=>{let s=document.createElement('span');s.className=ch===' '?'tc sp':'tc';s.textContent=ch===' '?'\u00a0':ch;el.appendChild(s)})}
+function buildPrompt(el,text){el.textContent='';[...text].forEach(ch=>{let s=document.createElement('span');s.className=ch===' '?'tc sp':'tc';s.textContent=ch;el.appendChild(s)})}
 if(practicePromptEl)buildPrompt(practicePromptEl,prompt);
 function paintPrompt(el,text,typed){let spans=el.children;for(let i=0;i<spans.length;i++){let want=i<typed.length?(typed[i]===text[i]?'ok':'bad'):(i===typed.length?'cur':'');let isSp=text[i]===' ';if(spans[i].dataset.st!==want||spans[i].dataset.sp!==(isSp?'1':'')){spans[i].dataset.st=want;spans[i].dataset.sp=isSp?'1':'';spans[i].className='tc'+(isSp?' sp':'')+(want?' '+want:'')}}}
 function updateUpcoming(){let el=document.getElementById('upcomingWords');if(!el||!practiceInput)return;let words=prompt.split(' ');let done=practiceInput.value.split(' ').length-1;el.innerHTML=words.slice(Math.max(0,done),Math.max(0,done)+8).map((w,i)=>'<span class="uw'+(i===0?' next':'')+'">'+w+'</span>').join(' ')}
@@ -84,7 +85,7 @@ function stopGame(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}gameRa
 function startGameTimer(){if(gameTimer)clearInterval(gameTimer);gameTimeLeft=30;let t=document.getElementById('gameTime');if(t)t.textContent=gameTimeLeft;gameTimer=setInterval(()=>{gameTimeLeft--;if(t)t.textContent=Math.max(0,gameTimeLeft);if(gameTimeLeft<=0){let sc=gameScore;stopGame();notify(gameName+' over — score '+sc+'!');try{saveSession({typed:'x'.repeat(Math.max(1,sc)),wpm:sc,accuracy:100},gameName);}catch(e){}}},1000);}
 function newGameTarget(){let tgt=document.getElementById('gameTarget');let ch='ASDFJKLQWERT'[Math.floor(Math.random()*12)];gameWord=ch;tgt.style.fontSize='48px';tgt.style.width='100px';tgt.style.minWidth='';tgt.style.padding='';tgt.textContent=ch;}
 function newGameWord(){gameWord=GAME_WORDS[Math.floor(Math.random()*GAME_WORDS.length)];let tgt=document.getElementById('gameTarget');tgt.style.fontSize='28px';tgt.style.width='auto';tgt.style.minWidth='160px';tgt.style.padding='0 24px';tgt.textContent=gameWord;}
-function spawnRainLetter(){let ra=document.getElementById('rainArea');if(!ra||ra.hidden)return;let ch='ASDFJKLQWERT'[Math.floor(Math.random()*12)];let el=document.createElement('span');el.className='rain-letter';el.textContent=ch;el.style.left=(5+Math.random()*85)+'%';el.style.top='0px';ra.appendChild(el);let y=0;let fall=setInterval(()=>{y+=2;el.style.top=y+'px';if(y>=170){clearInterval(fall);el.remove();gameRain=gameRain.filter(g=>g.el!==el);}},50);gameRain.push({ch,el,fall});}
+function spawnRainLetter(){let ra=document.getElementById('rainArea');if(!ra||ra.hidden)return;let ch='ASDFJKLQWERT'[Math.floor(Math.random()*12)];let el=document.createElement('span');el.className='rain-letter';el.textContent=ch;el.style.left=(5+Math.random()*85)+'%';el.style.top='0px';ra.appendChild(el);let y=0;let fall=setInterval(()=>{y+=2;el.style.top=y+'px';if(y>=145){clearInterval(fall);el.remove();gameRain=gameRain.filter(g=>g.el!==el);}},50);gameRain.push({ch,el,fall});}
 function openGame(name){stopGame();gameName=name;gameScore=0;let s=document.getElementById('gameScore');if(s)s.textContent='0';let d=document.getElementById('gameDemo');d.hidden=false;document.getElementById('gameTitle').textContent=name;let tgt=document.getElementById('gameTarget'),wi=document.getElementById('gameWordInput'),ra=document.getElementById('rainArea');if(wi)wi.hidden=true;if(ra)ra.hidden=true;if(tgt)tgt.style.display='grid';
  if(name==='Key Pop'){document.getElementById('gameInstruction').textContent='Press the highlighted key on your keyboard. 30 seconds — how many can you pop?';newGameTarget();}
  else if(name==='Word Sprint'){document.getElementById('gameInstruction').textContent='Type the word shown below, then press Enter.';newGameWord();if(wi){wi.hidden=false;wi.value='';wi.focus();}}
@@ -155,7 +156,7 @@ function isLessonUnlocked(lesson) {
 }
 function lessonStarsText(id) { let n = lessonStarsFor(id); return n ? '★'.repeat(n) : '—'; }
 async function loadLessons() {
-  try { let r = await fetch('lessons.json?v=8'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
+  try { let r = await fetch('lessons.json?v=10'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
   renderCourses(); renderLessonPage(); updateLessonCounts();
 }
 function updateLessonCounts() {
@@ -317,7 +318,7 @@ let _bell=document.querySelector('.icon-btn[title="Notifications"]');if(_bell)_b
 /* ---- Keyboard shortcuts + arrow-key navigation ---- */
 const PAGE_ORDER=['home','learn','lesson','practice','test','games','progress','review','settings'];
 function currentPageKey(){let f=location.pathname.split('/').pop()||'index.html';let map={'index.html':'home','courses.html':'learn','lesson.html':'lesson','practice.html':'practice','test.html':'test','games.html':'games','progress.html':'progress','review.html':'review','settings.html':'settings'};return map[f]||'home';}
-function isTypingTarget(e){let t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
+function isTypingTarget(e){let t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);}
 function toggleShortcutsHelp(){let h=document.getElementById('shortcutsHelp');if(h){h.remove();return;}h=document.createElement('div');h.id='shortcutsHelp';h.className='account-menu';h.style.width='280px';h.innerHTML='<b>Keyboard shortcuts</b><small>1 Dashboard &middot; 2 Courses &middot; 3 Lesson &middot; 4 Practice &middot; 5 Test &middot; 6 Games &middot; 7 Progress &middot; 8 Review &middot; 9 Settings<br>&larr; &rarr; previous / next page (on Lesson page: previous / next lesson)<br>T Tools &middot; D Dark / Light &middot; F Full screen &middot; M Menu &middot; + / &minus; Zoom &middot; 0 Reset zoom &middot; ? This help &middot; Esc Close</small><button class="btn btn-primary full" id="shortcutsClose">Close</button>';document.body.appendChild(h);h.style.left=Math.max(8,(window.innerWidth-296)/2)+'px';h.style.top='80px';document.getElementById('shortcutsClose').addEventListener('click',()=>h.remove());}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){let h=document.getElementById('shortcutsHelp');if(h){h.remove();return;}let am=document.getElementById('accountMenu');if(am){am.remove();return;}let p=document.getElementById('toolsPanel');if(p&&!p.hidden){p.hidden=true;return;}}
@@ -325,6 +326,7 @@ document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   let _gd=document.getElementById('gameDemo');if(_gd&&!_gd.hidden&&typeof gameName!=='undefined'&&gameName!=='Word Sprint')return;
   let k=e.key;
+  if(e.target&&e.target.tagName==='SELECT'&&(k==='ArrowLeft'||k==='ArrowRight'||(k>='1'&&k<='9')))return;
   if(k==='?'){e.preventDefault();toggleShortcutsHelp();return;}
   if(k>='1'&&k<='9'){let pg=PAGE_ORDER[Number(k)-1];if(pg&&pg!==currentPageKey())go(pg);return;}
   if(k==='t'||k==='T'){let p=document.getElementById('toolsPanel');if(p){p.hidden=!p.hidden;if(!p.hidden)positionToolsPanel();}return;}
