@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
+  <title>Catvers Typing — My progress</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <div class="app-shell">
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close menu" hidden></button>
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C<span>.</span></span>
+        <span><b>catvers</b><small>typing studio</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="index.html" data-page="home"><span>⌂</span>Dashboard</a>
+        <a class="nav-item" href="courses.html" data-page="learn"><span>▤</span>Learning courses</a>
+        <a class="nav-item" href="practice.html" data-page="practice"><span>⌨</span>Free practice</a>
+        <a class="nav-item" href="test.html" data-page="test"><span>◷</span>Typing test</a>
+        <a class="nav-item" href="games.html" data-page="games"><span>✦</span>Typing games</a>
+        <a class="nav-item active" href="progress.html" data-page="progress"><span>▥</span>My progress</a>
+      </nav>
+      <div class="side-label more-label">PERSONAL</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="review.html" data-page="review"><span>◎</span>Weak-key review</a>
+        <a class="nav-item" href="settings.html" data-page="settings"><span>⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">A</div><div><b>Guest learner</b><small>Beginner · Level 1</small></div><span class="dots">•••</span></div>
+        <div class="side-foot">A CATVERS STUDIO PROJECT</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+        <button class="icon-btn" id="hideTopbar" aria-label="Hide controls" title="Hide controls">×</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">My progress</b></div>
+        <div class="top-actions">
+          <span class="keyboard-status"><i></i> Keyboard ready</span>
+          <button class="icon-btn" title="Notifications">♧</button>
+          <button class="profile-chip"><span class="avatar small">A</span><span class="profile-name">Guest</span><span>⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="page active" id="page-progress">
+          <div class="page-title"><div class="eyebrow">YOUR GROWTH, IN VIEW</div><h1>My progress</h1><p class="muted">Every practice session is a step forward.</p></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-icon purple">⌁</div><small>Best speed</small><strong id="bestWpm">0 <small>WPM</small></strong><span class="stat-note">Your personal best</span></article><article class="stat-card"><div class="stat-icon mint">◎</div><small>Average accuracy</small><strong id="avgAcc">— <small>%</small></strong><span class="stat-note">Across completed sessions</span></article><article class="stat-card"><div class="stat-icon orange">◷</div><small>Sessions</small><strong id="sessions">0</strong><span class="stat-note">Practice and tests</span></article><article class="stat-card"><div class="stat-icon blue">✧</div><small>Characters typed</small><strong id="characters">0</strong><span class="stat-note">Keep building consistency</span></article></div>
+          <div class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">PERFORMANCE</div><h3>Your practice activity</h3></div><span class="tag">THIS WEEK</span></div><div class="chart-bars"><div><i style="height:12%"></i><small>MON</small></div><div><i style="height:28%"></i><small>TUE</small></div><div><i style="height:18%"></i><small>WED</small></div><div><i style="height:45%"></i><small>THU</small></div><div><i style="height:34%"></i><small>FRI</small></div><div><i style="height:62%"></i><small>SAT</small></div><div><i style="height:8%"></i><small>SUN</small></div></div><p class="chart-caption">Your activity chart will become meaningful as you complete sessions. Sample bars are illustrative.</p></div>
+          <div class="panel history-panel"><h3>Recent activity</h3><div id="historyList" class="history-empty">No sessions yet. Complete a practice or typing test to see your history here.</div></div>
+        </section>
+            <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
+    </main>
+  </div>
+  <button class="icon-btn show-controls-fab" id="showControlsFab" aria-label="Show controls" title="Show controls" hidden>☰</button>
+  <button class="tools-fab" id="toolsFab" aria-label="Tools">⚙ Tools</button>
+  <div class="tools-panel" id="toolsPanel" hidden>
+    <div class="tools-title">Tools</div>
+    <div class="tools-row"><button id="zoomOut">− Zoom out</button><span id="zoomLabel">100%</span><button id="zoomIn">+ Zoom in</button></div>
+    <button class="tools-btn" id="zoomReset">Reset zoom</button>
+    <button class="tools-btn" id="goFull">⛶ Full screen</button>
+    <button class="tools-btn" id="exitFull">Exit full screen</button>
+    <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
