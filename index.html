@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
   <title>Catvers Typing — Dashboard</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="light">
   <div class="app-shell">
@@ -65,10 +65,10 @@
             <article class="stat-card"><div class="stat-icon purple">⌁</div><small>Typing speed</small><strong>0 <small>WPM</small></strong><span class="stat-note">Complete a test to begin</span></article>
             <article class="stat-card"><div class="stat-icon mint">◎</div><small>Accuracy</small><strong>— <small>%</small></strong><span class="stat-note">Your accuracy will appear here</span></article>
             <article class="stat-card"><div class="stat-icon orange">◷</div><small>Practice time</small><strong>0 <small>min</small></strong><span class="stat-note">Your time adds up as you learn</span></article>
-            <article class="stat-card"><div class="stat-icon blue">✧</div><small>Lessons done</small><strong>0 <small>/ 24</small></strong><span class="stat-note">One lesson at a time</span></article>
+            <article class="stat-card"><div class="stat-icon blue">✧</div><small>Lessons done</small><strong><span id="lessonsDoneCount">0</span> <small>/ 42</small></strong><span class="stat-note">One lesson at a time</span></article>
           </div>
           <div class="lower-grid">
-            <article class="panel course-panel"><div class="panel-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h3>Start learning</h3></div><span class="tag">BEGINNER</span></div><div class="course-line"><div class="course-symbol">⌨</div><div class="course-info"><b>Touch typing basics</b><small>Home row · 8 lessons · Beginner</small><div class="progress-track"><span style="width:4%"></span></div></div><button class="round-arrow" data-go="learn">→</button></div></article>
+            <article class="panel course-panel"><div class="panel-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h3>Start learning</h3></div><span class="tag">BEGINNER</span></div><div class="course-line"><div class="course-symbol">⌨</div><div class="course-info"><b>Touch typing basics</b><small>6 levels · 42 lessons · Beginner</small><div class="progress-track"><span style="width:4%"></span></div></div><button class="round-arrow" data-go="learn">→</button></div></article>
             <article class="panel quick-panel"><div class="eyebrow">QUICK ACCESS</div><h3>What would you like to do?</h3><div class="quick-actions"><button data-go="practice"><span>⌨</span>Practice</button><button data-go="test"><span>◷</span>Take a test</button><button data-go="games"><span>✦</span>Play a game</button></div></article>
           </div>
           <div class="mobile-tip"><span>↻</span><div><b>Using a phone?</b><small>Rotate to landscape and connect a Bluetooth or USB keyboard for the best typing experience.</small></div></div>
@@ -88,6 +88,6 @@
     <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

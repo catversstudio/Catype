@@ -127,3 +127,152 @@ function setLoggedIn(user){let b=document.getElementById('googleLoginBtn'),o=doc
 async function initGoogleLogin(){let b=document.getElementById('googleLoginBtn');if(!b)return;if(!FIREBASE_CONFIG.apiKey){b.addEventListener('click',()=>notify('Google login ke liye Firebase config chahiye — apna Firebase config bhejo, main laga dunga.'));return;}
 let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>setLoggedIn(u||null));b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
 initGoogleLogin();
+
+/* ---- 42 lessons from lessons.json (6 levels) ---- */
+let LESSON_DATA = null;
+let lessonStars = {};
+try { lessonStars = JSON.parse(localStorage.getItem('catversLessonStars') || '{}'); } catch (e) { lessonStars = {}; }
+function lessonStarsFor(id) { return lessonStars[id] || 0; }
+function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function isLessonUnlocked(lesson) {
+  if (!LESSON_DATA || lesson.order <= 1) return true;
+  let prev = LESSON_DATA.lessons.find(function (l) { return l.order === lesson.order - 1; });
+  return !!(prev && lessonStarsFor(prev.id) >= 1);
+}
+function lessonStarsText(id) { let n = lessonStarsFor(id); return n ? '★'.repeat(n) : '—'; }
+async function loadLessons() {
+  try { let r = await fetch('lessons.json'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
+  renderCourses(); renderLessonPage(); updateLessonCounts();
+}
+function updateLessonCounts() {
+  if (!LESSON_DATA) return;
+  let done = LESSON_DATA.lessons.filter(function (l) { return lessonStarsFor(l.id) >= 1; }).length;
+  let el = document.getElementById('lessonsDoneCount'); if (el) el.textContent = done;
+}
+function renderCourses() {
+  let g = document.getElementById('courseGrid'); if (!g) return;
+  if (!LESSON_DATA) { g.innerHTML = '<p class="muted">Lessons could not be loaded. Check that lessons.json is in the same folder.</p>'; return; }
+  let icons = ['⌨', 'Aa', '↗', '123', '✦', '★'];
+  g.innerHTML = LESSON_DATA.levels.map(function (lv, i) {
+    let done = lv.lessonIds.filter(function (id) { return lessonStarsFor(id) >= 1; }).length;
+    let pct = Math.round(done / lv.lessonIds.length * 100);
+    let name = lv.name.replace(/^Level \d+ - /, '');
+    return '<article class="learning-card' + (i === 0 ? ' featured' : '') + '"><div class="card-top"><span class="course-icon">' + icons[i] + '</span><span class="tag">LEVEL ' + (i + 1) + '</span></div><h3>' + escHtml(name) + '</h3><p>' + escHtml(lv.description) + '</p><div class="course-meta"><span>' + lv.lessonIds.length + ' lessons</span><span>•</span><span>' + done + ' done</span></div><div class="progress-track"><span style="width:' + pct + '%"></span></div><a class="btn btn-primary full" href="lesson.html?level=' + lv.id + '">Open level <span>→</span></a></article>';
+  }).join('');
+}
+let curLesson = null, curDrill = 0, lessonAccepted = '', lessonTotal = 0, lessonMistakes = 0, lessonStart = 0;
+function currentLessonId() {
+  let p = new URLSearchParams(location.search);
+  if (p.get('lesson')) return p.get('lesson');
+  if (p.get('level') && LESSON_DATA) { let lv = LESSON_DATA.levels.find(function (l) { return l.id === p.get('level'); }); if (lv) return lv.lessonIds[0]; }
+  try { if (sessionStorage.getItem('catversLesson') === '1') return 'L01'; } catch (e) {}
+  return 'L01';
+}
+function renderLessonPage() {
+  let list = document.getElementById('lessonList'); let detail = document.getElementById('lessonDetail');
+  if (!list || !detail) return;
+  if (!LESSON_DATA) { list.innerHTML = '<p class="muted">Lessons could not be loaded.</p>'; return; }
+  list.innerHTML = LESSON_DATA.lessons.map(function (l) {
+    let un = isLessonUnlocked(l); let st = lessonStarsFor(l.id);
+    return '<button class="lesson-item' + (curLesson && l.id === curLesson.id ? ' selected' : '') + '" data-lesson="' + l.id + '"' + (un ? '' : ' disabled') + '><span>' + String(l.order).padStart(2, '0') + '</span><b>' + escHtml(l.title) + '</b><i>' + (un ? (st ? '★'.repeat(st) : 'Open') : 'Locked') + '</i></button>';
+  }).join('');
+  list.querySelectorAll('[data-lesson]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      let l = LESSON_DATA.lessons.find(function (x) { return x.id === b.dataset.lesson; });
+      if (!isLessonUnlocked(l)) { notify('Pehle pichla lesson pass karo — 1 star chahiye.'); return; }
+      try { history.replaceState(null, '', 'lesson.html?lesson=' + l.id); } catch (e) {}
+      loadLesson(l.id); markLessonSelected();
+    });
+  });
+  if (!curLesson) loadLesson(currentLessonId());
+  markLessonSelected();
+}
+function markLessonSelected() {
+  document.querySelectorAll('#lessonList [data-lesson]').forEach(function (b) { b.classList.toggle('selected', curLesson && b.dataset.lesson === curLesson.id); });
+}
+function loadLesson(id) {
+  if (!LESSON_DATA) return;
+  curLesson = LESSON_DATA.lessons.find(function (l) { return l.id === id; }) || LESSON_DATA.lessons[0];
+  curDrill = 0; lessonAccepted = ''; lessonTotal = 0; lessonMistakes = 0; lessonStart = 0;
+  renderLessonDetail();
+}
+function renderLessonDetail() {
+  let d = document.getElementById('lessonDetail'); if (!d || !curLesson) return;
+  let lvl = LESSON_DATA.levels.find(function (l) { return l.id === curLesson.levelId; });
+  let keys = (curLesson.newKeys || []).map(function (k) { return '<span class="key-chip">' + escHtml(k) + '</span>'; }).join(' ');
+  d.innerHTML = '<div class="lesson-badge">' + escHtml(lvl ? lvl.name : '') + ' · LESSON ' + curLesson.order + ' OF 42</div>'
+    + '<h2>' + escHtml(curLesson.title) + '</h2><p>' + escHtml(curLesson.description) + '</p>'
+    + '<div class="tip-box">✦ ' + escHtml(curLesson.tip) + '</div>'
+    + '<p class="muted">New keys: ' + keys + '<br>Pass: ' + curLesson.pass.minWpm + ' WPM, ' + curLesson.pass.minAccuracy + '% accuracy · Stars: ' + lessonStarsText(curLesson.id) + '</p>'
+    + '<div class="drill-row">' + curLesson.drills.map(function (dr, i) { return '<button class="duration drill-btn' + (i === curDrill ? ' active' : '') + '" data-drill="' + i + '">Drill ' + (i + 1) + '</button>'; }).join('') + '</div>'
+    + '<div class="typing-workspace" style="margin-top:15px"><div class="typing-metrics"><div><small>WPM</small><b id="lessonWpm">0</b></div><div><small>ACCURACY</small><b id="lessonAcc">—</b></div><div><small>PROGRESS</small><b id="lessonProg">0%</b></div></div>'
+    + '<div class="prompt-label">TYPE THIS DRILL</div><div class="typing-prompt" id="lessonPrompt"></div>'
+    + '<textarea class="typing-input" id="lessonInput" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Click here and type — wrong key will not move ahead"></textarea>'
+    + '<div class="typing-footer"><span id="lessonFeedback">Click the typing area to begin.</span><span>Strict mode · wrong key blocks</span></div>'
+    + '<div id="lessonResult" style="margin-top:12px"></div></div>'
+    + '<button class="btn btn-primary" id="lessonNext">Next lesson →</button>';
+  d.querySelectorAll('[data-drill]').forEach(function (b) {
+    b.addEventListener('click', function () { curDrill = Number(b.dataset.drill); renderLessonDetail(); });
+  });
+  let next = document.getElementById('lessonNext');
+  if (next) next.addEventListener('click', function () {
+    let nx = LESSON_DATA.lessons.find(function (l) { return l.order === curLesson.order + 1; });
+    if (!nx) { notify('Final exam complete — you are a master typist!'); return; }
+    if (!isLessonUnlocked(nx)) { notify('Pehle is lesson ko pass karo — 1 star chahiye.'); return; }
+    try { history.replaceState(null, '', 'lesson.html?lesson=' + nx.id); } catch (e) {}
+    loadLesson(nx.id); markLessonSelected();
+  });
+  setupLessonTyping();
+}
+function setupLessonTyping() {
+  let drill = curLesson.drills[curDrill]; let text = drill.text;
+  let promptEl = document.getElementById('lessonPrompt'); let input = document.getElementById('lessonInput');
+  if (!promptEl || !input) return;
+  buildPrompt(promptEl, text);
+  lessonAccepted = ''; lessonTotal = 0; lessonMistakes = 0; lessonStart = 0;
+  input.addEventListener('input', function () {
+    let v = input.value;
+    if (v.length < lessonAccepted.length) { lessonAccepted = v; }
+    else if (v.length > lessonAccepted.length) {
+      lessonTotal++;
+      let nw = v[v.length - 1], ex = text[lessonAccepted.length];
+      if (nw !== ex) {
+        lessonMistakes++; input.value = lessonAccepted;
+        try { input.setSelectionRange(lessonAccepted.length, lessonAccepted.length); } catch (e) {}
+        if (navigator.vibrate) try { navigator.vibrate(50); } catch (e) {}
+        let sp = promptEl.children; if (sp[lessonAccepted.length]) sp[lessonAccepted.length].className = 'tc bad';
+        document.getElementById('lessonFeedback').textContent = 'Galat key — sahi key type karo, tabhi aage badhoge.';
+        return;
+      }
+      lessonAccepted = v;
+    }
+    if (!lessonStart) lessonStart = Date.now();
+    paintPrompt(promptEl, text, lessonAccepted);
+    let mins = Math.max((Date.now() - lessonStart) / 60000, 0.05);
+    let wpm = Math.round((lessonAccepted.length / 5) / mins);
+    let acc = lessonTotal ? Math.round((lessonTotal - lessonMistakes) / lessonTotal * 100) : 100;
+    document.getElementById('lessonWpm').textContent = wpm;
+    document.getElementById('lessonAcc').textContent = acc + '%';
+    document.getElementById('lessonProg').textContent = Math.min(100, Math.round(lessonAccepted.length / text.length * 100)) + '%';
+    document.getElementById('lessonFeedback').textContent = 'Keep going — accuracy ' + acc + '%.';
+    if (lessonAccepted.length >= text.length) finishLessonDrill(wpm, acc);
+  });
+  input.addEventListener('blur', function () { setTypingLock(false); });
+}
+function finishLessonDrill(wpm, acc) {
+  setTypingLock(false);
+  let p = curLesson.pass; let stars = 0;
+  if (wpm >= p.minWpm && acc >= p.minAccuracy) stars = 1;
+  if (wpm >= p.minWpm + 5 && acc >= 95) stars = 2;
+  if (wpm >= p.minWpm + 10 && acc >= 98) stars = 3;
+  if (stars > lessonStarsFor(curLesson.id)) {
+    lessonStars[curLesson.id] = stars;
+    try { localStorage.setItem('catversLessonStars', JSON.stringify(lessonStars)); } catch (e) {}
+  }
+  try { saveSession({ typed: lessonAccepted, wpm: wpm, accuracy: acc }, 'Lesson ' + curLesson.id); } catch (e) {}
+  let r = document.getElementById('lessonResult');
+  if (r) r.innerHTML = '<div class="tip-box">✦ Drill complete — ' + wpm + ' WPM, ' + acc + '% accuracy. Stars: ' + (stars ? '★'.repeat(stars) : 'No star yet — pass needs ' + p.minWpm + ' WPM and ' + p.minAccuracy + '%. Try again!') + '</div>';
+  notify(stars ? 'Lesson passed — ' + stars + ' star' + (stars > 1 ? 's' : '') + '!' : 'Drill done — pass ke liye ' + p.minWpm + ' WPM aur ' + p.minAccuracy + '% chahiye.');
+  updateLessonCounts(); renderLessonPage();
+}
+loadLessons();

@@ -1,0 +1,5359 @@
+{
+ "meta": {
+  "name": "TypeMaster - Typing Practice Data",
+  "version": "1.0.0",
+  "language": "en",
+  "layout": "QWERTY-US",
+  "levels": 6,
+  "lessons": 42,
+  "description": "Complete lesson data for a beginner-to-expert touch typing website."
+ },
+ "device": {
+  "keyboardInput": {
+   "method": "Listen to the browser 'keydown' event (event.key). Any USB or Bluetooth keyboard works automatically; no pairing is needed inside the website.",
+   "ignoreKeys": [
+    "Control",
+    "Alt",
+    "Meta",
+    "CapsLock",
+    "Tab",
+    "Escape",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ],
+   "preventDefaultFor": [
+    " ",
+    "'",
+    "/",
+    "Backspace"
+   ]
+  },
+  "responsive": {
+   "breakpoints": {
+    "mobilePortrait": 0,
+    "mobileLandscape": 480,
+    "tablet": 768,
+    "desktop": 1100
+   },
+   "mobile": {
+    "recommendLandscape": true,
+    "showRotatePrompt": true,
+    "rotatePromptText": "Rotate your phone to landscape and connect a keyboard for the best experience.",
+    "useHiddenInput": true,
+    "hiddenInputAttributes": {
+     "autocapitalize": "off",
+     "autocomplete": "off",
+     "autocorrect": "off",
+     "spellcheck": false
+    },
+    "showOnScreenKeyboard": true
+   }
+  },
+  "keyboardDetection": {
+   "hint": "Detect a physical keyboard when a keydown event arrives with a non-virtual key; otherwise show the on-screen keyboard."
+  }
+ },
+ "keyboard": {
+  "rows": {
+   "number": [
+    "`",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "0",
+    "-",
+    "="
+   ],
+   "top": [
+    "q",
+    "w",
+    "e",
+    "r",
+    "t",
+    "y",
+    "u",
+    "i",
+    "o",
+    "p",
+    "[",
+    "]",
+    "\\"
+   ],
+   "home": [
+    "a",
+    "s",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    ";",
+    "'"
+   ],
+   "bottom": [
+    "z",
+    "x",
+    "c",
+    "v",
+    "b",
+    "n",
+    "m",
+    ",",
+    ".",
+    "/"
+   ]
+  },
+  "shiftMap": {
+   "`": "~",
+   "1": "!",
+   "2": "@",
+   "3": "#",
+   "4": "$",
+   "5": "%",
+   "6": "^",
+   "7": "&",
+   "8": "*",
+   "9": "(",
+   "0": ")",
+   "-": "_",
+   "=": "+",
+   "[": "{",
+   "]": "}",
+   "\\": "|",
+   ";": ":",
+   "'": "\"",
+   ",": "<",
+   ".": ">",
+   "/": "?",
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "d": "D",
+   "e": "E",
+   "f": "F",
+   "g": "G",
+   "h": "H",
+   "i": "I",
+   "j": "J",
+   "k": "K",
+   "l": "L",
+   "m": "M",
+   "n": "N",
+   "o": "O",
+   "p": "P",
+   "q": "Q",
+   "r": "R",
+   "s": "S",
+   "t": "T",
+   "u": "U",
+   "v": "V",
+   "w": "W",
+   "x": "X",
+   "y": "Y",
+   "z": "Z"
+  },
+  "fingers": {
+   "left-pinky": "`1qaz",
+   "left-ring": "2wsx",
+   "left-middle": "3edc",
+   "left-index": "45rtfgvb",
+   "right-index": "67yuhjnm",
+   "right-middle": "8ik,",
+   "right-ring": "9ol.",
+   "right-pinky": "0-=p[]\\;'/",
+   "thumbs": " "
+  },
+  "keyToFinger": {
+   "`": "left-pinky",
+   "1": "left-pinky",
+   "q": "left-pinky",
+   "a": "left-pinky",
+   "z": "left-pinky",
+   "2": "left-ring",
+   "w": "left-ring",
+   "s": "left-ring",
+   "x": "left-ring",
+   "3": "left-middle",
+   "e": "left-middle",
+   "d": "left-middle",
+   "c": "left-middle",
+   "4": "left-index",
+   "5": "left-index",
+   "r": "left-index",
+   "t": "left-index",
+   "f": "left-index",
+   "g": "left-index",
+   "v": "left-index",
+   "b": "left-index",
+   "6": "right-index",
+   "7": "right-index",
+   "y": "right-index",
+   "u": "right-index",
+   "h": "right-index",
+   "j": "right-index",
+   "n": "right-index",
+   "m": "right-index",
+   "8": "right-middle",
+   "i": "right-middle",
+   "k": "right-middle",
+   ",": "right-middle",
+   "9": "right-ring",
+   "o": "right-ring",
+   "l": "right-ring",
+   ".": "right-ring",
+   "0": "right-pinky",
+   "-": "right-pinky",
+   "=": "right-pinky",
+   "p": "right-pinky",
+   "[": "right-pinky",
+   "]": "right-pinky",
+   "\\": "right-pinky",
+   ";": "right-pinky",
+   "'": "right-pinky",
+   "/": "right-pinky",
+   " ": "thumbs"
+  },
+  "homeKeys": [
+   "a",
+   "s",
+   "d",
+   "f",
+   "j",
+   "k",
+   "l",
+   ";"
+  ],
+  "homeBumps": [
+   "f",
+   "j"
+  ],
+  "fingerColors": {
+   "left-pinky": "#f97316",
+   "left-ring": "#eab308",
+   "left-middle": "#22c55e",
+   "left-index": "#06b6d4",
+   "right-index": "#3b82f6",
+   "right-middle": "#8b5cf6",
+   "right-ring": "#ec4899",
+   "right-pinky": "#ef4444",
+   "thumbs": "#94a3b8"
+  }
+ },
+ "scoring": {
+  "wpm": "(correctChars / 5) / minutes",
+  "grossWpm": "(allTypedChars / 5) / minutes",
+  "accuracy": "correctChars / totalTypedChars * 100",
+  "errorRule": "A wrong key is counted once; the cursor does not advance until the correct key is pressed (strict mode) or advances with the error marked (free mode).",
+  "modes": [
+   "strict",
+   "free"
+  ],
+  "backspace": "allowed in free mode only; counts as a correction",
+  "stars": {
+   "one": "Meet minWpm and minAccuracy",
+   "two": "+5 WPM and 95% accuracy",
+   "three": "+10 WPM and 98% accuracy"
+  },
+  "unlockRule": "Next lesson unlocks after earning at least 1 star on the current lesson.",
+  "speedLevels": [
+   {
+    "min": 0,
+    "name": "Starter"
+   },
+   {
+    "min": 15,
+    "name": "Beginner"
+   },
+   {
+    "min": 25,
+    "name": "Learner"
+   },
+   {
+    "min": 35,
+    "name": "Average"
+   },
+   {
+    "min": 45,
+    "name": "Skilled"
+   },
+   {
+    "min": 60,
+    "name": "Fast"
+   },
+   {
+    "min": 80,
+    "name": "Expert"
+   },
+   {
+    "min": 100,
+    "name": "Master"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "id": "lv1",
+   "name": "Level 1 - Home Row",
+   "description": "Place your fingers on the home row (ASDF JKL;) and learn the keys your fingers rest on.",
+   "lessonIds": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06"
+   ]
+  },
+  {
+   "id": "lv2",
+   "name": "Level 2 - Top Row",
+   "description": "Reach up from the home row to the QWERTY row.",
+   "lessonIds": [
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12"
+   ]
+  },
+  {
+   "id": "lv3",
+   "name": "Level 3 - Bottom Row",
+   "description": "Reach down to Z X C V B N M and the punctuation beside them.",
+   "lessonIds": [
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18"
+   ]
+  },
+  {
+   "id": "lv4",
+   "name": "Level 4 - Capitals, Punctuation, Numbers & Symbols",
+   "description": "Complete the keyboard: Shift, punctuation, the number row and symbols.",
+   "lessonIds": [
+    "L19",
+    "L20",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L25"
+   ]
+  },
+  {
+   "id": "lv5",
+   "name": "Level 5 - Words & Sentences",
+   "description": "Build flow and rhythm with real words, patterns and sentences.",
+   "lessonIds": [
+    "L26",
+    "L27",
+    "L28",
+    "L29",
+    "L30",
+    "L31",
+    "L32",
+    "L33",
+    "L34"
+   ]
+  },
+  {
+   "id": "lv6",
+   "name": "Level 6 - Advanced & Expert",
+   "description": "Speed, accuracy, code and long passages. Become a master typist.",
+   "lessonIds": [
+    "L35",
+    "L36",
+    "L37",
+    "L38",
+    "L39",
+    "L40",
+    "L41",
+    "L42"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L01",
+   "order": 1,
+   "levelId": "lv1",
+   "title": "Keys F and J",
+   "description": "Learn 'f' and 'j' on the home row.",
+   "tip": "Keep your fingers curved and return them to the home row after every key. Use your thumb for Space. Eyes on the screen.",
+   "kind": "keys",
+   "newKeys": [
+    "f",
+    "j"
+   ],
+   "fingers": [
+    {
+     "key": "f",
+     "finger": "left-index",
+     "hint": "Press 'f' with your left index."
+    },
+    {
+     "key": "j",
+     "finger": "right-index",
+     "hint": "Press 'j' with your right index."
+    }
+   ],
+   "allowedChars": " fj",
+   "drills": [
+    {
+     "id": "L01-D1",
+     "text": "ff jj ff jj ff jj ff jj ff jj ff jj",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L01-D2",
+     "text": "fj jf fj jf fj jf fj jf fj jf fj jf fj jf",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L01-D3",
+     "text": "fff jjj fjf jfj fff jjj fjf jfj fff jjj fjf jfj",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L01-D4",
+     "text": "ffj jfjfj jjjj jjjj fffj jfjfj fjf jjjj fjfjj jfffj fffj jfffj",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L01-D5",
+     "text": "jffj jffff jffj fjjf jffjj fjfj fjfj jjjj jjjf fjjff jffjj jjjjf fjjfj",
+     "chars": 70,
+     "words": 14.0
+    }
+   ],
+   "pass": {
+    "minWpm": 6,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L02",
+   "order": 2,
+   "levelId": "lv1",
+   "title": "Keys D and K",
+   "description": "Learn 'd' and 'k' on the home row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "d",
+    "k"
+   ],
+   "fingers": [
+    {
+     "key": "d",
+     "finger": "left-middle",
+     "hint": "Press 'd' with your left middle."
+    },
+    {
+     "key": "k",
+     "finger": "right-middle",
+     "hint": "Press 'k' with your right middle."
+    }
+   ],
+   "allowedChars": " dfjk",
+   "drills": [
+    {
+     "id": "L02-D1",
+     "text": "dd kk dd kk dd kk dd kk dd kk dd kk",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L02-D2",
+     "text": "dk kd dk kd dk kd dk kd dk kd dk kd dk kd",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L02-D3",
+     "text": "ddd kkk dkd kdk ddd kkk dkd kdk ddd kkk dkd kdk",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L02-D4",
+     "text": "kdfj ddkd djkk dddk kkkkk kdk dkd fdk fdk kdfj ddk ddj ddkd",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L02-D5",
+     "text": "jkkk dkdfd jkd jdk jdkkk kkd kkd ddjf jdkkk jdk jjkkd fkd ddk dddj dkkjf",
+     "chars": 72,
+     "words": 14.4
+    }
+   ],
+   "pass": {
+    "minWpm": 6,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L03",
+   "order": 3,
+   "levelId": "lv1",
+   "title": "Keys S and L",
+   "description": "Learn 's' and 'l' on the home row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "s",
+    "l"
+   ],
+   "fingers": [
+    {
+     "key": "s",
+     "finger": "left-ring",
+     "hint": "Press 's' with your left ring."
+    },
+    {
+     "key": "l",
+     "finger": "right-ring",
+     "hint": "Press 'l' with your right ring."
+    }
+   ],
+   "allowedChars": " dfjkls",
+   "drills": [
+    {
+     "id": "L03-D1",
+     "text": "ss ll ss ll ss ll ss ll ss ll ss ll",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L03-D2",
+     "text": "sl ls sl ls sl ls sl ls sl ls sl ls sl ls",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L03-D3",
+     "text": "sss lll sls lsl sss lll sls lsl sss lll sls lsl",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L03-D4",
+     "text": "fsss jss jlss sssff sss lsskj sll sllss sss dss ssdd kdsls",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L03-D5",
+     "text": "lsss kllsl llls slf jlsl jll lsss lsss lsld ssssl sfsll lsd llj jlsl lsss",
+     "chars": 73,
+     "words": 14.6
+    }
+   ],
+   "pass": {
+    "minWpm": 6,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L04",
+   "order": 4,
+   "levelId": "lv1",
+   "title": "Keys A and ;",
+   "description": "Learn 'a' and ';' on the home row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "a",
+    ";"
+   ],
+   "fingers": [
+    {
+     "key": "a",
+     "finger": "left-pinky",
+     "hint": "Press 'a' with your left pinky."
+    },
+    {
+     "key": ";",
+     "finger": "right-pinky",
+     "hint": "Press ';' with your right pinky."
+    }
+   ],
+   "allowedChars": " ;adfjkls",
+   "drills": [
+    {
+     "id": "L04-D1",
+     "text": "aa ;; aa ;; aa ;; aa ;; aa ;; aa ;;",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L04-D2",
+     "text": "a; ;a a; ;a a; ;a a; ;a a; ;a a; ;a a; ;a",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L04-D3",
+     "text": "aaa ;;; a;a ;a; aaa ;;; a;a ;a; aaa ;;; a;a ;a;",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L04-D4",
+     "text": "kaa; ;;l ;;;l s;a ;;;l aaf sa;; sa;; ;;ja ;a;jj dd;; s;a kdaa",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L04-D5",
+     "text": "dads lass; asks flask dads add asks as a alfalfa salad alfalfa",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L04-D6",
+     "text": "as dad; ask dad; asks falls ask dads; asks add falls ask ask",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L04-D7",
+     "text": "dalk; dad; add salad flask dads; ask lass ask dalk; asks all;",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L04-D8",
+     "text": "as falls; fall; alfalfa; alfalfa; falls; ask falls; skald; fad sad dad;",
+     "chars": 71,
+     "words": 14.2
+    }
+   ],
+   "pass": {
+    "minWpm": 7,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L05",
+   "order": 5,
+   "levelId": "lv1",
+   "title": "Keys G and H",
+   "description": "Learn 'g' and 'h' on the home row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "g",
+    "h"
+   ],
+   "fingers": [
+    {
+     "key": "g",
+     "finger": "left-index",
+     "hint": "Press 'g' with your left index."
+    },
+    {
+     "key": "h",
+     "finger": "right-index",
+     "hint": "Press 'h' with your right index."
+    }
+   ],
+   "allowedChars": " ;adfghjkls",
+   "drills": [
+    {
+     "id": "L05-D1",
+     "text": "gg hh gg hh gg hh gg hh gg hh gg hh",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L05-D2",
+     "text": "gh hg gh hg gh hg gh hg gh hg gh hg gh hg",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L05-D3",
+     "text": "ggg hhh ghg hgh ggg hhh ghg hgh ggg hhh ghg hgh",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L05-D4",
+     "text": "hhhh gh; kgg kgg gh; sjggh akhhh kgh kghg hhhsk sjggh hghj;",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L05-D5",
+     "text": "sags; shall; lags flag jag lags gas has sag hall; hall; flags",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L05-D6",
+     "text": "gash shad jag gal slash; hags had gas flags gas gal shad gas",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L05-D7",
+     "text": "jag hags hash gas lag lash; lad lash; ask; alfalfa; slash",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L05-D8",
+     "text": "hash; halls; as dads; has had; slash dads; flask; sad ask falls shall",
+     "chars": 69,
+     "words": 13.8
+    }
+   ],
+   "pass": {
+    "minWpm": 8,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L06",
+   "order": 6,
+   "levelId": "lv1",
+   "title": "Home Row Review",
+   "description": "Mix every home row key you learned so far.",
+   "tip": "Aim for accuracy first. Speed comes naturally.",
+   "kind": "keys",
+   "newKeys": [
+    "a",
+    "s",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    ";"
+   ],
+   "fingers": [
+    {
+     "key": "a",
+     "finger": "left-pinky",
+     "hint": "Press 'a' with your left pinky."
+    },
+    {
+     "key": "s",
+     "finger": "left-ring",
+     "hint": "Press 's' with your left ring."
+    },
+    {
+     "key": "d",
+     "finger": "left-middle",
+     "hint": "Press 'd' with your left middle."
+    },
+    {
+     "key": "f",
+     "finger": "left-index",
+     "hint": "Press 'f' with your left index."
+    },
+    {
+     "key": "g",
+     "finger": "left-index",
+     "hint": "Press 'g' with your left index."
+    },
+    {
+     "key": "h",
+     "finger": "right-index",
+     "hint": "Press 'h' with your right index."
+    },
+    {
+     "key": "j",
+     "finger": "right-index",
+     "hint": "Press 'j' with your right index."
+    },
+    {
+     "key": "k",
+     "finger": "right-middle",
+     "hint": "Press 'k' with your right middle."
+    },
+    {
+     "key": "l",
+     "finger": "right-ring",
+     "hint": "Press 'l' with your right ring."
+    },
+    {
+     "key": ";",
+     "finger": "right-pinky",
+     "hint": "Press ';' with your right pinky."
+    }
+   ],
+   "allowedChars": " ;adfghjkls",
+   "drills": [
+    {
+     "id": "L06-D1",
+     "text": ";g kdlh hl a;l ash ;g fdks sssj lssg ;h lssg hl alf ;dgg ;h",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L06-D2",
+     "text": "hfja hf gal hf fsfs hf daa ;j dj gdaf as aghd ;a hf dks ;kk",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L06-D3",
+     "text": "f;g aalf akhs ahs d;k dl kdh aalf safg fls akhs akk hd dl",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L06-D4",
+     "text": "ksh ajak ;ghl s;jjk dlhf lh;s; kgglj fg;d ajak ;lhk s;fs fj;fj",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L06-D5",
+     "text": "asks sad; halls; shall halls; lass falls; dad; gag; sag; sash;",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L06-D6",
+     "text": "flask had fall; slash lass; lass; fall; fall; skald gal salad",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L06-D7",
+     "text": "fall fall lag; dalk dads; fad lag; gal sag lass; all jag;",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L06-D8",
+     "text": "flags flag; asks as; asks flask had flask salad gas; gash sad; sags skald;",
+     "chars": 74,
+     "words": 14.8
+    }
+   ],
+   "pass": {
+    "minWpm": 8,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L07",
+   "order": 7,
+   "levelId": "lv2",
+   "title": "Keys E and I",
+   "description": "Learn 'e' and 'i' on the top row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "e",
+    "i"
+   ],
+   "fingers": [
+    {
+     "key": "e",
+     "finger": "left-middle",
+     "hint": "Press 'e' with your left middle."
+    },
+    {
+     "key": "i",
+     "finger": "right-middle",
+     "hint": "Press 'i' with your right middle."
+    }
+   ],
+   "allowedChars": " ;adefghijkls",
+   "drills": [
+    {
+     "id": "L07-D1",
+     "text": "ee ii ee ii ee ii ee ii ee ii ee ii",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L07-D2",
+     "text": "ei ie ei ie ei ie ei ie ei ie ei ie ei ie",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L07-D3",
+     "text": "eee iii eie iei eee iii eie iei eee iii eie iei",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L07-D4",
+     "text": "iefk keei eigk ii; eei; ageii iiiih sie eeiie egie lei lei",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L07-D5",
+     "text": "lead head did head life his said; high; idea; he said; feel",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L07-D6",
+     "text": "she ease did; sea; head; he field field sea; feel; less if;",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L07-D7",
+     "text": "flags; sags jag; his hall field; has jag; fad lash lags; shad",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L07-D8",
+     "text": "gal self; lass; ease falls did dads; flask; sea gash ease lad half fad",
+     "chars": 70,
+     "words": 14.0
+    }
+   ],
+   "pass": {
+    "minWpm": 8,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L08",
+   "order": 8,
+   "levelId": "lv2",
+   "title": "Keys R and U",
+   "description": "Learn 'r' and 'u' on the top row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "r",
+    "u"
+   ],
+   "fingers": [
+    {
+     "key": "r",
+     "finger": "left-index",
+     "hint": "Press 'r' with your left index."
+    },
+    {
+     "key": "u",
+     "finger": "right-index",
+     "hint": "Press 'u' with your right index."
+    }
+   ],
+   "allowedChars": " ;adefghijklrsu",
+   "drills": [
+    {
+     "id": "L08-D1",
+     "text": "rr uu rr uu rr uu rr uu rr uu rr uu",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L08-D2",
+     "text": "ru ur ru ur ru ur ru ur ru ur ru ur ru ur",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L08-D3",
+     "text": "rrr uuu rur uru rrr uuu rur uru rrr uuu rur uru",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L08-D4",
+     "text": "uurii uuu rurud rhur uuje rrui rurud ruhs uuu iuu uuuj iruu",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L08-D5",
+     "text": "laugh use here; usual her; here; her; free; girl; are her;",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L08-D6",
+     "text": "laugh; area air heard full figure; usual full heard air laugh;",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L08-D7",
+     "text": "dads; did; fill as read free; ease did; girl skald shad; all",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L08-D8",
+     "text": "fish life; high rule; slash gas ease fire; girl all; dads his; see; glad",
+     "chars": 72,
+     "words": 14.4
+    }
+   ],
+   "pass": {
+    "minWpm": 9,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L09",
+   "order": 9,
+   "levelId": "lv2",
+   "title": "Keys T and Y",
+   "description": "Learn 't' and 'y' on the top row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "t",
+    "y"
+   ],
+   "fingers": [
+    {
+     "key": "t",
+     "finger": "left-index",
+     "hint": "Press 't' with your left index."
+    },
+    {
+     "key": "y",
+     "finger": "right-index",
+     "hint": "Press 'y' with your right index."
+    }
+   ],
+   "allowedChars": " ;adefghijklrstuy",
+   "drills": [
+    {
+     "id": "L09-D1",
+     "text": "tt yy tt yy tt yy tt yy tt yy tt yy",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L09-D2",
+     "text": "ty yt ty yt ty yt ty yt ty yt ty yt ty yt",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L09-D3",
+     "text": "ttt yyy tyt yty ttt yyy tyt yty ttt yyy tyt yty",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L09-D4",
+     "text": "ytl tyyj khty yttg yy;; tyyj tttt yttfr tyyr ttsy rhyt rhyt",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L09-D5",
+     "text": "tire; that; fly tell study test eye; year; let try this get;",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L09-D6",
+     "text": "stead this street let say; this talk; street heat; this fly;",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L09-D7",
+     "text": "lads gag had; stead; gash; ask; let that these; gag us list",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L09-D8",
+     "text": "light; fad dalk; these; rest his; light; sad; get hall; talk see if use",
+     "chars": 71,
+     "words": 14.2
+    }
+   ],
+   "pass": {
+    "minWpm": 10,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L10",
+   "order": 10,
+   "levelId": "lv2",
+   "title": "Keys W and O",
+   "description": "Learn 'w' and 'o' on the top row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "w",
+    "o"
+   ],
+   "fingers": [
+    {
+     "key": "w",
+     "finger": "left-ring",
+     "hint": "Press 'w' with your left ring."
+    },
+    {
+     "key": "o",
+     "finger": "right-ring",
+     "hint": "Press 'o' with your right ring."
+    }
+   ],
+   "allowedChars": " ;adefghijklorstuwy",
+   "drills": [
+    {
+     "id": "L10-D1",
+     "text": "ww oo ww oo ww oo ww oo ww oo ww oo",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L10-D2",
+     "text": "wo ow wo ow wo ow wo ow wo ow wo ow wo ow",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L10-D3",
+     "text": "www ooo wow owo www ooo wow owo www ooo wow owo",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L10-D4",
+     "text": "ooweh wwdo fwoo wwa wwdo jwow wwa wwwi gwoo owhf klooo jwow",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L10-D5",
+     "text": "wait; together ago; gold; whole; does toward few; or your;",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L10-D6",
+     "text": "world world world wheel took; took; world told; why; walk;",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L10-D7",
+     "text": "road that late; fly; short ago; wait; hold their; work wheel;",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L10-D8",
+     "text": "few stood field left study; lass through lags figure out; dry; sure sags",
+     "chars": 72,
+     "words": 14.4
+    }
+   ],
+   "pass": {
+    "minWpm": 10,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L11",
+   "order": 11,
+   "levelId": "lv2",
+   "title": "Keys Q and P",
+   "description": "Learn 'q' and 'p' on the top row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "q",
+    "p"
+   ],
+   "fingers": [
+    {
+     "key": "q",
+     "finger": "left-pinky",
+     "hint": "Press 'q' with your left pinky."
+    },
+    {
+     "key": "p",
+     "finger": "right-pinky",
+     "hint": "Press 'p' with your right pinky."
+    }
+   ],
+   "allowedChars": " ;adefghijklopqrstuwy",
+   "drills": [
+    {
+     "id": "L11-D1",
+     "text": "qq pp qq pp qq pp qq pp qq pp qq pp",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L11-D2",
+     "text": "qp pq qp pq qp pq qp pq qp pq qp pq qp pq",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L11-D3",
+     "text": "qqq ppp qpq pqp qqq ppp qpq pqp qqq ppp qpq pqp",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L11-D4",
+     "text": "kqpq qppee kqpq ;hqq qpa lpp qppg qpoh qppf kqpq wsqqq wpp",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L11-D5",
+     "text": "support spell play; surprise; press keep pull surprise; support",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L11-D6",
+     "text": "port port pose keep put; spell; put; up keep paper; pass;",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L11-D7",
+     "text": "year were lag; paper sea yes last test does rest people; skald;",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L11-D8",
+     "text": "feet year shall; just ready; less dad; follow lads; of well; yesterday;",
+     "chars": 71,
+     "words": 14.2
+    }
+   ],
+   "pass": {
+    "minWpm": 10,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L12",
+   "order": 12,
+   "levelId": "lv2",
+   "title": "Top Row Review",
+   "description": "Mix every top row key you learned so far.",
+   "tip": "Aim for accuracy first. Speed comes naturally.",
+   "kind": "keys",
+   "newKeys": [
+    "q",
+    "w",
+    "e",
+    "r",
+    "t",
+    "y",
+    "u",
+    "i",
+    "o",
+    "p"
+   ],
+   "fingers": [
+    {
+     "key": "q",
+     "finger": "left-pinky",
+     "hint": "Press 'q' with your left pinky."
+    },
+    {
+     "key": "w",
+     "finger": "left-ring",
+     "hint": "Press 'w' with your left ring."
+    },
+    {
+     "key": "e",
+     "finger": "left-middle",
+     "hint": "Press 'e' with your left middle."
+    },
+    {
+     "key": "r",
+     "finger": "left-index",
+     "hint": "Press 'r' with your left index."
+    },
+    {
+     "key": "t",
+     "finger": "left-index",
+     "hint": "Press 't' with your left index."
+    },
+    {
+     "key": "y",
+     "finger": "right-index",
+     "hint": "Press 'y' with your right index."
+    },
+    {
+     "key": "u",
+     "finger": "right-index",
+     "hint": "Press 'u' with your right index."
+    },
+    {
+     "key": "i",
+     "finger": "right-middle",
+     "hint": "Press 'i' with your right middle."
+    },
+    {
+     "key": "o",
+     "finger": "right-ring",
+     "hint": "Press 'o' with your right ring."
+    },
+    {
+     "key": "p",
+     "finger": "right-pinky",
+     "hint": "Press 'p' with your right pinky."
+    }
+   ],
+   "allowedChars": " ;adefghijklopqrstuwy",
+   "drills": [
+    {
+     "id": "L12-D1",
+     "text": "rop yei iotr iotr pt yo ewrp oppy eptu iotr pt pi iotr qyy",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L12-D2",
+     "text": "ep pp ru ru wpp ieu oi qu urqw tr qu iq qu wpp ieu qq tr prw",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L12-D3",
+     "text": "pw tuou tuou utp pw tw ippo tot pw wy tot qiqt tw uio eiu",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L12-D4",
+     "text": "rud qwp ropr oqy irlu uej peela ropr ;der wquu hwi ttog rur",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L12-D5",
+     "text": "appear; high here grow of; usual off red head; stay; two what;",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L12-D6",
+     "text": "up stead say; through; slow; pass through; through; pass slow;",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L12-D7",
+     "text": "up; dad shape; ask whole say try lads lags; it; it; sash eye",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L12-D8",
+     "text": "hear; has your; it; put life who; state like start play sag see glad told",
+     "chars": 73,
+     "words": 14.6
+    }
+   ],
+   "pass": {
+    "minWpm": 11,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L13",
+   "order": 13,
+   "levelId": "lv3",
+   "title": "Keys V and M",
+   "description": "Learn 'v' and 'm' on the bottom row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "v",
+    "m"
+   ],
+   "fingers": [
+    {
+     "key": "v",
+     "finger": "left-index",
+     "hint": "Press 'v' with your left index."
+    },
+    {
+     "key": "m",
+     "finger": "right-index",
+     "hint": "Press 'm' with your right index."
+    }
+   ],
+   "allowedChars": " ;adefghijklmopqrstuvwy",
+   "drills": [
+    {
+     "id": "L13-D1",
+     "text": "vv mm vv mm vv mm vv mm vv mm vv mm",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L13-D2",
+     "text": "vm mv vm mv vm mv vm mv vm mv vm mv vm mv",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L13-D3",
+     "text": "vvv mmm vmv mvm vvv mmm vmv mvm vvv mmm vmv mvm",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L13-D4",
+     "text": "utvvm kfmmv utvvm mvlm mvlm vvrf ;vvv ufvmv vvvt tpvmm mvvp",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L13-D5",
+     "text": "gave multiply me tomorrow some system; some mile leave simple",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L13-D6",
+     "text": "vowel whatever however; over over whatever whatever however;",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L13-D7",
+     "text": "though; girl did port fill; flags heat time shad toward his;",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L13-D8",
+     "text": "left page thought sea; story measure feel flash figure fly; most red;",
+     "chars": 69,
+     "words": 13.8
+    }
+   ],
+   "pass": {
+    "minWpm": 12,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L14",
+   "order": 14,
+   "levelId": "lv3",
+   "title": "Keys C and ,",
+   "description": "Learn 'c' and ',' on the bottom row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "c",
+    ","
+   ],
+   "fingers": [
+    {
+     "key": "c",
+     "finger": "left-middle",
+     "hint": "Press 'c' with your left middle."
+    },
+    {
+     "key": ",",
+     "finger": "right-middle",
+     "hint": "Press ',' with your right middle."
+    }
+   ],
+   "allowedChars": " ,;acdefghijklmopqrstuvwy",
+   "drills": [
+    {
+     "id": "L14-D1",
+     "text": "cc ,, cc ,, cc ,, cc ,, cc ,, cc ,,",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L14-D2",
+     "text": "c, ,c c, ,c c, ,c c, ,c c, ,c c, ,c c, ,c",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L14-D3",
+     "text": "ccc ,,, c,c ,c, ccc ,,, c,c ,c, ccc ,,, c,c ,c,",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L14-D4",
+     "text": "c,yd cc,g t,c a,cc oe,c ,cg ,c,t ,c,md ooccc ,c,wu ,csi ;,,",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L14-D5",
+     "text": "surface, reach; which; carry; cover; piece, cross fact surface,",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L14-D6",
+     "text": "color computer complete color produce complete computer cold",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L14-D7",
+     "text": "did drive city; up, through, jag house less, lad from cry",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L14-D8",
+     "text": "heat sure home project, play page high grow took; farm come might; eat,",
+     "chars": 71,
+     "words": 14.2
+    }
+   ],
+   "pass": {
+    "minWpm": 12,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L15",
+   "order": 15,
+   "levelId": "lv3",
+   "title": "Keys X and .",
+   "description": "Learn 'x' and '.' on the bottom row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "x",
+    "."
+   ],
+   "fingers": [
+    {
+     "key": "x",
+     "finger": "left-ring",
+     "hint": "Press 'x' with your left ring."
+    },
+    {
+     "key": ".",
+     "finger": "right-ring",
+     "hint": "Press '.' with your right ring."
+    }
+   ],
+   "allowedChars": " ,.;acdefghijklmopqrstuvwxy",
+   "drills": [
+    {
+     "id": "L15-D1",
+     "text": "xx .. xx .. xx .. xx .. xx .. xx ..",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L15-D2",
+     "text": "x. .x x. .x x. .x x. .x x. .x x. .x x. .x",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L15-D3",
+     "text": "xxx ... x.x .x. xxx ... x.x .x. xxx ... x.x .x.",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L15-D4",
+     "text": "g.. l.. g..x xxx, my..x x.xo. xx.p my..x t... x.p x.xo. pe...",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L15-D5",
+     "text": "take which. hard. eat, watch; mile had. gave several or oh",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L15-D6",
+     "text": "sea. cut hash. halls; field fall fall could product eat wait deep field",
+     "chars": 71,
+     "words": 14.2
+    },
+    {
+     "id": "L15-D7",
+     "text": ".x.qj .x.x .x.e .x.f h... xxpe .xi jxx. xxpe xxpe .x. .... .xi .xxf .x.",
+     "chars": 71,
+     "words": 14.2
+    }
+   ],
+   "pass": {
+    "minWpm": 12,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L16",
+   "order": 16,
+   "levelId": "lv3",
+   "title": "Keys Z and /",
+   "description": "Learn 'z' and '/' on the bottom row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "z",
+    "/"
+   ],
+   "fingers": [
+    {
+     "key": "z",
+     "finger": "left-pinky",
+     "hint": "Press 'z' with your left pinky."
+    },
+    {
+     "key": "/",
+     "finger": "right-pinky",
+     "hint": "Press '/' with your right pinky."
+    }
+   ],
+   "allowedChars": " ,./;acdefghijklmopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L16-D1",
+     "text": "zz // zz // zz // zz // zz // zz //",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L16-D2",
+     "text": "z/ /z z/ /z z/ /z z/ /z z/ /z z/ /z z/ /z",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L16-D3",
+     "text": "zzz /// z/z /z/ zzz /// z/z /z/ zzz /// z/z /z/",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L16-D4",
+     "text": "g;zzz ez/ slzz/ ,x/zz ;/z/ .zz /z, /,/z/ zzx ;/z/ ;/z/ z/z;",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L16-D5",
+     "text": "hash, fall up were group tree; alfalfa, stood. support, most",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L16-D6",
+     "text": "short fill; gal large feet; though its me support has stop less, such",
+     "chars": 69,
+     "words": 13.8
+    },
+    {
+     "id": "L16-D7",
+     "text": "e,z/ ai// uzzz tzzz //l e,z/ e/z hu// hu// zzia ///oa /zzq zz//d /zk //zi",
+     "chars": 73,
+     "words": 14.6
+    }
+   ],
+   "pass": {
+    "minWpm": 13,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L17",
+   "order": 17,
+   "levelId": "lv3",
+   "title": "Keys B and N",
+   "description": "Learn 'b' and 'n' on the bottom row.",
+   "tip": "Say each letter quietly as you press it.",
+   "kind": "keys",
+   "newKeys": [
+    "b",
+    "n"
+   ],
+   "fingers": [
+    {
+     "key": "b",
+     "finger": "left-index",
+     "hint": "Press 'b' with your left index."
+    },
+    {
+     "key": "n",
+     "finger": "right-index",
+     "hint": "Press 'n' with your right index."
+    }
+   ],
+   "allowedChars": " ,./;abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L17-D1",
+     "text": "bb nn bb nn bb nn bb nn bb nn bb nn",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L17-D2",
+     "text": "bn nb bn nb bn nb bn nb bn nb bn nb bn nb",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L17-D3",
+     "text": "bbb nnn bnb nbn bbb nnn bnb nbn bbb nnn bnb nbn",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L17-D4",
+     "text": "nbntd bbbus yqnnb obn bbbjf bbbus bbbus .nnn bbndn nbyo bbbus",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L17-D5",
+     "text": "an knowledge vacation. back again community now; boat hand",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L17-D6",
+     "text": "different once. boat, plain plain strength once. once. want",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L17-D7",
+     "text": "thought; snow ground minute out, know my, fire dad probably,",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L17-D8",
+     "text": "fill all book did sometimes glad foot was favorite eat, end self city.",
+     "chars": 70,
+     "words": 14.0
+    }
+   ],
+   "pass": {
+    "minWpm": 14,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L18",
+   "order": 18,
+   "levelId": "lv3",
+   "title": "Bottom Row Review",
+   "description": "Mix every bottom row key you learned so far.",
+   "tip": "Aim for accuracy first. Speed comes naturally.",
+   "kind": "keys",
+   "newKeys": [
+    "z",
+    "x",
+    "c",
+    "v",
+    "b",
+    "n",
+    "m",
+    ",",
+    ".",
+    "/"
+   ],
+   "fingers": [
+    {
+     "key": "z",
+     "finger": "left-pinky",
+     "hint": "Press 'z' with your left pinky."
+    },
+    {
+     "key": "x",
+     "finger": "left-ring",
+     "hint": "Press 'x' with your left ring."
+    },
+    {
+     "key": "c",
+     "finger": "left-middle",
+     "hint": "Press 'c' with your left middle."
+    },
+    {
+     "key": "v",
+     "finger": "left-index",
+     "hint": "Press 'v' with your left index."
+    },
+    {
+     "key": "b",
+     "finger": "left-index",
+     "hint": "Press 'b' with your left index."
+    },
+    {
+     "key": "n",
+     "finger": "right-index",
+     "hint": "Press 'n' with your right index."
+    },
+    {
+     "key": "m",
+     "finger": "right-index",
+     "hint": "Press 'm' with your right index."
+    },
+    {
+     "key": ",",
+     "finger": "right-middle",
+     "hint": "Press ',' with your right middle."
+    },
+    {
+     "key": ".",
+     "finger": "right-ring",
+     "hint": "Press '.' with your right ring."
+    },
+    {
+     "key": "/",
+     "finger": "right-pinky",
+     "hint": "Press '/' with your right pinky."
+    }
+   ],
+   "allowedChars": " ,./;abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L18-D1",
+     "text": "m/ c.z ,m .,b .,b ...c .,,c b.,c /..n mm. mmc zv /..n bm,/",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L18-D2",
+     "text": "zz b. nx nx ,,vn mc,, /c nx z.vx bz,z nxz cx z/ .n cx cxn/",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L18-D3",
+     "text": ",nc x/nx .c.m mn x/nx cvmm nzb vzc/ mnxn mnxn bz/n c/ n/,n",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L18-D4",
+     "text": "q,c, bezcz wcz v/bn ay/c dxvz td,bz ay/c m,al djbbx wcz ukbv.",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L18-D5",
+     "text": "then. practice book bring beautiful never which. numeral different.",
+     "chars": 67,
+     "words": 13.4
+    },
+    {
+     "id": "L18-D6",
+     "text": "cry six. can. problem; land, problem; can. than; six. cry",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L18-D7",
+     "text": "new hall friend, stead, friend, plane answer, start close",
+     "chars": 57,
+     "words": 11.4
+    },
+    {
+     "id": "L18-D8",
+     "text": "town learn, half ship dalk; her, wait. full; took above figure boat above",
+     "chars": 73,
+     "words": 14.6
+    }
+   ],
+   "pass": {
+    "minWpm": 14,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L19",
+   "order": 19,
+   "levelId": "lv4",
+   "title": "Capital Letters & Shift",
+   "description": "Use the opposite-hand Shift key for capital letters.",
+   "tip": "For a left-hand letter use the RIGHT Shift (right pinky). For a right-hand letter use the LEFT Shift (left pinky).",
+   "kind": "shift",
+   "newKeys": [
+    "Shift"
+   ],
+   "fingers": [],
+   "allowedChars": " ,./;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L19-D1",
+     "text": "Tara Gus Kim Vic Kim Ben Eli Rosa Yara Rosa Will Noah Jade Hana",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L19-D2",
+     "text": "Rosa Eli Jade Pia Carl Carl Jade Hana Gus Ben Jade Ben Rosa",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L19-D3",
+     "text": "Build But Were Its Add Now Head Good Put They Change Two With",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L19-D4",
+     "text": "Wonder Who Want Reach Its Also Over Might Few Four Develop Hundred Money",
+     "chars": 72,
+     "words": 14.4
+    },
+    {
+     "id": "L19-D5",
+     "text": "Soon Fire Draw Got Knew Ran Paper Some Numeral Ease Main Sing Certain",
+     "chars": 69,
+     "words": 13.8
+    },
+    {
+     "id": "L19-D6",
+     "text": "Mountains look small from far away.",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L19-D7",
+     "text": "We can learn to type with all ten fingers.",
+     "chars": 42,
+     "words": 8.4
+    },
+    {
+     "id": "L19-D8",
+     "text": "Sam asked a girl to take a short walk.",
+     "chars": 38,
+     "words": 7.6
+    }
+   ],
+   "pass": {
+    "minWpm": 15,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L20",
+   "order": 20,
+   "levelId": "lv4",
+   "title": "Punctuation Marks",
+   "description": "Practice ' ? ! : \" and - with natural words.",
+   "tip": "The apostrophe and quote keys are next to Enter, pressed with your right pinky.",
+   "kind": "punctuation",
+   "newKeys": [
+    "'",
+    "?",
+    "!",
+    ":",
+    "\"",
+    "-"
+   ],
+   "fingers": [
+    {
+     "key": "'",
+     "finger": "right-pinky",
+     "hint": "Press \"'\" with your right pinky."
+    },
+    {
+     "key": "?",
+     "finger": "right-pinky",
+     "hint": "Press '?' with your right pinky."
+    },
+    {
+     "key": "!",
+     "finger": "left-pinky",
+     "hint": "Press '!' with your left pinky."
+    },
+    {
+     "key": ":",
+     "finger": "right-pinky",
+     "hint": "Press ':' with your right pinky."
+    },
+    {
+     "key": "\"",
+     "finger": "right-pinky",
+     "hint": "Press '\"' with your right pinky."
+    },
+    {
+     "key": "-",
+     "finger": "right-pinky",
+     "hint": "Press '-' with your right pinky."
+    }
+   ],
+   "allowedChars": " !\"',-./:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L20-D1",
+     "text": "that's it's it's that's I'm won't it's don't she's don't that's",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L20-D2",
+     "text": "Really? Yes! Wow! When? When? Where? Ready? Why? Why? What?",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L20-D3",
+     "text": "Step: Goal: Note: Rule: Note: Rule: Tip: Note: Rule: Tip: Goal:",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L20-D4",
+     "text": "long-term well-known step-by-step well-being right-hand well-known",
+     "chars": 66,
+     "words": 13.2
+    },
+    {
+     "id": "L20-D5",
+     "text": "\"fast\" \"start\" \"fast\" \"hello\" \"keep going\" \"hello\" \"hello\" \"yes\"",
+     "chars": 64,
+     "words": 12.8
+    },
+    {
+     "id": "L20-D6",
+     "text": "He asked, \"Are you ready to begin?\"",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L20-D7",
+     "text": "Wake up, stretch, and start the day with a smile.",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L20-D8",
+     "text": "\"Yes,\" I said, \"let's start now.\"",
+     "chars": 33,
+     "words": 6.6
+    },
+    {
+     "id": "L20-D9",
+     "text": "It's easy to start, but it's hard to be consistent.",
+     "chars": 51,
+     "words": 10.2
+    }
+   ],
+   "pass": {
+    "minWpm": 18,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L21",
+   "order": 21,
+   "levelId": "lv4",
+   "title": "Numbers 1 - 5",
+   "description": "Reach up to the number row with your left hand (and right index for nothing yet).",
+   "tip": "Keep your hand anchored near the home row and reach up, then come back.",
+   "kind": "numbers",
+   "newKeys": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "fingers": [
+    {
+     "key": "1",
+     "finger": "left-pinky",
+     "hint": "Press '1' with your left pinky."
+    },
+    {
+     "key": "2",
+     "finger": "left-ring",
+     "hint": "Press '2' with your left ring."
+    },
+    {
+     "key": "3",
+     "finger": "left-middle",
+     "hint": "Press '3' with your left middle."
+    },
+    {
+     "key": "4",
+     "finger": "left-index",
+     "hint": "Press '4' with your left index."
+    },
+    {
+     "key": "5",
+     "finger": "left-index",
+     "hint": "Press '5' with your left index."
+    }
+   ],
+   "allowedChars": " !\"',-./12345:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L21-D1",
+     "text": "32 12 22 11 51 42 55 55 42 51 55 51 24 45 14 35 22",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L21-D2",
+     "text": "432 124 353 552 124 154 454 412 155 255 534 552 113 211",
+     "chars": 55,
+     "words": 11.0
+    },
+    {
+     "id": "L21-D3",
+     "text": "1333 1152 4333 3345 2352 5441 1444 5215 1311 1311 5243 2115",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L21-D4",
+     "text": "12345 41543 54552 35424 35424 214 13152 214 12345 131 54552",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L21-D5",
+     "text": "good 212 out 1 saw 4 change 2 lay 1 note 32 are 25 fast 432 record 2",
+     "chars": 68,
+     "words": 13.6
+    },
+    {
+     "id": "L21-D6",
+     "text": "A marathon is 42 kilometers long.",
+     "chars": 33,
+     "words": 6.6
+    }
+   ],
+   "pass": {
+    "minWpm": 15,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L22",
+   "order": 22,
+   "levelId": "lv4",
+   "title": "Numbers 6 - 0",
+   "description": "Right-hand number keys.",
+   "tip": "Use your right index for 6 and 7, then middle, ring and pinky for 8, 9, 0.",
+   "kind": "numbers",
+   "newKeys": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "0"
+   ],
+   "fingers": [
+    {
+     "key": "6",
+     "finger": "right-index",
+     "hint": "Press '6' with your right index."
+    },
+    {
+     "key": "7",
+     "finger": "right-index",
+     "hint": "Press '7' with your right index."
+    },
+    {
+     "key": "8",
+     "finger": "right-middle",
+     "hint": "Press '8' with your right middle."
+    },
+    {
+     "key": "9",
+     "finger": "right-ring",
+     "hint": "Press '9' with your right ring."
+    },
+    {
+     "key": "0",
+     "finger": "right-pinky",
+     "hint": "Press '0' with your right pinky."
+    }
+   ],
+   "allowedChars": " !\"',-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L22-D1",
+     "text": "80 87 99 78 80 67 96 98 60 99 86 89 97 76 86 80 78",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L22-D2",
+     "text": "768 007 967 687 097 966 800 007 786 886 869 696 706 900",
+     "chars": 55,
+     "words": 11.0
+    },
+    {
+     "id": "L22-D3",
+     "text": "8778 9798 9967 7960 6709 0707 0806 0806 8778 7890 8778 9967",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L22-D4",
+     "text": "09876 700 700 768 67890 67890 67890 77808 80768 7068 700 768",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L22-D5",
+     "text": "soon 687 pattern 07 get 677 since 877 soon 7 music 78 might 97 since 877",
+     "chars": 72,
+     "words": 14.4
+    }
+   ],
+   "pass": {
+    "minWpm": 15,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L23",
+   "order": 23,
+   "levelId": "lv4",
+   "title": "Number Row Review",
+   "description": "All ten digits together, plus real sentences with numbers.",
+   "tip": "Say numbers in groups (like phone numbers) to build rhythm.",
+   "kind": "numbers",
+   "newKeys": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "0"
+   ],
+   "fingers": [
+    {
+     "key": "1",
+     "finger": "left-pinky",
+     "hint": "Press '1' with your left pinky."
+    },
+    {
+     "key": "2",
+     "finger": "left-ring",
+     "hint": "Press '2' with your left ring."
+    },
+    {
+     "key": "3",
+     "finger": "left-middle",
+     "hint": "Press '3' with your left middle."
+    },
+    {
+     "key": "4",
+     "finger": "left-index",
+     "hint": "Press '4' with your left index."
+    },
+    {
+     "key": "5",
+     "finger": "left-index",
+     "hint": "Press '5' with your left index."
+    },
+    {
+     "key": "6",
+     "finger": "right-index",
+     "hint": "Press '6' with your right index."
+    },
+    {
+     "key": "7",
+     "finger": "right-index",
+     "hint": "Press '7' with your right index."
+    },
+    {
+     "key": "8",
+     "finger": "right-middle",
+     "hint": "Press '8' with your right middle."
+    },
+    {
+     "key": "9",
+     "finger": "right-ring",
+     "hint": "Press '9' with your right ring."
+    },
+    {
+     "key": "0",
+     "finger": "right-pinky",
+     "hint": "Press '0' with your right pinky."
+    }
+   ],
+   "allowedChars": " !\"',-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L23-D1",
+     "text": "75 99 57 66 99 36 99 26 66 22 82 66 29 06 31 22 47",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L23-D2",
+     "text": "728 481 334 334 934 334 850 850 246 480 187 410 187 334",
+     "chars": 55,
+     "words": 11.0
+    },
+    {
+     "id": "L23-D3",
+     "text": "2408 8823 6317 3191 5921 7698 2656 6317 5915 4875 6317 8823",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L23-D4",
+     "text": "464 975 464 464 1234567890 824 975 269 79100 0987654321 7895",
+     "chars": 60,
+     "words": 12.0
+    },
+    {
+     "id": "L23-D5",
+     "text": "true 780 city 3 also 7 area 20 farm 8 shape 35 farm 8 father 014",
+     "chars": 64,
+     "words": 12.8
+    },
+    {
+     "id": "L23-D6",
+     "text": "I bought 3 apples, 4 oranges, and 12 eggs.",
+     "chars": 42,
+     "words": 8.4
+    },
+    {
+     "id": "L23-D7",
+     "text": "There were 1,250 people at the concert.",
+     "chars": 39,
+     "words": 7.8
+    },
+    {
+     "id": "L23-D8",
+     "text": "Our website has 3 levels, 40 lessons, and 100 tests.",
+     "chars": 52,
+     "words": 10.4
+    }
+   ],
+   "pass": {
+    "minWpm": 18,
+    "minAccuracy": 93,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L24",
+   "order": 24,
+   "levelId": "lv4",
+   "title": "Symbols @ # $ % & * ( ) _ + =",
+   "description": "Everyday symbols used in emails, prices, hashtags and math.",
+   "tip": "Hold Shift with the opposite hand to the symbol's key, then release.",
+   "kind": "symbols",
+   "newKeys": [
+    "@",
+    "#",
+    "$",
+    "%",
+    "&",
+    "*",
+    "(",
+    ")",
+    "_",
+    "+",
+    "="
+   ],
+   "fingers": [
+    {
+     "key": "@",
+     "finger": "left-ring",
+     "hint": "Press '@' with your left ring."
+    },
+    {
+     "key": "#",
+     "finger": "left-middle",
+     "hint": "Press '#' with your left middle."
+    },
+    {
+     "key": "$",
+     "finger": "left-index",
+     "hint": "Press '$' with your left index."
+    },
+    {
+     "key": "%",
+     "finger": "left-index",
+     "hint": "Press '%' with your left index."
+    },
+    {
+     "key": "&",
+     "finger": "right-index",
+     "hint": "Press '&' with your right index."
+    },
+    {
+     "key": "*",
+     "finger": "right-middle",
+     "hint": "Press '*' with your right middle."
+    },
+    {
+     "key": "(",
+     "finger": "right-ring",
+     "hint": "Press '(' with your right ring."
+    },
+    {
+     "key": ")",
+     "finger": "right-pinky",
+     "hint": "Press ')' with your right pinky."
+    },
+    {
+     "key": "_",
+     "finger": "right-pinky",
+     "hint": "Press '_' with your right pinky."
+    },
+    {
+     "key": "+",
+     "finger": "right-pinky",
+     "hint": "Press '+' with your right pinky."
+    },
+    {
+     "key": "=",
+     "finger": "right-pinky",
+     "hint": "Press '=' with your right pinky."
+    }
+   ],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L24-D1",
+     "text": "% @ % = = ! + ) # & ! = & + $ @ ( * ( = * + & % *",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L24-D2",
+     "text": "@ & % $ & $ $ % % * @ & * @ * # # @ @ # % % @ % @",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L24-D3",
+     "text": "+ _ + _ + + () + () () () () _ () () + () () () _",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L24-D4",
+     "text": "#food people_govern fill&sea note@has.com 45% (put) $839.17 (your)",
+     "chars": 66,
+     "words": 13.2
+    },
+    {
+     "id": "L24-D5",
+     "text": "2*5=28 again_begin other&teach 35+3=31 $325.90 (can) 2+27=29 35+3=31",
+     "chars": 68,
+     "words": 13.6
+    },
+    {
+     "id": "L24-D6",
+     "text": "(study) 32+26=17 song&each but_about 9*2=15 but_about map@paint.com",
+     "chars": 67,
+     "words": 13.4
+    },
+    {
+     "id": "L24-D7",
+     "text": "24% any&direct slow@ran.com 3*3=21 paper&start 26+34=38 #ship",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L24-D8",
+     "text": "$117.72 (got) 13% #self $117.72 $117.72 5*2=72 13% (got) (always)",
+     "chars": 65,
+     "words": 13.0
+    }
+   ],
+   "pass": {
+    "minWpm": 15,
+    "minAccuracy": 92,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L25",
+   "order": 25,
+   "levelId": "lv4",
+   "title": "Brackets & Code Symbols",
+   "description": "[ ] { } < > \\ | ~ ` ^ - the symbols programmers type all day.",
+   "tip": "Brackets sit right of P (right pinky). Take your time; these are the hardest keys.",
+   "kind": "symbols",
+   "newKeys": [
+    "[",
+    "]",
+    "{",
+    "}",
+    "<",
+    ">",
+    "\\",
+    "|",
+    "~",
+    "`",
+    "^"
+   ],
+   "fingers": [
+    {
+     "key": "[",
+     "finger": "right-pinky",
+     "hint": "Press '[' with your right pinky."
+    },
+    {
+     "key": "]",
+     "finger": "right-pinky",
+     "hint": "Press ']' with your right pinky."
+    },
+    {
+     "key": "{",
+     "finger": "right-pinky",
+     "hint": "Press '{' with your right pinky."
+    },
+    {
+     "key": "}",
+     "finger": "right-pinky",
+     "hint": "Press '}' with your right pinky."
+    },
+    {
+     "key": "<",
+     "finger": "right-middle",
+     "hint": "Press '<' with your right middle."
+    },
+    {
+     "key": ">",
+     "finger": "right-ring",
+     "hint": "Press '>' with your right ring."
+    },
+    {
+     "key": "\\",
+     "finger": "right-pinky",
+     "hint": "Press '\\\\' with your right pinky."
+    },
+    {
+     "key": "|",
+     "finger": "right-pinky",
+     "hint": "Press '|' with your right pinky."
+    },
+    {
+     "key": "~",
+     "finger": "left-pinky",
+     "hint": "Press '~' with your left pinky."
+    },
+    {
+     "key": "`",
+     "finger": "left-pinky",
+     "hint": "Press '`' with your left pinky."
+    },
+    {
+     "key": "^",
+     "finger": "right-index",
+     "hint": "Press '^' with your right index."
+    }
+   ],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L25-D1",
+     "text": "| ` ] { [ ` ] \\ > [ | \\ | \\ ~ ^ } | < } ~ ] ` { ]",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L25-D2",
+     "text": "<> {} () {} () () {} () [] [] () {} () {} [] [] <>",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L25-D3",
+     "text": "~happen 6^3 {never} self|direct [boat] self/eat table/wind `direct`",
+     "chars": 67,
+     "words": 13.4
+    },
+    {
+     "id": "L25-D4",
+     "text": "{was} ~add {was} <earth> 2^5 give\\full [test] common/though love|young",
+     "chars": 70,
+     "words": 14.0
+    },
+    {
+     "id": "L25-D5",
+     "text": "[learn] change/car rock|look you/close act|own `rule` you/close",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L25-D6",
+     "text": "~people what\\force ask\\stand <good> `base` what\\force {other}",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L25-D7",
+     "text": "8^5 8^5 new\\cold 8^5 stood/study 7^5 `system` ~spell ~spell {teach}",
+     "chars": 67,
+     "words": 13.4
+    },
+    {
+     "id": "L25-D8",
+     "text": "8^3 ~system `who` these\\most `who` these\\most ~ocean 2^3 <point>",
+     "chars": 64,
+     "words": 12.8
+    }
+   ],
+   "pass": {
+    "minWpm": 15,
+    "minAccuracy": 90,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L26",
+   "order": 26,
+   "levelId": "lv5",
+   "title": "Top 100 Common Words",
+   "description": "The most common English words. Mastering these covers about half of everyday typing.",
+   "tip": "Type whole words in one smooth motion instead of letter by letter.",
+   "kind": "words",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L26-D1",
+     "text": "how these us well like two see first into would also people",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L26-D2",
+     "text": "so us what not give out one his an it its get go the work from",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L26-D3",
+     "text": "new could my two back how be look from come after way this is",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L26-D4",
+     "text": "get or people their way about all go her your know an look work",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L26-D5",
+     "text": "a see one most it by new after after you by now no do first",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L26-D6",
+     "text": "come come way year these her for these when give is my into",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L26-D7",
+     "text": "fact after tell we so machine watch teach is been for box snow will country",
+     "chars": 75,
+     "words": 15.0
+    },
+    {
+     "id": "L26-D8",
+     "text": "must five machine correct free paper king language group gold half contain",
+     "chars": 74,
+     "words": 14.8
+    }
+   ],
+   "pass": {
+    "minWpm": 22,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L27",
+   "order": 27,
+   "levelId": "lv5",
+   "title": "Common Letter Pairs",
+   "description": "Practice the most frequent letter pairs (th, he, in, er, an, re, on, at) inside words.",
+   "tip": "Your fingers learn these pairs as single movements.",
+   "kind": "patterns",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L27-D1",
+     "text": "th those thought the with with with this with these with this",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L27-D2",
+     "text": "he check her check heard together together together them check",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L27-D3",
+     "text": "in morning morning including kind morning mountain mountain",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L27-D4",
+     "text": "er person yesterday person order yesterday yesterday whatever",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L27-D5",
+     "text": "an animal language important language language important important",
+     "chars": 66,
+     "words": 13.2
+    },
+    {
+     "id": "L27-D6",
+     "text": "re red figure real area children read figure area children",
+     "chars": 58,
+     "words": 11.6
+    },
+    {
+     "id": "L27-D7",
+     "text": "ea ma co ra ea er om ne en ra of or st in th ha te an ti ur",
+     "chars": 59,
+     "words": 11.8
+    },
+    {
+     "id": "L27-D8",
+     "text": "and ing ate tion ould ight ate her her ent ent all ent ing ion",
+     "chars": 62,
+     "words": 12.4
+    }
+   ],
+   "pass": {
+    "minWpm": 24,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L28",
+   "order": 28,
+   "levelId": "lv5",
+   "title": "Easy Sentences",
+   "description": "Short sentences with capitals, commas and full stops.",
+   "tip": "Press Shift and Space with different hands; don't pause at the end of a sentence.",
+   "kind": "sentences",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " ',./;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L28-D1",
+     "text": "My brother plays the guitar after school.",
+     "chars": 41,
+     "words": 8.2
+    },
+    {
+     "id": "L28-D2",
+     "text": "Wake up, stretch, and start the day with a smile.",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L28-D3",
+     "text": "Rain fell on the river all through the night.",
+     "chars": 45,
+     "words": 9.0
+    },
+    {
+     "id": "L28-D4",
+     "text": "Mountains look small from far away.",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L28-D5",
+     "text": "Never stop learning, because life never stops teaching.",
+     "chars": 55,
+     "words": 11.0
+    },
+    {
+     "id": "L28-D6",
+     "text": "Don't give up; every expert was once a beginner.",
+     "chars": 48,
+     "words": 9.6
+    },
+    {
+     "id": "L28-D7",
+     "text": "Her smile made the whole room feel brighter.",
+     "chars": 44,
+     "words": 8.8
+    },
+    {
+     "id": "L28-D8",
+     "text": "The garden was full of red, yellow, and white flowers.",
+     "chars": 54,
+     "words": 10.8
+    }
+   ],
+   "pass": {
+    "minWpm": 26,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L29",
+   "order": 29,
+   "levelId": "lv5",
+   "title": "Double Letters",
+   "description": "Words with repeated letters like ball, keep, small and happy.",
+   "tip": "Press the same key twice with the same finger in a quick, light double tap.",
+   "kind": "words",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L29-D1",
+     "text": "between different shall shall appear small good add add carry",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L29-D2",
+     "text": "follow street took especially happen press pattern class pass",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L29-D3",
+     "text": "miss moon happiness halls school seem possible different keep",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L29-D4",
+     "text": "door attention shall add happiness full off carry different falls",
+     "chars": 65,
+     "words": 13.0
+    },
+    {
+     "id": "L29-D5",
+     "text": "million community fall free halls school pull full three lass",
+     "chars": 61,
+     "words": 12.2
+    },
+    {
+     "id": "L29-D6",
+     "text": "nn ll cc pp nn ss cc oo rr ee mm ee pp oo ff dd ff",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L29-D7",
+     "text": "less tomorrow less been halls class pattern seem spell foot wheel less",
+     "chars": 70,
+     "words": 14.0
+    },
+    {
+     "id": "L29-D8",
+     "text": "community happiness three correct fill wheel letter three will cross will",
+     "chars": 73,
+     "words": 14.6
+    }
+   ],
+   "pass": {
+    "minWpm": 26,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L30",
+   "order": 30,
+   "levelId": "lv5",
+   "title": "Hand Alternation",
+   "description": "Words that alternate between your left and right hands for maximum speed.",
+   "tip": "Think of a drum roll: left, right, left, right.",
+   "kind": "words",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L30-D1",
+     "text": "and laugh problem shape city laugh hand six fish for problem town",
+     "chars": 65,
+     "words": 13.0
+    },
+    {
+     "id": "L30-D2",
+     "text": "when half rock usual work than and half girl laugh body such their",
+     "chars": 66,
+     "words": 13.2
+    },
+    {
+     "id": "L30-D3",
+     "text": "rock end for hand lay make body land then for world girl the the",
+     "chars": 64,
+     "words": 12.8
+    },
+    {
+     "id": "L30-D4",
+     "text": "also world big island dog she girl hand then box air world island",
+     "chars": 65,
+     "words": 13.0
+    },
+    {
+     "id": "L30-D5",
+     "text": "own than problem them world their and such map lay box eye then",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L30-D6",
+     "text": "such she did field men town girl and problem end six skald the",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L30-D7",
+     "text": "cut but usual world she than box girl big city own girl body hand city she",
+     "chars": 74,
+     "words": 14.8
+    },
+    {
+     "id": "L30-D8",
+     "text": "girl lay city map with with got she work them map than lay they make island",
+     "chars": 75,
+     "words": 15.0
+    }
+   ],
+   "pass": {
+    "minWpm": 28,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L31",
+   "order": 31,
+   "levelId": "lv5",
+   "title": "Strengthen Pinky & Ring Fingers",
+   "description": "Words packed with Q A Z P W S X O L - the keys that weaker fingers handle.",
+   "tip": "Light, relaxed presses are better than hard ones.",
+   "kind": "words",
+   "newKeys": [
+    "q",
+    "a",
+    "z",
+    "p",
+    "w",
+    "s",
+    "x",
+    "o",
+    "l"
+   ],
+   "fingers": [
+    {
+     "key": "q",
+     "finger": "left-pinky",
+     "hint": "Press 'q' with your left pinky."
+    },
+    {
+     "key": "a",
+     "finger": "left-pinky",
+     "hint": "Press 'a' with your left pinky."
+    },
+    {
+     "key": "z",
+     "finger": "left-pinky",
+     "hint": "Press 'z' with your left pinky."
+    },
+    {
+     "key": "p",
+     "finger": "right-pinky",
+     "hint": "Press 'p' with your right pinky."
+    },
+    {
+     "key": "w",
+     "finger": "left-ring",
+     "hint": "Press 'w' with your left ring."
+    },
+    {
+     "key": "s",
+     "finger": "left-ring",
+     "hint": "Press 's' with your left ring."
+    },
+    {
+     "key": "x",
+     "finger": "left-ring",
+     "hint": "Press 'x' with your left ring."
+    },
+    {
+     "key": "o",
+     "finger": "right-ring",
+     "hint": "Press 'o' with your right ring."
+    },
+    {
+     "key": "l",
+     "finger": "right-ring",
+     "hint": "Press 'l' with your right ring."
+    }
+   ],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L31-D1",
+     "text": "usual simple stop salad all animal alfalfa cross wonderful snow",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L31-D2",
+     "text": "island happiness probably performance national paper island million",
+     "chars": 67,
+     "words": 13.4
+    },
+    {
+     "id": "L31-D3",
+     "text": "question position plan business personal complete million less",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L31-D4",
+     "text": "person wood usual important also less play person slow cross personal",
+     "chars": 69,
+     "words": 13.8
+    },
+    {
+     "id": "L31-D5",
+     "text": "sometimes usual against sash program relationship halls answer",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L31-D6",
+     "text": "shape alfalfa especially still flash would sags will plain sash",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L31-D7",
+     "text": "pass person telephone especially question complete island stood necessary",
+     "chars": 73,
+     "words": 14.6
+    },
+    {
+     "id": "L31-D8",
+     "text": "important sags vacation shape problem walk power several pull support also",
+     "chars": 74,
+     "words": 14.8
+    }
+   ],
+   "pass": {
+    "minWpm": 26,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L32",
+   "order": 32,
+   "levelId": "lv5",
+   "title": "Numbers in Sentences",
+   "description": "Real sentences with prices, times, dates and quantities.",
+   "tip": "Reach for numbers without moving your whole hand; return to the home row.",
+   "kind": "sentences",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L32-D1",
+     "text": "The total is (12 + 8) * 3 = 60.",
+     "chars": 31,
+     "words": 6.2
+    },
+    {
+     "id": "L32-D2",
+     "text": "The package weighs 15 kilograms and costs $24.99.",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L32-D3",
+     "text": "She scored 98 out of 100 on the final test.",
+     "chars": 43,
+     "words": 8.6
+    },
+    {
+     "id": "L32-D4",
+     "text": "Best score: 75 wpm with 99% accuracy - amazing work!",
+     "chars": 52,
+     "words": 10.4
+    },
+    {
+     "id": "L32-D5",
+     "text": "There are 7 days in a week and 12 months in a year.",
+     "chars": 51,
+     "words": 10.2
+    },
+    {
+     "id": "L32-D6",
+     "text": "A marathon is 42 kilometers long.",
+     "chars": 33,
+     "words": 6.6
+    },
+    {
+     "id": "L32-D7",
+     "text": "Add 25 and 75 to get 100.",
+     "chars": 25,
+     "words": 5.0
+    },
+    {
+     "id": "L32-D8",
+     "text": "Tom & Jerry have (almost) 100 followers.",
+     "chars": 40,
+     "words": 8.0
+    }
+   ],
+   "pass": {
+    "minWpm": 28,
+    "minAccuracy": 94,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L33",
+   "order": 33,
+   "levelId": "lv5",
+   "title": "Punctuation in Sentences",
+   "description": "Commas, quotes, question marks and dashes in natural writing.",
+   "tip": "Plan the punctuation while you type the last word before it.",
+   "kind": "sentences",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L33-D1",
+     "text": "Our flight number is 482 and it leaves at 6:45.",
+     "chars": 47,
+     "words": 9.4
+    },
+    {
+     "id": "L33-D2",
+     "text": "What time does the next bus arrive?",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L33-D3",
+     "text": "Never stop learning, because life never stops teaching.",
+     "chars": 55,
+     "words": 11.0
+    },
+    {
+     "id": "L33-D4",
+     "text": "Wow, that was a great game!",
+     "chars": 27,
+     "words": 5.4
+    },
+    {
+     "id": "L33-D5",
+     "text": "He asked, \"Are you ready to begin?\"",
+     "chars": 35,
+     "words": 7.0
+    },
+    {
+     "id": "L33-D6",
+     "text": "The garden was full of red, yellow, and white flowers.",
+     "chars": 54,
+     "words": 10.8
+    },
+    {
+     "id": "L33-D7",
+     "text": "It's easy to start, but it's hard to be consistent.",
+     "chars": 51,
+     "words": 10.2
+    },
+    {
+     "id": "L33-D8",
+     "text": "\"Yes,\" I said, \"let's start now.\"",
+     "chars": 33,
+     "words": 6.6
+    }
+   ],
+   "pass": {
+    "minWpm": 30,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L34",
+   "order": 34,
+   "levelId": "lv5",
+   "title": "Short Paragraphs",
+   "description": "Your first full paragraphs. Keep a steady rhythm from start to finish.",
+   "tip": "Don't stop to fix small errors; keep moving and stay calm.",
+   "kind": "paragraph",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L34-D1",
+     "text": "Sam has a small dog. The dog likes to run in the park. Every morning, Sam takes the dog out for a walk. They go past the old tree and down to the river. When they get home, the dog drinks some water and takes a long nap.",
+     "chars": 220,
+     "words": 44.0
+    },
+    {
+     "id": "L34-D2",
+     "text": "The sun was up and the day was warm. Mia and her friends went to the lake to swim. They played games on the sand and ate lunch under a big tree. It was a good day, and everyone was happy.",
+     "chars": 187,
+     "words": 37.4
+    },
+    {
+     "id": "L34-D3",
+     "text": "Learning to type is a skill that will help you for life. Start slowly and keep your fingers on the home row. Look at the screen, not at the keys. With a little practice each day, your speed and accuracy will grow.",
+     "chars": 213,
+     "words": 42.6
+    },
+    {
+     "id": "L34-D4",
+     "text": "Water covers more than seventy percent of the Earth. It moves in a cycle: the sun heats the oceans, water rises as vapor, forms clouds, and falls back as rain or snow. Rivers carry that water back to the sea, and the cycle begins again.",
+     "chars": 236,
+     "words": 47.2
+    }
+   ],
+   "pass": {
+    "minWpm": 30,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L35",
+   "order": 35,
+   "levelId": "lv6",
+   "title": "Speed Bursts",
+   "description": "Long lines of short words to push your raw speed.",
+   "tip": "Relax your hands, keep your wrists floating and let the rhythm carry you.",
+   "kind": "speed",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L35-D1",
+     "text": "five all they for list fish some map blue that area head tail have boat who stop six free into just",
+     "chars": 99,
+     "words": 19.8
+    },
+    {
+     "id": "L35-D2",
+     "text": "head moon we what ten had red give map will town need time need of last fish free eat own on eye week",
+     "chars": 101,
+     "words": 20.2
+    },
+    {
+     "id": "L35-D3",
+     "text": "both rain want plan feel this an cold can will red home fact mile tell mark see half done warm ask on",
+     "chars": 101,
+     "words": 20.2
+    },
+    {
+     "id": "L35-D4",
+     "text": "said well dark me high for stop of tail hear box home main did this so go sea city not wait top not",
+     "chars": 99,
+     "words": 19.8
+    },
+    {
+     "id": "L35-D5",
+     "text": "main he tire well out act life been top bird top area food take cut want let wait dog home tell my half",
+     "chars": 103,
+     "words": 20.6
+    },
+    {
+     "id": "L35-D6",
+     "text": "off talk area door less rain ago she off stay then once miss less verb slow do me ever and it was eye",
+     "chars": 101,
+     "words": 20.2
+    }
+   ],
+   "pass": {
+    "minWpm": 35,
+    "minAccuracy": 93,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L36",
+   "order": 36,
+   "levelId": "lv6",
+   "title": "Long Words Accuracy",
+   "description": "Long words build accuracy and endurance.",
+   "tip": "Break each long word into chunks in your mind: com-pu-ter, key-board.",
+   "kind": "accuracy",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " abcdefghijklmnopqrstuvwxyz",
+   "drills": [
+    {
+     "id": "L36-D1",
+     "text": "adventure language information beautiful tomorrow mountain building neighbor development environment",
+     "chars": 100,
+     "words": 20.0
+    },
+    {
+     "id": "L36-D2",
+     "text": "favorite continue vacation technology government separate wonderful especially tomorrow happiness",
+     "chars": 97,
+     "words": 19.4
+    },
+    {
+     "id": "L36-D3",
+     "text": "whatever practice continue national neighbor attention performance everything multiply experience",
+     "chars": 97,
+     "words": 19.4
+    },
+    {
+     "id": "L36-D4",
+     "text": "telephone happiness community building responsibility knowledge question separate mountain",
+     "chars": 90,
+     "words": 18.0
+    },
+    {
+     "id": "L36-D5",
+     "text": "excellent position knowledge development knowledge education consider strength everything",
+     "chars": 89,
+     "words": 17.8
+    },
+    {
+     "id": "L36-D6",
+     "text": "computer thousand information including available telephone necessary yesterday important",
+     "chars": 89,
+     "words": 17.8
+    }
+   ],
+   "pass": {
+    "minWpm": 32,
+    "minAccuracy": 96,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L37",
+   "order": 37,
+   "levelId": "lv6",
+   "title": "Code: JavaScript",
+   "description": "Real JavaScript lines with brackets, quotes and operators.",
+   "tip": "Slow down on symbols; accuracy matters more than speed in code.",
+   "kind": "code",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L37-D1",
+     "text": "const total = items.reduce((sum, n) => sum + n, 0);",
+     "chars": 51,
+     "words": 10.2
+    },
+    {
+     "id": "L37-D2",
+     "text": "function greet(name) { return `Hello, ${name}!`; }",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L37-D3",
+     "text": "for (let i = 0; i < 10; i++) { console.log(i); }",
+     "chars": 48,
+     "words": 9.6
+    },
+    {
+     "id": "L37-D4",
+     "text": "const user = { id: 1, name: \"Sam\", active: true };",
+     "chars": 50,
+     "words": 10.0
+    },
+    {
+     "id": "L37-D5",
+     "text": "document.querySelector(\".btn\").addEventListener(\"click\", run);",
+     "chars": 62,
+     "words": 12.4
+    },
+    {
+     "id": "L37-D6",
+     "text": "if (score >= 90 && passed) { grade = \"A\"; } else { grade = \"B\"; }",
+     "chars": 65,
+     "words": 13.0
+    }
+   ],
+   "pass": {
+    "minWpm": 25,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L38",
+   "order": 38,
+   "levelId": "lv6",
+   "title": "Code: Python",
+   "description": "Python one-liners with colons, brackets and f-strings.",
+   "tip": "Keep a smooth rhythm around the quote and brace keys.",
+   "kind": "code",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L38-D1",
+     "text": "def add(a, b): return a + b",
+     "chars": 27,
+     "words": 5.4
+    },
+    {
+     "id": "L38-D2",
+     "text": "squares = [n ** 2 for n in range(1, 11)]",
+     "chars": 40,
+     "words": 8.0
+    },
+    {
+     "id": "L38-D3",
+     "text": "with open(\"data.txt\") as f: lines = f.read().split()",
+     "chars": 52,
+     "words": 10.4
+    },
+    {
+     "id": "L38-D4",
+     "text": "print(f\"Total: {total:.2f}\")",
+     "chars": 28,
+     "words": 5.6
+    },
+    {
+     "id": "L38-D5",
+     "text": "if __name__ == \"__main__\": main()",
+     "chars": 33,
+     "words": 6.6
+    },
+    {
+     "id": "L38-D6",
+     "text": "result = {k: v for k, v in pairs if v > 0}",
+     "chars": 42,
+     "words": 8.4
+    }
+   ],
+   "pass": {
+    "minWpm": 25,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L39",
+   "order": 39,
+   "levelId": "lv6",
+   "title": "Code: HTML, CSS & SQL",
+   "description": "Tags, selectors and queries.",
+   "tip": "Angle brackets and quotes use Shift; think of them as one movement.",
+   "kind": "code",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L39-D1",
+     "text": "<div class=\"card\"><h2>Title</h2><p>Text</p></div>",
+     "chars": 49,
+     "words": 9.8
+    },
+    {
+     "id": "L39-D2",
+     "text": "<a href=\"https://example.com\" target=\"_blank\">Link</a>",
+     "chars": 54,
+     "words": 10.8
+    },
+    {
+     "id": "L39-D3",
+     "text": "<input type=\"email\" name=\"email\" required>",
+     "chars": 42,
+     "words": 8.4
+    },
+    {
+     "id": "L39-D4",
+     "text": ".btn:hover { background: #0a84ff; color: #fff; }",
+     "chars": 48,
+     "words": 9.6
+    },
+    {
+     "id": "L39-D5",
+     "text": "display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;",
+     "chars": 63,
+     "words": 12.6
+    },
+    {
+     "id": "L39-D6",
+     "text": "@media (max-width: 600px) { .nav { display: none; } }",
+     "chars": 53,
+     "words": 10.6
+    },
+    {
+     "id": "L39-D7",
+     "text": "SELECT name, age FROM users WHERE age >= 18 ORDER BY name;",
+     "chars": 58,
+     "words": 11.6
+    }
+   ],
+   "pass": {
+    "minWpm": 25,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L40",
+   "order": 40,
+   "levelId": "lv6",
+   "title": "Mixed Real-World Text",
+   "description": "Numbers, symbols, capitals and punctuation in realistic passages.",
+   "tip": "Keep your eyes one word ahead of your fingers.",
+   "kind": "paragraph",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L40-D1",
+     "text": "Sitting at a desk for hours can be hard on the body, so posture matters. Keep your feet flat on the floor, your back supported, and your screen at eye level. Take a short break every 30 minutes: stand up, stretch your hands, and rest your eyes.",
+     "chars": 244,
+     "words": 48.8
+    },
+    {
+     "id": "L40-D2",
+     "text": "Our quarterly report shows that sales rose by 14% compared with last year; however, costs also increased by 6%. The team will meet on Friday at 10:30 to review the numbers, discuss new goals, and decide how to invest the extra $45,000 in the budget.",
+     "chars": 249,
+     "words": 49.8
+    },
+    {
+     "id": "L40-D3",
+     "text": "The human brain contains roughly 86 billion neurons, each connected to thousands of others. When you practice a skill such as typing, those connections grow stronger; this is why repetition, patience, and sleep are essential to mastering anything new.",
+     "chars": 251,
+     "words": 50.2
+    }
+   ],
+   "pass": {
+    "minWpm": 35,
+    "minAccuracy": 95,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L41",
+   "order": 41,
+   "levelId": "lv6",
+   "title": "Expert Passages",
+   "description": "Long, demanding passages for serious endurance.",
+   "tip": "Breathe, relax your shoulders and stay in rhythm.",
+   "kind": "paragraph",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L41-D1",
+     "text": "Mastery isn't a single moment; it's the quiet result of thousands of small, deliberate repetitions. The expert typist doesn't think about individual letters, because the fingers already know the way. Instead, attention moves ahead to the next word, the next sentence, and the idea being expressed.",
+     "chars": 297,
+     "words": 59.4
+    },
+    {
+     "id": "L41-D2",
+     "text": "In 1873, Christopher Sholes sold his typewriter design to Remington; the QWERTY arrangement it used is still the standard on nearly every keyboard today. Whether on a laptop, a tablet, or a phone, billions of people use the same layout every day - a remarkable legacy.",
+     "chars": 268,
+     "words": 53.6
+    },
+    {
+     "id": "L41-D3",
+     "text": "Order #4821 shipped on 03/15 to 27 Maple Street, Suite 9. The invoice total is $1,386.50 (including 8% tax), and payment is due within 30 days. Questions? Email billing@shop-example.com or call 555-0147 before 5 pm, Monday - Friday.",
+     "chars": 232,
+     "words": 46.4
+    }
+   ],
+   "pass": {
+    "minWpm": 40,
+    "minAccuracy": 96,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  },
+  {
+   "id": "L42",
+   "order": 42,
+   "levelId": "lv6",
+   "title": "Final Exam",
+   "description": "Pass this to earn the Master Typist certificate.",
+   "tip": "You have already done the hard work. Trust your fingers.",
+   "kind": "exam",
+   "newKeys": [],
+   "fingers": [],
+   "allowedChars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+   "drills": [
+    {
+     "id": "L42-D1",
+     "text": "Good typists don't rush. They build rhythm first: one steady key press after another. When mistakes appear, they slow down, fix the habit, and then speed up again. Over time, the hands learn the map of the keyboard without any help from the eyes.",
+     "chars": 246,
+     "words": 49.2
+    },
+    {
+     "id": "L42-D2",
+     "text": "The human brain contains roughly 86 billion neurons, each connected to thousands of others. When you practice a skill such as typing, those connections grow stronger; this is why repetition, patience, and sleep are essential to mastering anything new.",
+     "chars": 251,
+     "words": 50.2
+    },
+    {
+     "id": "L42-D3",
+     "text": "In 1873, Christopher Sholes sold his typewriter design to Remington; the QWERTY arrangement it used is still the standard on nearly every keyboard today. Whether on a laptop, a tablet, or a phone, billions of people use the same layout every day - a remarkable legacy.",
+     "chars": 268,
+     "words": 53.6
+    }
+   ],
+   "pass": {
+    "minWpm": 45,
+    "minAccuracy": 97,
+    "stars": {
+     "two": {
+      "wpmBonus": 5,
+      "minAccuracy": 95
+     },
+     "three": {
+      "wpmBonus": 10,
+      "minAccuracy": 98
+     }
+    }
+   }
+  }
+ ],
+ "testModes": [
+  {
+   "id": "t60",
+   "type": "time",
+   "seconds": 60
+  },
+  {
+   "id": "t120",
+   "type": "time",
+   "seconds": 120
+  },
+  {
+   "id": "t180",
+   "type": "time",
+   "seconds": 180
+  },
+  {
+   "id": "t300",
+   "type": "time",
+   "seconds": 300
+  },
+  {
+   "id": "w25",
+   "type": "words",
+   "count": 25
+  },
+  {
+   "id": "w50",
+   "type": "words",
+   "count": 50
+  },
+  {
+   "id": "w100",
+   "type": "words",
+   "count": 100
+  },
+  {
+   "id": "numbers",
+   "type": "time",
+   "seconds": 60,
+   "source": "numbers"
+  },
+  {
+   "id": "code",
+   "type": "time",
+   "seconds": 120,
+   "source": "code"
+  }
+ ],
+ "passages": [
+  {
+   "id": "p01",
+   "difficulty": "easy",
+   "category": "story",
+   "text": "Sam has a small dog. The dog likes to run in the park. Every morning, Sam takes the dog out for a walk. They go past the old tree and down to the river. When they get home, the dog drinks some water and takes a long nap.",
+   "chars": 220
+  },
+  {
+   "id": "p02",
+   "difficulty": "easy",
+   "category": "story",
+   "text": "The sun was up and the day was warm. Mia and her friends went to the lake to swim. They played games on the sand and ate lunch under a big tree. It was a good day, and everyone was happy.",
+   "chars": 187
+  },
+  {
+   "id": "p03",
+   "difficulty": "easy",
+   "category": "advice",
+   "text": "Learning to type is a skill that will help you for life. Start slowly and keep your fingers on the home row. Look at the screen, not at the keys. With a little practice each day, your speed and accuracy will grow.",
+   "chars": 213
+  },
+  {
+   "id": "p04",
+   "difficulty": "medium",
+   "category": "science",
+   "text": "Water covers more than seventy percent of the Earth. It moves in a cycle: the sun heats the oceans, water rises as vapor, forms clouds, and falls back as rain or snow. Rivers carry that water back to the sea, and the cycle begins again.",
+   "chars": 236
+  },
+  {
+   "id": "p05",
+   "difficulty": "medium",
+   "category": "technology",
+   "text": "A computer follows instructions called programs. Each program is written by people, who use special languages to tell the machine what to do. Even a simple app may contain thousands of lines of code, and every line must be typed with care.",
+   "chars": 239
+  },
+  {
+   "id": "p06",
+   "difficulty": "medium",
+   "category": "history",
+   "text": "Long ago, people sent messages by writing letters that took weeks to arrive. Later, the telegraph carried words across wires in seconds. Today, a message can travel around the world in less than a second, and most of us type it with our fingers.",
+   "chars": 245
+  },
+  {
+   "id": "p07",
+   "difficulty": "medium",
+   "category": "advice",
+   "text": "Good typists don't rush. They build rhythm first: one steady key press after another. When mistakes appear, they slow down, fix the habit, and then speed up again. Over time, the hands learn the map of the keyboard without any help from the eyes.",
+   "chars": 246
+  },
+  {
+   "id": "p08",
+   "difficulty": "hard",
+   "category": "health",
+   "text": "Sitting at a desk for hours can be hard on the body, so posture matters. Keep your feet flat on the floor, your back supported, and your screen at eye level. Take a short break every 30 minutes: stand up, stretch your hands, and rest your eyes.",
+   "chars": 244
+  },
+  {
+   "id": "p09",
+   "difficulty": "hard",
+   "category": "business",
+   "text": "Our quarterly report shows that sales rose by 14% compared with last year; however, costs also increased by 6%. The team will meet on Friday at 10:30 to review the numbers, discuss new goals, and decide how to invest the extra $45,000 in the budget.",
+   "chars": 249
+  },
+  {
+   "id": "p10",
+   "difficulty": "hard",
+   "category": "science",
+   "text": "The human brain contains roughly 86 billion neurons, each connected to thousands of others. When you practice a skill such as typing, those connections grow stronger; this is why repetition, patience, and sleep are essential to mastering anything new.",
+   "chars": 251
+  },
+  {
+   "id": "p11",
+   "difficulty": "expert",
+   "category": "essay",
+   "text": "Mastery isn't a single moment; it's the quiet result of thousands of small, deliberate repetitions. The expert typist doesn't think about individual letters, because the fingers already know the way. Instead, attention moves ahead to the next word, the next sentence, and the idea being expressed.",
+   "chars": 297
+  },
+  {
+   "id": "p12",
+   "difficulty": "expert",
+   "category": "technology",
+   "text": "In 1873, Christopher Sholes sold his typewriter design to Remington; the QWERTY arrangement it used is still the standard on nearly every keyboard today. Whether on a laptop, a tablet, or a phone, billions of people use the same layout every day - a remarkable legacy.",
+   "chars": 268
+  },
+  {
+   "id": "p13",
+   "difficulty": "expert",
+   "category": "mixed",
+   "text": "Order #4821 shipped on 03/15 to 27 Maple Street, Suite 9. The invoice total is $1,386.50 (including 8% tax), and payment is due within 30 days. Questions? Email billing@shop-example.com or call 555-0147 before 5 pm, Monday - Friday.",
+   "chars": 232
+  }
+ ],
+ "codeSnippets": [
+  {
+   "id": "c01",
+   "language": "js",
+   "text": "const total = items.reduce((sum, n) => sum + n, 0);"
+  },
+  {
+   "id": "c02",
+   "language": "js",
+   "text": "function greet(name) { return `Hello, ${name}!`; }"
+  },
+  {
+   "id": "c03",
+   "language": "js",
+   "text": "for (let i = 0; i < 10; i++) { console.log(i); }"
+  },
+  {
+   "id": "c04",
+   "language": "js",
+   "text": "const user = { id: 1, name: \"Sam\", active: true };"
+  },
+  {
+   "id": "c05",
+   "language": "js",
+   "text": "document.querySelector(\".btn\").addEventListener(\"click\", run);"
+  },
+  {
+   "id": "c06",
+   "language": "js",
+   "text": "if (score >= 90 && passed) { grade = \"A\"; } else { grade = \"B\"; }"
+  },
+  {
+   "id": "c07",
+   "language": "python",
+   "text": "def add(a, b): return a + b"
+  },
+  {
+   "id": "c08",
+   "language": "python",
+   "text": "squares = [n ** 2 for n in range(1, 11)]"
+  },
+  {
+   "id": "c09",
+   "language": "python",
+   "text": "with open(\"data.txt\") as f: lines = f.read().split()"
+  },
+  {
+   "id": "c10",
+   "language": "python",
+   "text": "print(f\"Total: {total:.2f}\")"
+  },
+  {
+   "id": "c11",
+   "language": "python",
+   "text": "if __name__ == \"__main__\": main()"
+  },
+  {
+   "id": "c12",
+   "language": "python",
+   "text": "result = {k: v for k, v in pairs if v > 0}"
+  },
+  {
+   "id": "c13",
+   "language": "html",
+   "text": "<div class=\"card\"><h2>Title</h2><p>Text</p></div>"
+  },
+  {
+   "id": "c14",
+   "language": "html",
+   "text": "<a href=\"https://example.com\" target=\"_blank\">Link</a>"
+  },
+  {
+   "id": "c15",
+   "language": "html",
+   "text": "<input type=\"email\" name=\"email\" required>"
+  },
+  {
+   "id": "c16",
+   "language": "css",
+   "text": ".btn:hover { background: #0a84ff; color: #fff; }"
+  },
+  {
+   "id": "c17",
+   "language": "css",
+   "text": "display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"
+  },
+  {
+   "id": "c18",
+   "language": "css",
+   "text": "@media (max-width: 600px) { .nav { display: none; } }"
+  },
+  {
+   "id": "c19",
+   "language": "sql",
+   "text": "SELECT name, age FROM users WHERE age >= 18 ORDER BY name;"
+  }
+ ],
+ "wordLists": {
+  "common": [
+   "the",
+   "be",
+   "to",
+   "of",
+   "and",
+   "a",
+   "in",
+   "that",
+   "have",
+   "it",
+   "for",
+   "not",
+   "on",
+   "with",
+   "he",
+   "as",
+   "you",
+   "do",
+   "at",
+   "this",
+   "but",
+   "his",
+   "by",
+   "from",
+   "they",
+   "we",
+   "say",
+   "her",
+   "she",
+   "or",
+   "an",
+   "will",
+   "my",
+   "one",
+   "all",
+   "would",
+   "there",
+   "their",
+   "what",
+   "so",
+   "up",
+   "out",
+   "if",
+   "about",
+   "who",
+   "get",
+   "which",
+   "go",
+   "me",
+   "when",
+   "make",
+   "can",
+   "like",
+   "time",
+   "no",
+   "just",
+   "him",
+   "know",
+   "take",
+   "people",
+   "into",
+   "year",
+   "your",
+   "good",
+   "some",
+   "could",
+   "them",
+   "see",
+   "other",
+   "than",
+   "then",
+   "now",
+   "look",
+   "only",
+   "come",
+   "its",
+   "over",
+   "think",
+   "also",
+   "back",
+   "after",
+   "use",
+   "two",
+   "how",
+   "our",
+   "work",
+   "first",
+   "well",
+   "way",
+   "even",
+   "new",
+   "want",
+   "because",
+   "any",
+   "these",
+   "give",
+   "day",
+   "most",
+   "us",
+   "is",
+   "are",
+   "was",
+   "were",
+   "been",
+   "has",
+   "had",
+   "did",
+   "said",
+   "each",
+   "tell",
+   "does",
+   "set",
+   "three",
+   "want",
+   "air",
+   "play",
+   "small",
+   "end",
+   "put",
+   "home",
+   "read",
+   "hand",
+   "port",
+   "large",
+   "spell",
+   "add",
+   "land",
+   "here",
+   "must",
+   "big",
+   "high",
+   "such",
+   "follow",
+   "act",
+   "why",
+   "ask",
+   "men",
+   "change",
+   "went",
+   "light",
+   "kind",
+   "off",
+   "need",
+   "house",
+   "picture",
+   "try",
+   "again",
+   "animal",
+   "point",
+   "mother",
+   "world",
+   "near",
+   "build",
+   "self",
+   "earth",
+   "father",
+   "head",
+   "stand",
+   "own",
+   "page",
+   "should",
+   "country",
+   "found",
+   "answer",
+   "school",
+   "grow",
+   "study",
+   "still",
+   "learn",
+   "plant",
+   "cover",
+   "food",
+   "sun",
+   "four",
+   "between",
+   "state",
+   "keep",
+   "eye",
+   "never",
+   "last",
+   "let",
+   "thought",
+   "city",
+   "tree",
+   "cross",
+   "farm",
+   "hard",
+   "start",
+   "might",
+   "story",
+   "saw",
+   "far",
+   "sea",
+   "draw",
+   "left",
+   "late",
+   "run",
+   "while",
+   "press",
+   "close"
+  ],
+  "all": [
+   "a",
+   "able",
+   "about",
+   "above",
+   "act",
+   "add",
+   "adventure",
+   "after",
+   "again",
+   "against",
+   "ago",
+   "air",
+   "alfalfa",
+   "all",
+   "also",
+   "always",
+   "among",
+   "an",
+   "and",
+   "animal",
+   "another",
+   "answer",
+   "any",
+   "appear",
+   "are",
+   "area",
+   "as",
+   "ask",
+   "asks",
+   "at",
+   "attention",
+   "available",
+   "back",
+   "base",
+   "be",
+   "beautiful",
+   "beauty",
+   "because",
+   "been",
+   "began",
+   "begin",
+   "behind",
+   "best",
+   "better",
+   "between",
+   "big",
+   "bird",
+   "black",
+   "blue",
+   "boat",
+   "body",
+   "book",
+   "both",
+   "box",
+   "bring",
+   "brought",
+   "build",
+   "building",
+   "business",
+   "busy",
+   "but",
+   "by",
+   "can",
+   "car",
+   "care",
+   "carry",
+   "center",
+   "certain",
+   "change",
+   "check",
+   "children",
+   "city",
+   "class",
+   "clear",
+   "close",
+   "cold",
+   "color",
+   "come",
+   "common",
+   "community",
+   "complete",
+   "computer",
+   "consider",
+   "contain",
+   "continue",
+   "correct",
+   "could",
+   "country",
+   "course",
+   "cover",
+   "cross",
+   "cry",
+   "cut",
+   "dad",
+   "dads",
+   "dalk",
+   "dark",
+   "day",
+   "decide",
+   "deep",
+   "develop",
+   "development",
+   "did",
+   "different",
+   "direct",
+   "direction",
+   "distant",
+   "do",
+   "does",
+   "dog",
+   "done",
+   "door",
+   "draw",
+   "drive",
+   "dry",
+   "during",
+   "each",
+   "early",
+   "earth",
+   "ease",
+   "east",
+   "eat",
+   "education",
+   "end",
+   "enough",
+   "environment",
+   "equate",
+   "especially",
+   "even",
+   "evening",
+   "ever",
+   "everything",
+   "example",
+   "excellent",
+   "experience",
+   "eye",
+   "face",
+   "fact",
+   "fad",
+   "fall",
+   "falls",
+   "family",
+   "far",
+   "farm",
+   "fast",
+   "father",
+   "favorite",
+   "feel",
+   "feet",
+   "few",
+   "field",
+   "figure",
+   "fill",
+   "final",
+   "fine",
+   "fire",
+   "first",
+   "fish",
+   "five",
+   "flag",
+   "flags",
+   "flash",
+   "flask",
+   "fly",
+   "follow",
+   "food",
+   "foot",
+   "for",
+   "force",
+   "found",
+   "four",
+   "free",
+   "friend",
+   "from",
+   "front",
+   "full",
+   "gag",
+   "gal",
+   "game",
+   "gas",
+   "gash",
+   "gave",
+   "general",
+   "get",
+   "girl",
+   "give",
+   "glad",
+   "go",
+   "gold",
+   "good",
+   "got",
+   "govern",
+   "government",
+   "green",
+   "ground",
+   "group",
+   "grow",
+   "had",
+   "hags",
+   "half",
+   "hall",
+   "halls",
+   "hand",
+   "happen",
+   "happiness",
+   "hard",
+   "has",
+   "hash",
+   "have",
+   "he",
+   "head",
+   "hear",
+   "heard",
+   "heat",
+   "her",
+   "here",
+   "high",
+   "him",
+   "his",
+   "hold",
+   "home",
+   "horse",
+   "hot",
+   "hour",
+   "house",
+   "how",
+   "however",
+   "hundred",
+   "idea",
+   "if",
+   "imagine",
+   "important",
+   "in",
+   "inch",
+   "including",
+   "information",
+   "interest",
+   "international",
+   "into",
+   "is",
+   "island",
+   "it",
+   "its",
+   "jag",
+   "just",
+   "keep",
+   "keyboard",
+   "kind",
+   "king",
+   "knew",
+   "know",
+   "knowledge",
+   "lad",
+   "lads",
+   "lag",
+   "lags",
+   "land",
+   "language",
+   "large",
+   "lash",
+   "lass",
+   "last",
+   "late",
+   "laugh",
+   "lay",
+   "lead",
+   "learn",
+   "leave",
+   "left",
+   "less",
+   "let",
+   "letter",
+   "life",
+   "light",
+   "like",
+   "list",
+   "listen",
+   "look",
+   "love",
+   "machine",
+   "main",
+   "make",
+   "map",
+   "mark",
+   "me",
+   "measure",
+   "men",
+   "might",
+   "mile",
+   "million",
+   "mind",
+   "minute",
+   "miss",
+   "money",
+   "moon",
+   "morning",
+   "most",
+   "mother",
+   "mountain",
+   "multiply",
+   "music",
+   "must",
+   "my",
+   "national",
+   "near",
+   "necessary",
+   "need",
+   "neighbor",
+   "never",
+   "new",
+   "next",
+   "night",
+   "no",
+   "north",
+   "not",
+   "note",
+   "nothing",
+   "notice",
+   "noun",
+   "now",
+   "numeral",
+   "object",
+   "ocean",
+   "of",
+   "off",
+   "often",
+   "oh",
+   "on",
+   "once",
+   "one",
+   "only",
+   "open",
+   "opportunity",
+   "or",
+   "order",
+   "other",
+   "our",
+   "out",
+   "over",
+   "own",
+   "page",
+   "paint",
+   "paper",
+   "pass",
+   "pattern",
+   "people",
+   "performance",
+   "person",
+   "personal",
+   "picture",
+   "piece",
+   "plain",
+   "plan",
+   "plane",
+   "plant",
+   "play",
+   "point",
+   "port",
+   "pose",
+   "position",
+   "possible",
+   "pound",
+   "power",
+   "practice",
+   "president",
+   "press",
+   "probably",
+   "problem",
+   "produce",
+   "product",
+   "program",
+   "project",
+   "provide",
+   "pull",
+   "put",
+   "question",
+   "quick",
+   "rain",
+   "ran",
+   "reach",
+   "read",
+   "ready",
+   "real",
+   "record",
+   "red",
+   "relationship",
+   "remember",
+   "responsibility",
+   "rest",
+   "river",
+   "road",
+   "rock",
+   "room",
+   "rule",
+   "run",
+   "sad",
+   "sag",
+   "sags",
+   "said",
+   "salad",
+   "sash",
+   "saw",
+   "say",
+   "school",
+   "science",
+   "sea",
+   "second",
+   "security",
+   "see",
+   "seem",
+   "self",
+   "sentence",
+   "separate",
+   "serve",
+   "set",
+   "several",
+   "shad",
+   "shall",
+   "shape",
+   "she",
+   "ship",
+   "short",
+   "should",
+   "simple",
+   "since",
+   "sing",
+   "six",
+   "skald",
+   "slash",
+   "slow",
+   "small",
+   "snow",
+   "so",
+   "some",
+   "something",
+   "sometimes",
+   "song",
+   "soon",
+   "south",
+   "space",
+   "special",
+   "spell",
+   "stand",
+   "star",
+   "start",
+   "state",
+   "stay",
+   "stead",
+   "step",
+   "still",
+   "stood",
+   "stop",
+   "story",
+   "straight",
+   "street",
+   "strength",
+   "strong",
+   "study",
+   "such",
+   "sun",
+   "support",
+   "sure",
+   "surface",
+   "surprise",
+   "system",
+   "table",
+   "tail",
+   "take",
+   "talk",
+   "teach",
+   "technology",
+   "telephone",
+   "tell",
+   "ten",
+   "test",
+   "than",
+   "that",
+   "the",
+   "their",
+   "them",
+   "then",
+   "there",
+   "these",
+   "they",
+   "think",
+   "this",
+   "those",
+   "though",
+   "thought",
+   "thousand",
+   "three",
+   "through",
+   "time",
+   "tire",
+   "to",
+   "together",
+   "told",
+   "tomorrow",
+   "took",
+   "top",
+   "toward",
+   "town",
+   "travel",
+   "tree",
+   "true",
+   "try",
+   "two",
+   "unit",
+   "until",
+   "up",
+   "us",
+   "use",
+   "usual",
+   "vacation",
+   "verb",
+   "voice",
+   "vowel",
+   "wait",
+   "walk",
+   "want",
+   "war",
+   "warm",
+   "was",
+   "watch",
+   "way",
+   "we",
+   "week",
+   "well",
+   "went",
+   "were",
+   "west",
+   "what",
+   "whatever",
+   "wheel",
+   "when",
+   "which",
+   "while",
+   "white",
+   "who",
+   "whole",
+   "why",
+   "will",
+   "wind",
+   "with",
+   "wonder",
+   "wonderful",
+   "wood",
+   "work",
+   "world",
+   "would",
+   "year",
+   "yes",
+   "yesterday",
+   "you",
+   "young",
+   "your"
+  ],
+  "long": [
+   "adventure",
+   "attention",
+   "available",
+   "beautiful",
+   "building",
+   "business",
+   "children",
+   "community",
+   "complete",
+   "computer",
+   "consider",
+   "continue",
+   "development",
+   "different",
+   "direction",
+   "education",
+   "environment",
+   "especially",
+   "everything",
+   "excellent",
+   "experience",
+   "favorite",
+   "government",
+   "happiness",
+   "important",
+   "including",
+   "information",
+   "interest",
+   "international",
+   "keyboard",
+   "knowledge",
+   "language",
+   "mountain",
+   "multiply",
+   "national",
+   "necessary",
+   "neighbor",
+   "opportunity",
+   "performance",
+   "personal",
+   "position",
+   "possible",
+   "practice",
+   "president",
+   "probably",
+   "question",
+   "relationship",
+   "remember",
+   "responsibility",
+   "security",
+   "sentence",
+   "separate",
+   "something",
+   "sometimes",
+   "straight",
+   "strength",
+   "surprise",
+   "technology",
+   "telephone",
+   "thousand",
+   "together",
+   "tomorrow",
+   "vacation",
+   "whatever",
+   "wonderful",
+   "yesterday"
+  ],
+  "names": [
+   "Alice",
+   "Ben",
+   "Carl",
+   "Dana",
+   "Eli",
+   "Fay",
+   "Gus",
+   "Hana",
+   "Ivan",
+   "Jade",
+   "Kim",
+   "Leo",
+   "Mia",
+   "Noah",
+   "Omar",
+   "Pia",
+   "Quinn",
+   "Rosa",
+   "Sam",
+   "Tara",
+   "Uma",
+   "Vic",
+   "Will",
+   "Xena",
+   "Yara",
+   "Zane"
+  ]
+ },
+ "sentences": [
+  "The quick brown fox jumps over the lazy dog.",
+  "A good typist keeps eyes on the screen.",
+  "Practice a little every day and you will improve fast.",
+  "Slow and steady wins the race.",
+  "Dad has a glad salad.",
+  "Sam asked a girl to take a short walk.",
+  "We can learn to type with all ten fingers.",
+  "Keep your wrists straight and your shoulders relaxed.",
+  "Rain fell on the river all through the night.",
+  "The teacher asked the class to open their books.",
+  "My brother plays the guitar after school.",
+  "Please send the report before noon.",
+  "Every great skill starts with small steps.",
+  "The sun rises in the east and sets in the west.",
+  "Accuracy first, speed will come later.",
+  "Birds sing early in the morning.",
+  "She wrote a long letter to her best friend.",
+  "The train leaves the station at nine.",
+  "Fresh bread smells wonderful in the morning.",
+  "Take a deep breath and type with a calm mind.",
+  "Our team finished the project ahead of time.",
+  "The library is quiet, warm, and full of books.",
+  "Mountains look small from far away.",
+  "He saved enough money to buy a new computer.",
+  "Learning to type is like learning to ride a bike.",
+  "Wake up, stretch, and start the day with a smile.",
+  "Light travels faster than sound.",
+  "The garden was full of red, yellow, and white flowers.",
+  "Good habits are built one day at a time.",
+  "Never stop learning, because life never stops teaching.",
+  "We walked along the beach and watched the waves.",
+  "The doctor said to drink more water.",
+  "Typing without looking at the keys is called touch typing.",
+  "Her smile made the whole room feel brighter.",
+  "What time does the next bus arrive?",
+  "Where did you put my keys?",
+  "How many pages did you read today?",
+  "Why is the sky blue?",
+  "Wow, that was a great game!",
+  "Stop, look, and listen before you cross the street.",
+  "Don't give up; every expert was once a beginner.",
+  "It's easy to start, but it's hard to be consistent.",
+  "She said, \"Practice makes progress.\"",
+  "He asked, \"Are you ready to begin?\"",
+  "\"Yes,\" I said, \"let's start now.\"",
+  "Remember this: slow is smooth, and smooth is fast.",
+  "The store opens at 9:00 and closes at 5:30.",
+  "There are 7 days in a week and 12 months in a year.",
+  "I bought 3 apples, 4 oranges, and 12 eggs.",
+  "The meeting is on May 14 at 3 pm in room 205.",
+  "A marathon is 42 kilometers long.",
+  "Our flight number is 482 and it leaves at 6:45.",
+  "She scored 98 out of 100 on the final test.",
+  "There were 1,250 people at the concert.",
+  "The package weighs 15 kilograms and costs $24.99.",
+  "Call 555-0123 between 8 am and 6 pm.",
+  "He ran 5 miles in 40 minutes.",
+  "In 2026, over 1,000 students joined the typing club.",
+  "Add 25 and 75 to get 100.",
+  "Our website has 3 levels, 40 lessons, and 100 tests.",
+  "My email is sam@example.com and my password has 12 letters.",
+  "Save 20% on orders over $50 today only!",
+  "The result was 8 * 7 = 56 and 56 / 8 = 7.",
+  "Use #typing to share your progress & tell your friends.",
+  "Tom & Jerry have (almost) 100 followers.",
+  "The total is (12 + 8) * 3 = 60.",
+  "Best score: 75 wpm with 99% accuracy - amazing work!"
+ ],
+ "achievements": [
+  {
+   "id": "first",
+   "title": "First Steps",
+   "rule": "Finish lesson 1"
+  },
+  {
+   "id": "home",
+   "title": "Home Row Hero",
+   "rule": "Finish all Level 1 lessons"
+  },
+  {
+   "id": "alpha",
+   "title": "Alphabet Master",
+   "rule": "Finish Level 3"
+  },
+  {
+   "id": "w30",
+   "title": "30 WPM",
+   "rule": "Reach 30 WPM with 95% accuracy"
+  },
+  {
+   "id": "w50",
+   "title": "50 WPM",
+   "rule": "Reach 50 WPM with 95% accuracy"
+  },
+  {
+   "id": "w80",
+   "title": "80 WPM",
+   "rule": "Reach 80 WPM with 95% accuracy"
+  },
+  {
+   "id": "w100",
+   "title": "100 WPM Club",
+   "rule": "Reach 100 WPM with 95% accuracy"
+  },
+  {
+   "id": "perfect",
+   "title": "Perfectionist",
+   "rule": "100% accuracy on any drill of 50+ characters"
+  },
+  {
+   "id": "streak7",
+   "title": "7-Day Streak",
+   "rule": "Practice 7 days in a row"
+  },
+  {
+   "id": "streak30",
+   "title": "30-Day Streak",
+   "rule": "Practice 30 days in a row"
+  },
+  {
+   "id": "stars",
+   "title": "Star Collector",
+   "rule": "Earn 3 stars on 20 lessons"
+  },
+  {
+   "id": "master",
+   "title": "Master Typist",
+   "rule": "Pass the Final Exam"
+  }
+ ],
+ "ui": {
+  "themes": [
+   "light",
+   "dark",
+   "high-contrast"
+  ],
+  "fontSizes": [
+   16,
+   20,
+   24,
+   32
+  ],
+  "options": {
+   "sound": true,
+   "showKeyboard": true,
+   "showFingerGuide": true,
+   "showLiveWpm": true,
+   "strictMode": true,
+   "backspace": false
+  },
+  "dailyGoalMinutes": [
+   5,
+   10,
+   15,
+   30
+  ],
+  "messages": {
+   "start": "Place your fingers on the home row and start typing.",
+   "great": "Great job! Keep it up.",
+   "slow": "Slow down and focus on accuracy.",
+   "rotate": "Rotate your phone to landscape for a bigger keyboard."
+  }
+ },
+ "ergonomics": [
+  "Sit upright with feet flat on the floor.",
+  "Keep elbows near 90 degrees and wrists straight.",
+  "Place the screen at eye level, an arm's length away.",
+  "Rest your eyes every 20 minutes (look 20 feet away for 20 seconds).",
+  "Take a short break every 30 minutes."
+ ]
+}
