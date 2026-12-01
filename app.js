@@ -116,10 +116,6 @@ if(testInput)testInput.addEventListener('blur',()=>setTypingLock(false));
 function positionToolsPanel(){let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(!p||!f)return;let r=f.getBoundingClientRect();let pw=Math.min(230,window.innerWidth-32),ph=Math.min(p.offsetHeight||300,window.innerHeight*0.7);let left=Math.max(8,Math.min(window.innerWidth-pw-8,r.left+ r.width-pw));let top=r.top-ph-10;if(top<8)top=Math.min(window.innerHeight-ph-8,r.bottom+10);p.style.left=left+'px';p.style.top=top+'px';p.style.right='auto';p.style.bottom='auto';}
 document.addEventListener('click',e=>{let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(p&&!p.hidden&&!p.contains(e.target)&&e.target!==f&&!f.contains(e.target))p.hidden=true;});
 
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
-  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toLowerCase()==='u')){e.preventDefault();e.stopPropagation();}
-});
 
 document.querySelectorAll('[data-go="lesson"]').forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('catversLesson','1')}catch(e){}}));
 
@@ -142,7 +138,7 @@ function isLessonUnlocked(lesson) {
 }
 function lessonStarsText(id) { let n = lessonStarsFor(id); return n ? '★'.repeat(n) : '—'; }
 async function loadLessons() {
-  try { let r = await fetch('lessons.json?v=6'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
+  try { let r = await fetch('lessons.json?v=7'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
   renderCourses(); renderLessonPage(); updateLessonCounts();
 }
 function updateLessonCounts() {
@@ -276,6 +272,7 @@ function finishLessonDrill(wpm, acc) {
   notify(stars ? 'Lesson passed — ' + stars + ' star' + (stars > 1 ? 's' : '') + '!' : 'Drill done — pass ke liye ' + p.minWpm + ' WPM aur ' + p.minAccuracy + '% chahiye.');
   updateLessonCounts(); renderLessonPage();
 }
+let _ssb=document.getElementById('showShortcutsBtn');if(_ssb)_ssb.addEventListener('click',toggleShortcutsHelp);
 loadLessons();
 
 /* ---- My Account menu: profile chip (top right) and sidebar dots ---- */
@@ -298,3 +295,34 @@ function toggleAccountMenu(anchor){
 let _pc=document.querySelector('.profile-chip');if(_pc)_pc.addEventListener('click',e=>{e.stopPropagation();toggleAccountMenu(_pc);});
 let _dots=document.querySelector('.mini-profile .dots');if(_dots){_dots.style.cursor='pointer';_dots.addEventListener('click',e=>{e.stopPropagation();toggleAccountMenu(_dots);});}
 let _bell=document.querySelector('.icon-btn[title="Notifications"]');if(_bell)_bell.addEventListener('click',()=>notify('No new notifications.'));
+
+/* ---- Keyboard shortcuts + arrow-key navigation ---- */
+const PAGE_ORDER=['home','learn','lesson','practice','test','games','progress','review','settings'];
+function currentPageKey(){let f=location.pathname.split('/').pop()||'index.html';let map={'index.html':'home','courses.html':'learn','lesson.html':'lesson','practice.html':'practice','test.html':'test','games.html':'games','progress.html':'progress','review.html':'review','settings.html':'settings'};return map[f]||'home';}
+function isTypingTarget(e){let t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
+function toggleShortcutsHelp(){let h=document.getElementById('shortcutsHelp');if(h){h.remove();return;}h=document.createElement('div');h.id='shortcutsHelp';h.className='account-menu';h.style.width='280px';h.innerHTML='<b>Keyboard shortcuts</b><small>1 Dashboard &middot; 2 Courses &middot; 3 Lesson &middot; 4 Practice &middot; 5 Test &middot; 6 Games &middot; 7 Progress &middot; 8 Review &middot; 9 Settings<br>&larr; &rarr; previous / next page (on Lesson page: previous / next lesson)<br>T Tools &middot; D Dark / Light &middot; F Full screen &middot; M Menu &middot; + / &minus; Zoom &middot; 0 Reset zoom &middot; ? This help &middot; Esc Close</small><button class="btn btn-primary full" id="shortcutsClose">Close</button>';document.body.appendChild(h);h.style.left=Math.max(8,(window.innerWidth-296)/2)+'px';h.style.top='80px';document.getElementById('shortcutsClose').addEventListener('click',()=>h.remove());}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){let h=document.getElementById('shortcutsHelp');if(h){h.remove();return;}let am=document.getElementById('accountMenu');if(am){am.remove();return;}let p=document.getElementById('toolsPanel');if(p&&!p.hidden){p.hidden=true;return;}}
+  if(isTypingTarget(e))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  let k=e.key;
+  if(k==='?'){e.preventDefault();toggleShortcutsHelp();return;}
+  if(k>='1'&&k<='9'){let pg=PAGE_ORDER[Number(k)-1];if(pg&&pg!==currentPageKey())go(pg);return;}
+  if(k==='t'||k==='T'){let p=document.getElementById('toolsPanel');if(p){p.hidden=!p.hidden;if(!p.hidden)positionToolsPanel();}return;}
+  if(k==='d'||k==='D'){let dm=document.getElementById('darkModeToggle');if(dm){dm.checked=!dm.checked;dm.dispatchEvent(new Event('change'));}else applyTheme(document.body.classList.contains('dark')?'light':'dark');return;}
+  if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else requestAppFullscreen();return;}
+  if(k==='m'||k==='M'){showControls();setSidebar(!isSidebarOpen());return;}
+  if(k==='+'||k==='='){zoomLevel=Math.min(1.6,+(zoomLevel+.1).toFixed(2));applyZoom();return;}
+  if(k==='-'){zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom();return;}
+  if(k==='0'){zoomLevel=1;applyZoom();return;}
+  if(k==='ArrowRight'||k==='ArrowLeft'){
+    let dir=k==='ArrowRight'?1:-1;
+    if(currentPageKey()==='lesson'&&LESSON_DATA&&curLesson){
+      let nx=LESSON_DATA.lessons.find(l=>l.order===curLesson.order+dir);
+      if(nx&&isLessonUnlocked(nx)){try{history.replaceState(null,'','lesson.html?lesson='+nx.id);}catch(err){}loadLesson(nx.id);markLessonSelected();window.scrollTo({top:0,behavior:'smooth'});}
+      return;
+    }
+    let i=PAGE_ORDER.indexOf(currentPageKey());let ni=i+dir;
+    if(ni>=0&&ni<PAGE_ORDER.length){e.preventDefault();go(PAGE_ORDER[ni]);}
+  }
+});
