@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
+  <title>Catvers Typing — Typing games</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <div class="app-shell">
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close menu" hidden></button>
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C<span>.</span></span>
+        <span><b>catvers</b><small>typing studio</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="index.html" data-page="home"><span>⌂</span>Dashboard</a>
+        <a class="nav-item" href="courses.html" data-page="learn"><span>▤</span>Learning courses</a>
+        <a class="nav-item" href="practice.html" data-page="practice"><span>⌨</span>Free practice</a>
+        <a class="nav-item" href="test.html" data-page="test"><span>◷</span>Typing test</a>
+        <a class="nav-item active" href="games.html" data-page="games"><span>✦</span>Typing games</a>
+        <a class="nav-item" href="progress.html" data-page="progress"><span>▥</span>My progress</a>
+      </nav>
+      <div class="side-label more-label">PERSONAL</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="review.html" data-page="review"><span>◎</span>Weak-key review</a>
+        <a class="nav-item" href="settings.html" data-page="settings"><span>⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">A</div><div><b>Guest learner</b><small>Beginner · Level 1</small></div><span class="dots">•••</span></div>
+        <div class="side-foot">A CATVERS STUDIO PROJECT</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+        <button class="icon-btn" id="hideTopbar" aria-label="Hide controls" title="Hide controls">×</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Typing games</b></div>
+        <div class="top-actions">
+          <span class="keyboard-status"><i></i> Keyboard ready</span>
+          <button class="icon-btn" title="Notifications">♧</button>
+          <button class="profile-chip"><span class="avatar small">A</span><span class="profile-name">Guest</span><span>⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="page active" id="page-games">
+          <div class="page-title"><div class="eyebrow">LEARN THROUGH PLAY</div><h1>Typing games</h1><p class="muted">Build quick reactions while keeping practice fun.</p></div>
+          <div class="game-grid"><article class="game-card game-purple"><div class="game-visual">A <span>S</span> D</div><div class="game-card-body"><span class="tag">REACTION</span><h3>Key Pop</h3><p>Find and press the right key before it disappears.</p><button class="btn btn-outline full" data-game="Key Pop">Play demo →</button></div></article><article class="game-card game-blue"><div class="game-visual">WPM <span>↗</span></div><div class="game-card-body"><span class="tag">WORD SKILLS</span><h3>Word Sprint</h3><p>Type as many words as you can before time runs out.</p><button class="btn btn-outline full" data-game="Word Sprint">Play demo →</button></div></article><article class="game-card game-orange"><div class="game-visual">✦ <span>⌨</span> ✦</div><div class="game-card-body"><span class="tag">ACCURACY</span><h3>Letter Rain</h3><p>Catch falling letters with accurate, confident typing.</p><button class="btn btn-outline full" data-game="Letter Rain">Play demo →</button></div></article></div>
+          <div class="panel game-demo" id="gameDemo" hidden><div class="panel-head"><div><div class="eyebrow">QUICK GAME DEMO</div><h3 id="gameTitle">Key Pop</h3></div><button class="icon-btn" id="closeGame">×</button></div><p id="gameInstruction">Press the highlighted key on your keyboard.</p><div class="game-target" id="gameTarget">F</div><div class="game-score">Score: <b id="gameScore">0</b></div><button class="btn btn-primary" id="newTarget">New key →</button></div>
+        </section>
+            <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
+    </main>
+  </div>
+  <button class="icon-btn show-controls-fab" id="showControlsFab" aria-label="Show controls" title="Show controls" hidden>☰</button>
+  <button class="tools-fab" id="toolsFab" aria-label="Tools">⚙ Tools</button>
+  <div class="tools-panel" id="toolsPanel" hidden>
+    <div class="tools-title">Tools</div>
+    <div class="tools-row"><button id="zoomOut">− Zoom out</button><span id="zoomLabel">100%</span><button id="zoomIn">+ Zoom in</button></div>
+    <button class="tools-btn" id="zoomReset">Reset zoom</button>
+    <button class="tools-btn" id="goFull">⛶ Full screen</button>
+    <button class="tools-btn" id="exitFull">Exit full screen</button>
+    <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
+  <title>Catvers Typing — Learning courses</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <div class="app-shell">
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close menu" hidden></button>
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C<span>.</span></span>
+        <span><b>catvers</b><small>typing studio</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="index.html" data-page="home"><span>⌂</span>Dashboard</a>
+        <a class="nav-item active" href="courses.html" data-page="learn"><span>▤</span>Learning courses</a>
+        <a class="nav-item" href="practice.html" data-page="practice"><span>⌨</span>Free practice</a>
+        <a class="nav-item" href="test.html" data-page="test"><span>◷</span>Typing test</a>
+        <a class="nav-item" href="games.html" data-page="games"><span>✦</span>Typing games</a>
+        <a class="nav-item" href="progress.html" data-page="progress"><span>▥</span>My progress</a>
+      </nav>
+      <div class="side-label more-label">PERSONAL</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="review.html" data-page="review"><span>◎</span>Weak-key review</a>
+        <a class="nav-item" href="settings.html" data-page="settings"><span>⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">A</div><div><b>Guest learner</b><small>Beginner · Level 1</small></div><span class="dots">•••</span></div>
+        <div class="side-foot">A CATVERS STUDIO PROJECT</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+        <button class="icon-btn" id="hideTopbar" aria-label="Hide controls" title="Hide controls">×</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Learning courses</b></div>
+        <div class="top-actions">
+          <span class="keyboard-status"><i></i> Keyboard ready</span>
+          <button class="icon-btn" title="Notifications">♧</button>
+          <button class="profile-chip"><span class="avatar small">A</span><span class="profile-name">Guest</span><span>⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="page active" id="page-learn">
+          <div class="page-title"><div class="eyebrow">YOUR LEARNING PATH</div><h1>Learning courses</h1><p class="muted">Follow a guided path from your first key to confident typing.</p></div>
+          <div class="course-grid">
+            <article class="learning-card featured"><div class="card-top"><span class="course-icon">⌨</span><span class="tag">START HERE</span></div><h3>Touch typing basics</h3><p>Learn home row, finger placement and the keys around you.</p><div class="course-meta"><span>8 lessons</span><span>•</span><span>Beginner</span><span>•</span><span>~45 min</span></div><div class="progress-track"><span style="width:0%"></span></div><button class="btn btn-primary full" data-go="lesson">Open course <span>→</span></button></article>
+            <article class="learning-card"><div class="card-top"><span class="course-icon lilac">Aa</span><span class="tag">LEVEL 2</span></div><h3>Words & sentences</h3><p>Connect your key knowledge into words and natural sentences.</p><div class="course-meta"><span>6 lessons</span><span>•</span><span>Beginner</span><span>•</span><span>~35 min</span></div><div class="progress-track"><span style="width:0%"></span></div><button class="btn btn-outline full" data-go="lesson">Explore course <span>→</span></button></article>
+            <article class="learning-card"><div class="card-top"><span class="course-icon peach">↗</span><span class="tag">LEVEL 3</span></div><h3>Speed building</h3><p>Improve rhythm, accuracy and speed through focused drills.</p><div class="course-meta"><span>5 lessons</span><span>•</span><span>Intermediate</span></div><div class="progress-track"><span style="width:0%"></span></div><button class="btn btn-outline full" data-go="lesson">Explore course <span>→</span></button></article>
+            <article class="learning-card"><div class="card-top"><span class="course-icon mint-bg">123</span><span class="tag">SPECIAL SKILLS</span></div><h3>Numbers & symbols</h3><p>Practice number row, punctuation and common symbols.</p><div class="course-meta"><span>3 lessons</span><span>•</span><span>All levels</span></div><div class="progress-track"><span style="width:0%"></span></div><button class="btn btn-outline full" data-go="lesson">Explore course <span>→</span></button></article>
+          </div>
+        </section>
+            <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
+    </main>
+  </div>
+  <button class="icon-btn show-controls-fab" id="showControlsFab" aria-label="Show controls" title="Show controls" hidden>☰</button>
+  <button class="tools-fab" id="toolsFab" aria-label="Tools">⚙ Tools</button>
+  <div class="tools-panel" id="toolsPanel" hidden>
+    <div class="tools-title">Tools</div>
+    <div class="tools-row"><button id="zoomOut">− Zoom out</button><span id="zoomLabel">100%</span><button id="zoomIn">+ Zoom in</button></div>
+    <button class="tools-btn" id="zoomReset">Reset zoom</button>
+    <button class="tools-btn" id="goFull">⛶ Full screen</button>
+    <button class="tools-btn" id="exitFull">Exit full screen</button>
+    <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
