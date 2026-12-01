@@ -86,7 +86,12 @@ document.getElementById('soundToggle').addEventListener('change',()=>notify('Sou
 
 let zoomLevel=Number(localStorage.getItem('catversZoom')||1);
 function applyZoom(){document.body.classList.toggle('zoomed-in',zoomLevel>=1.3);document.querySelector('.app-shell').style.zoom=zoomLevel;let l=document.getElementById('zoomLabel');if(l)l.textContent=Math.round(zoomLevel*100)+'%';try{localStorage.setItem('catversZoom',zoomLevel)}catch(e){}}
-document.getElementById('toolsFab').addEventListener('click',()=>{let p=document.getElementById('toolsPanel');p.hidden=!p.hidden});
+let _fab=document.getElementById('toolsFab'),_fabDrag=null,_fabMoved=false;
+try{let _pos=JSON.parse(localStorage.getItem('catversToolsFabPos')||'null');if(_pos&&_pos.left!=null){_fab.style.left=_pos.left+'px';_fab.style.top=_pos.top+'px';_fab.style.right='auto';_fab.style.bottom='auto';}}catch(e){}
+_fab.addEventListener('pointerdown',e=>{_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left,t:_fab.getBoundingClientRect().top};_fabMoved=false;try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
+_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>6)_fabMoved=true;if(_fabMoved){_fab.style.left=Math.max(0,Math.min(window.innerWidth-_fab.offsetWidth,_fabDrag.l+dx))+'px';_fab.style.top=Math.max(0,Math.min(window.innerHeight-_fab.offsetHeight,_fabDrag.t+dy))+'px';_fab.style.right='auto';_fab.style.bottom='auto';}});
+_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:parseInt(_fab.style.left||'0',10),top:parseInt(_fab.style.top||'0',10)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;}});
+
 document.getElementById('zoomOut').addEventListener('click',()=>{zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom()});
 document.getElementById('zoomIn').addEventListener('click',()=>{zoomLevel=Math.min(1.6,+(zoomLevel+.1).toFixed(2));applyZoom()});
 document.getElementById('zoomReset').addEventListener('click',()=>{zoomLevel=1;applyZoom()});
@@ -104,3 +109,8 @@ practiceInput.addEventListener('blur',()=>setTypingLock(false));
 testInput.addEventListener('blur',()=>setTypingLock(false));
 
 document.addEventListener('click',e=>{let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(p&&!p.hidden&&!p.contains(e.target)&&e.target!==f&&!f.contains(e.target))p.hidden=true;});
+
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toLowerCase()==='u')){e.preventDefault();e.stopPropagation();}
+});
