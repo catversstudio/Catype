@@ -89,12 +89,12 @@ let _kt=document.getElementById('keyboardToggle');if(_kt)_kt.addEventListener('c
 let _snd=document.getElementById('soundToggle');if(_snd)_snd.addEventListener('change',()=>notify('Sound preference saved for this demo'));
 
 let zoomLevel=Number(localStorage.getItem('catversZoom')||1);
-function applyZoom(){document.body.classList.toggle('zoomed-in',zoomLevel>=1.3);document.querySelector('.app-shell').style.zoom=zoomLevel;let l=document.getElementById('zoomLabel');if(l)l.textContent=Math.round(zoomLevel*100)+'%';try{localStorage.setItem('catversZoom',zoomLevel)}catch(e){}}
+function applyZoom(){document.body.classList.toggle('zoomed-in',zoomLevel>=1.3);document.querySelector('.app-shell').style.zoom=zoomLevel;let _fb=document.getElementById('toolsFab');if(_fb)_fb.style.zoom=zoomLevel;let _tp=document.getElementById('toolsPanel');if(_tp)_tp.style.zoom=zoomLevel;let l=document.getElementById('zoomLabel');if(l)l.textContent=Math.round(zoomLevel*100)+'%';try{localStorage.setItem('catversZoom',zoomLevel)}catch(e){}}
 let _fab=document.getElementById('toolsFab'),_fabDrag=null,_fabMoved=false;
 try{let _pos=JSON.parse(localStorage.getItem('catversToolsFabPos')||'null');if(_pos&&_pos.left!=null){_fab.style.left=_pos.left+'px';_fab.style.top=_pos.top+'px';_fab.style.right='auto';_fab.style.bottom='auto';}}catch(e){}
-_fab.addEventListener('pointerdown',e=>{e.preventDefault();_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left,t:_fab.getBoundingClientRect().top,dx:0,dy:0};_fabMoved=false;_fab.style.transition='none';try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
-_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)_fabMoved=true;if(_fabMoved){_fabDrag.dx=dx;_fabDrag.dy=dy;_fab.style.transform='translate('+dx+'px,'+dy+'px)';}});
-_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){let L=Math.max(0,Math.min(window.innerWidth-_fab.offsetWidth,_fabDrag.l+_fabDrag.dx)),T=Math.max(0,Math.min(window.innerHeight-_fab.offsetHeight,_fabDrag.t+_fabDrag.dy));_fab.style.transform='';_fab.style.left=L+'px';_fab.style.top=T+'px';_fab.style.right='auto';_fab.style.bottom='auto';try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:Math.round(L),top:Math.round(T)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;}});
+_fab.addEventListener('pointerdown',e=>{e.preventDefault();_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left/zoomLevel,t:_fab.getBoundingClientRect().top/zoomLevel,dx:0,dy:0};_fabMoved=false;_fab.style.transition='none';try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
+_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)_fabMoved=true;if(_fabMoved){_fabDrag.dx=dx/zoomLevel;_fabDrag.dy=dy/zoomLevel;_fab.style.transform='translate('+_fabDrag.dx+'px,'+_fabDrag.dy+'px)';}});
+_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){let L=Math.max(0,Math.min(window.innerWidth/zoomLevel-_fab.offsetWidth,_fabDrag.l+_fabDrag.dx)),T=Math.max(0,Math.min(window.innerHeight/zoomLevel-_fab.offsetHeight,_fabDrag.t+_fabDrag.dy));_fab.style.transform='';_fab.style.left=L+'px';_fab.style.top=T+'px';_fab.style.right='auto';_fab.style.bottom='auto';try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:Math.round(L),top:Math.round(T)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;if(!p.hidden)positionToolsPanel();}});
 _fab.addEventListener('pointercancel',()=>{_fab.style.transform='';_fabDrag=null;});
 
 document.getElementById('zoomOut').addEventListener('click',()=>{zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom()});
@@ -113,6 +113,7 @@ applyZoom();updateUpcoming();
 if(practiceInput)practiceInput.addEventListener('blur',()=>setTypingLock(false));
 if(testInput)testInput.addEventListener('blur',()=>setTypingLock(false));
 
+function positionToolsPanel(){let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(!p||!f)return;let r=f.getBoundingClientRect();let pw=Math.min(230,window.innerWidth-32),ph=Math.min(p.offsetHeight||300,window.innerHeight*0.7);let left=Math.max(8,Math.min(window.innerWidth-pw-8,r.left+ r.width-pw));let top=r.top-ph-10;if(top<8)top=Math.min(window.innerHeight-ph-8,r.bottom+10);p.style.left=left+'px';p.style.top=top+'px';p.style.right='auto';p.style.bottom='auto';}
 document.addEventListener('click',e=>{let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(p&&!p.hidden&&!p.contains(e.target)&&e.target!==f&&!f.contains(e.target))p.hidden=true;});
 
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -125,7 +126,7 @@ document.querySelectorAll('[data-go="lesson"]').forEach(b=>b.addEventListener('c
 const FIREBASE_CONFIG={apiKey:'AIzaSyD4ndhoMVDbUJm8VbO_G5xYB6k3B5IDVCQ',authDomain:'catype-beaf8.firebaseapp.com',projectId:'catype-beaf8',storageBucket:'catype-beaf8.firebasestorage.app',messagingSenderId:'1075753464661',appId:'1:1075753464661:web:166dee1bd2da06848e35dc'};
 function setLoggedIn(user){let b=document.getElementById('googleLoginBtn'),o=document.getElementById('googleLogoutBtn');if(b)b.hidden=!!user;if(o)o.hidden=!user;let n=document.querySelector('.mini-profile b');if(n&&user)n.textContent=user.displayName||user.email||'Learner';let pc=document.querySelector('.profile-name');if(pc&&user)pc.textContent=(user.displayName||user.email||'Learner').split(' ')[0];}
 async function initGoogleLogin(){let b=document.getElementById('googleLoginBtn');if(!b)return;if(!FIREBASE_CONFIG.apiKey){b.addEventListener('click',()=>notify('Google login ke liye Firebase config chahiye — apna Firebase config bhejo, main laga dunga.'));return;}
-let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>setLoggedIn(u||null));b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
+let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>{window._firebaseUser=u||null;setLoggedIn(u||null);});b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
 initGoogleLogin();
 
 /* ---- 42 lessons from lessons.json (6 levels) ---- */
@@ -141,7 +142,7 @@ function isLessonUnlocked(lesson) {
 }
 function lessonStarsText(id) { let n = lessonStarsFor(id); return n ? '★'.repeat(n) : '—'; }
 async function loadLessons() {
-  try { let r = await fetch('lessons.json'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
+  try { let r = await fetch('lessons.json?v=6'); LESSON_DATA = await r.json(); } catch (e) { LESSON_DATA = null; }
   renderCourses(); renderLessonPage(); updateLessonCounts();
 }
 function updateLessonCounts() {
@@ -276,3 +277,24 @@ function finishLessonDrill(wpm, acc) {
   updateLessonCounts(); renderLessonPage();
 }
 loadLessons();
+
+/* ---- My Account menu: profile chip (top right) and sidebar dots ---- */
+function toggleAccountMenu(anchor){
+  let m=document.getElementById('accountMenu');
+  if(m){m.remove();return;}
+  m=document.createElement('div');m.className='account-menu';m.id='accountMenu';
+  let name='Guest learner',email='Not signed in';
+  try{let u=window._firebaseUser;if(u){name=u.displayName||'Learner';email=u.email||'';}}catch(e){}
+  let mp=document.querySelector('.mini-profile b');if(mp&&mp.textContent&&mp.textContent!=='Guest learner')name=mp.textContent;
+  m.innerHTML='<b>'+name+'</b><small>'+email+'</small><a class="btn btn-primary full" href="progress.html">My progress</a><a class="btn btn-outline full" href="settings.html" style="color:#c2410c;border-color:#c2410c">Settings</a><button class="btn btn-outline full" id="accountGoogleBtn">Continue with Google</button>';
+  document.body.appendChild(m);
+  let r=anchor.getBoundingClientRect();
+  m.style.left=Math.max(8,Math.min(window.innerWidth-238,r.right-230))+'px';
+  m.style.top=Math.min(window.innerHeight-200,r.bottom+8)+'px';
+  let gb=document.getElementById('accountGoogleBtn');
+  if(gb)gb.addEventListener('click',()=>{m.remove();let b=document.getElementById('googleLoginBtn');if(b)b.click();else notify('Google login ke liye sidebar me Continue with Google dabao.');});
+  setTimeout(()=>{document.addEventListener('click',function h(e){if(!m.contains(e.target)&&e.target!==anchor&&!anchor.contains(e.target)){m.remove();document.removeEventListener('click',h);}});},0);
+}
+let _pc=document.querySelector('.profile-chip');if(_pc)_pc.addEventListener('click',e=>{e.stopPropagation();toggleAccountMenu(_pc);});
+let _dots=document.querySelector('.mini-profile .dots');if(_dots){_dots.style.cursor='pointer';_dots.addEventListener('click',e=>{e.stopPropagation();toggleAccountMenu(_dots);});}
+let _bell=document.querySelector('.icon-btn[title="Notifications"]');if(_bell)_bell.addEventListener('click',()=>notify('No new notifications.'));
