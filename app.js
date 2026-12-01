@@ -4,13 +4,14 @@ function go(page){setTypingLock(false);if(!document.getElementById('page-'+page)
 function setTypingLock(on){var m=document.querySelector('.main-area');if(m)m.classList.toggle('typing-locked',!!on)}
 /* sidebar links are real page links now — the browser navigates */
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function setSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('sidebarScrim').hidden=!open;document.getElementById('menuBtn').setAttribute('aria-expanded',open?'true':'false');}
+function setSidebar(open){let sb=document.getElementById('sidebar');if(window.innerWidth<=720){sb.classList.toggle('open',open);document.getElementById('sidebarScrim').hidden=!open;}else{document.body.classList.toggle('sidebar-hidden',!open);document.getElementById('sidebarScrim').hidden=true;sb.classList.remove('open');}document.getElementById('menuBtn').setAttribute('aria-expanded',open?'true':'false');}
+function isSidebarOpen(){return window.innerWidth<=720?document.getElementById('sidebar').classList.contains('open'):!document.body.classList.contains('sidebar-hidden');}
 
 function hideControls(){document.body.classList.add('controls-hidden');setSidebar(false);let f=document.getElementById('showControlsFab');if(f)f.hidden=false;if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});}
-function showControls(){document.body.classList.remove('controls-hidden');let f=document.getElementById('showControlsFab');if(f)f.hidden=true;}
+function showControls(){document.body.classList.remove('controls-hidden');document.body.classList.remove('sidebar-hidden');let f=document.getElementById('showControlsFab');if(f)f.hidden=true;}
 document.getElementById('hideTopbar').addEventListener('click',hideControls);
 document.getElementById('showControlsFab').addEventListener('click',showControls);
-document.getElementById('menuBtn').addEventListener('click',()=>{showControls();setSidebar(!document.getElementById('sidebar').classList.contains('open'))});
+document.getElementById('menuBtn').addEventListener('click',()=>{showControls();setSidebar(!isSidebarOpen())});
 document.getElementById('sidebarClose').addEventListener('click',()=>setSidebar(false));
 document.getElementById('sidebarScrim').addEventListener('click',()=>setSidebar(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
@@ -91,16 +92,17 @@ let zoomLevel=Number(localStorage.getItem('catversZoom')||1);
 function applyZoom(){document.body.classList.toggle('zoomed-in',zoomLevel>=1.3);document.querySelector('.app-shell').style.zoom=zoomLevel;let l=document.getElementById('zoomLabel');if(l)l.textContent=Math.round(zoomLevel*100)+'%';try{localStorage.setItem('catversZoom',zoomLevel)}catch(e){}}
 let _fab=document.getElementById('toolsFab'),_fabDrag=null,_fabMoved=false;
 try{let _pos=JSON.parse(localStorage.getItem('catversToolsFabPos')||'null');if(_pos&&_pos.left!=null){_fab.style.left=_pos.left+'px';_fab.style.top=_pos.top+'px';_fab.style.right='auto';_fab.style.bottom='auto';}}catch(e){}
-_fab.addEventListener('pointerdown',e=>{_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left,t:_fab.getBoundingClientRect().top};_fabMoved=false;try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
-_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>6)_fabMoved=true;if(_fabMoved){_fab.style.left=Math.max(0,Math.min(window.innerWidth-_fab.offsetWidth,_fabDrag.l+dx))+'px';_fab.style.top=Math.max(0,Math.min(window.innerHeight-_fab.offsetHeight,_fabDrag.t+dy))+'px';_fab.style.right='auto';_fab.style.bottom='auto';}});
-_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:parseInt(_fab.style.left||'0',10),top:parseInt(_fab.style.top||'0',10)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;}});
+_fab.addEventListener('pointerdown',e=>{e.preventDefault();_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left,t:_fab.getBoundingClientRect().top,dx:0,dy:0};_fabMoved=false;_fab.style.transition='none';try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
+_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)_fabMoved=true;if(_fabMoved){_fabDrag.dx=dx;_fabDrag.dy=dy;_fab.style.transform='translate('+dx+'px,'+dy+'px)';}});
+_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){let L=Math.max(0,Math.min(window.innerWidth-_fab.offsetWidth,_fabDrag.l+_fabDrag.dx)),T=Math.max(0,Math.min(window.innerHeight-_fab.offsetHeight,_fabDrag.t+_fabDrag.dy));_fab.style.transform='';_fab.style.left=L+'px';_fab.style.top=T+'px';_fab.style.right='auto';_fab.style.bottom='auto';try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:Math.round(L),top:Math.round(T)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;}});
+_fab.addEventListener('pointercancel',()=>{_fab.style.transform='';_fabDrag=null;});
 
 document.getElementById('zoomOut').addEventListener('click',()=>{zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom()});
 document.getElementById('zoomIn').addEventListener('click',()=>{zoomLevel=Math.min(1.6,+(zoomLevel+.1).toFixed(2));applyZoom()});
 document.getElementById('zoomReset').addEventListener('click',()=>{zoomLevel=1;applyZoom()});
 document.getElementById('goFull').addEventListener('click',()=>{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>notify('Fullscreen is not allowed here'))});
 document.getElementById('exitFull').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen()});
-document.getElementById('toolsMenu').addEventListener('click',()=>{showControls();setSidebar(!document.getElementById('sidebar').classList.contains('open'));document.getElementById('toolsPanel').hidden=true});
+document.getElementById('toolsMenu').addEventListener('click',()=>{showControls();setSidebar(!isSidebarOpen());document.getElementById('toolsPanel').hidden=true});
 
 function requestAppFullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
 let _st2=document.getElementById('startTest');if(_st2)_st2.addEventListener('click',requestAppFullscreen);
@@ -119,3 +121,9 @@ document.addEventListener('keydown',e=>{
 });
 
 document.querySelectorAll('[data-go="lesson"]').forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('catversLesson','1')}catch(e){}}));
+
+const FIREBASE_CONFIG={apiKey:'AIzaSyD4ndhoMVDbUJm8VbO_G5xYB6k3B5IDVCQ',authDomain:'catype-beaf8.firebaseapp.com',projectId:'catype-beaf8',storageBucket:'catype-beaf8.firebasestorage.app',messagingSenderId:'1075753464661',appId:'1:1075753464661:web:166dee1bd2da06848e35dc'};
+function setLoggedIn(user){let b=document.getElementById('googleLoginBtn'),o=document.getElementById('googleLogoutBtn');if(b)b.hidden=!!user;if(o)o.hidden=!user;let n=document.querySelector('.mini-profile b');if(n&&user)n.textContent=user.displayName||user.email||'Learner';let pc=document.querySelector('.profile-name');if(pc&&user)pc.textContent=(user.displayName||user.email||'Learner').split(' ')[0];}
+async function initGoogleLogin(){let b=document.getElementById('googleLoginBtn');if(!b)return;if(!FIREBASE_CONFIG.apiKey){b.addEventListener('click',()=>notify('Google login ke liye Firebase config chahiye — apna Firebase config bhejo, main laga dunga.'));return;}
+let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>setLoggedIn(u||null));b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
+initGoogleLogin();
