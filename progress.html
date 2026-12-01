@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
   <title>Catvers Typing — My progress</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="light">
   <div class="app-shell">
@@ -54,7 +54,7 @@
         <section class="page active" id="page-progress">
           <div class="page-title"><div class="eyebrow">YOUR GROWTH, IN VIEW</div><h1>My progress</h1><p class="muted">Every practice session is a step forward.</p></div>
           <div class="stats-grid"><article class="stat-card"><div class="stat-icon purple">⌁</div><small>Best speed</small><strong id="bestWpm">0 <small>WPM</small></strong><span class="stat-note">Your personal best</span></article><article class="stat-card"><div class="stat-icon mint">◎</div><small>Average accuracy</small><strong id="avgAcc">— <small>%</small></strong><span class="stat-note">Across completed sessions</span></article><article class="stat-card"><div class="stat-icon orange">◷</div><small>Sessions</small><strong id="sessions">0</strong><span class="stat-note">Practice and tests</span></article><article class="stat-card"><div class="stat-icon blue">✧</div><small>Characters typed</small><strong id="characters">0</strong><span class="stat-note">Keep building consistency</span></article></div>
-          <div class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">PERFORMANCE</div><h3>Your practice activity</h3></div><span class="tag">THIS WEEK</span></div><div class="chart-bars"><div><i style="height:12%"></i><small>MON</small></div><div><i style="height:28%"></i><small>TUE</small></div><div><i style="height:18%"></i><small>WED</small></div><div><i style="height:45%"></i><small>THU</small></div><div><i style="height:34%"></i><small>FRI</small></div><div><i style="height:62%"></i><small>SAT</small></div><div><i style="height:8%"></i><small>SUN</small></div></div><p class="chart-caption">Your activity chart will become meaningful as you complete sessions. Sample bars are illustrative.</p></div>
+          <div class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">PERFORMANCE</div><h3>Your practice activity</h3></div><span class="tag">THIS WEEK</span></div><div class="chart-bars"><div><i style="height:12%"></i><small>MON</small></div><div><i style="height:28%"></i><small>TUE</small></div><div><i style="height:18%"></i><small>WED</small></div><div><i style="height:45%"></i><small>THU</small></div><div><i style="height:34%"></i><small>FRI</small></div><div><i style="height:62%"></i><small>SAT</small></div><div><i style="height:8%"></i><small>SUN</small></div></div><p class="chart-caption" id="chartCaption">No sessions yet — complete a practice or test to see your activity here.</p></div>
           <div class="panel history-panel"><h3>Recent activity</h3><div id="historyList" class="history-empty">No sessions yet. Complete a practice or typing test to see your history here.</div></div>
         </section>
             <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
@@ -69,9 +69,10 @@
     <button class="tools-btn" id="goFull">⛶ Full screen</button>
     <button class="tools-btn" id="exitFull">Exit full screen</button>
     <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <button class="tools-btn" id="toolsShortcuts">⌨ Keyboard shortcuts</button>
     <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

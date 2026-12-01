@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
   <title>Catvers Typing — Typing test</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="light">
   <div class="app-shell">
@@ -53,7 +53,7 @@
       <div class="content" id="content">
         <section class="page active" id="page-test">
           <div class="page-title"><div class="eyebrow">MEASURE YOUR SKILL</div><h1>Typing test</h1><p class="muted">A quick check-in to see how your typing is improving.</p></div>
-          <div class="test-layout"><div class="panel test-setup"><h3>Set up your test</h3><label>TEST DURATION</label><div class="duration-options"><button class="duration active" data-seconds="60">1 min</button><button class="duration" data-seconds="120">2 min</button><button class="duration" data-seconds="180">3 min</button><button class="duration" data-seconds="300">5 min</button></div><label>DIFFICULTY</label><select id="testDifficulty"><option>Easy · Everyday words</option><option>Medium · Sentences</option><option>Hard · Mixed punctuation</option></select><div class="test-note">⌨ Connect a physical keyboard for the most accurate result. This demo test runs in your browser.</div><button class="btn btn-primary full" id="startTest">Start typing test →</button></div><div class="panel test-preview"><div class="eyebrow">YOUR TEST PREVIEW</div><h3>Ready when you are.</h3><p>Type the passage as accurately as you can. Your time starts when you begin typing.</p><div class="preview-stats"><span><b>WPM</b><small>Words per minute</small></span><span><b>ACC</b><small>Accuracy</small></span><span><b>TIME</b><small>Remaining</small></span></div><div class="test-live" id="testLive" hidden><div class="test-clock" id="testClock">01:00</div><div class="typing-prompt" id="testPrompt" aria-live="off"></div><textarea id="testInput" class="typing-input" placeholder="Start typing the passage..." spellcheck="false"></textarea><button class="btn btn-outline" id="finishTest">Finish test</button></div><div id="testIdle" class="empty-test">✧<br><b>Your next personal best starts here.</b></div><div id="testResult" hidden></div></div></div>
+          <div class="test-layout"><div class="panel test-setup"><h3>Set up your test</h3><label>TEST DURATION</label><div class="duration-options"><button class="duration active" data-seconds="60">1 min</button><button class="duration" data-seconds="120">2 min</button><button class="duration" data-seconds="180">3 min</button><button class="duration" data-seconds="300">5 min</button></div><label>DIFFICULTY</label><select id="testDifficulty"><option>Easy · Everyday words</option><option>Medium · Sentences</option><option>Hard · Mixed punctuation</option></select><div class="test-note">⌨ Connect a physical keyboard for the most accurate result. This demo test runs in your browser.</div><button class="btn btn-primary full" id="startTest">Start typing test →</button></div><div class="panel test-preview"><div class="eyebrow">YOUR TEST PREVIEW</div><h3 id="testStatusTitle">Ready when you are.</h3><p>Type the passage as accurately as you can. Your time starts when you press Start.</p><div class="preview-stats"><span><b id="testWpmLive">—</b><small>Words per minute</small></span><span><b id="testAccLive">—</b><small>Accuracy</small></span><span><b id="testTimeLive">01:00</b><small>Remaining</small></span></div><div class="test-live" id="testLive" hidden><div class="test-clock" id="testClock">01:00</div><div class="typing-prompt" id="testPrompt" aria-live="off"></div><textarea id="testInput" class="typing-input" placeholder="Start typing the passage..." spellcheck="false"></textarea><button class="btn btn-outline" id="finishTest">Finish test</button></div><div id="testIdle" class="empty-test">✧<br><b>Your next personal best starts here.</b></div><div id="testResult" hidden></div></div></div>
         </section>
             <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
     </main>
@@ -67,9 +67,10 @@
     <button class="tools-btn" id="goFull">⛶ Full screen</button>
     <button class="tools-btn" id="exitFull">Exit full screen</button>
     <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <button class="tools-btn" id="toolsShortcuts">⌨ Keyboard shortcuts</button>
     <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Catvers Typing — responsive typing lessons, tests and practice.">
   <title>Catvers Typing — Typing games</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="light">
   <div class="app-shell">
@@ -54,7 +54,7 @@
         <section class="page active" id="page-games">
           <div class="page-title"><div class="eyebrow">LEARN THROUGH PLAY</div><h1>Typing games</h1><p class="muted">Build quick reactions while keeping practice fun.</p></div>
           <div class="game-grid"><article class="game-card game-purple"><div class="game-visual">A <span>S</span> D</div><div class="game-card-body"><span class="tag">REACTION</span><h3>Key Pop</h3><p>Find and press the right key before it disappears.</p><button class="btn btn-outline full" data-game="Key Pop">Play demo →</button></div></article><article class="game-card game-blue"><div class="game-visual">WPM <span>↗</span></div><div class="game-card-body"><span class="tag">WORD SKILLS</span><h3>Word Sprint</h3><p>Type as many words as you can before time runs out.</p><button class="btn btn-outline full" data-game="Word Sprint">Play demo →</button></div></article><article class="game-card game-orange"><div class="game-visual">✦ <span>⌨</span> ✦</div><div class="game-card-body"><span class="tag">ACCURACY</span><h3>Letter Rain</h3><p>Catch falling letters with accurate, confident typing.</p><button class="btn btn-outline full" data-game="Letter Rain">Play demo →</button></div></article></div>
-          <div class="panel game-demo" id="gameDemo" hidden><div class="panel-head"><div><div class="eyebrow">QUICK GAME DEMO</div><h3 id="gameTitle">Key Pop</h3></div><button class="icon-btn" id="closeGame">×</button></div><p id="gameInstruction">Press the highlighted key on your keyboard.</p><div class="game-target" id="gameTarget">F</div><div class="game-score">Score: <b id="gameScore">0</b></div><button class="btn btn-primary" id="newTarget">New key →</button></div>
+          <div class="panel game-demo" id="gameDemo" hidden><div class="panel-head"><div><div class="eyebrow">QUICK GAME DEMO</div><h3 id="gameTitle">Key Pop</h3></div><button class="icon-btn" id="closeGame">×</button></div><p id="gameInstruction">Press the highlighted key on your keyboard.</p><div class="game-target" id="gameTarget">F</div><input id="gameWordInput" class="typing-input" placeholder="Type the word and press Enter" hidden><div class="rain-area" id="rainArea" hidden></div><div class="game-score">Score: <b id="gameScore">0</b></div><div class="game-timer">Time left: <b id="gameTime">30</b>s</div><button class="btn btn-primary" id="newTarget">New key →</button></div>
         </section>
             <footer class="footer"><span>© 2026 Catvers Studio</span><span>Made for focused practice <b>✦</b></span></footer>
     </main>
@@ -68,9 +68,10 @@
     <button class="tools-btn" id="goFull">⛶ Full screen</button>
     <button class="tools-btn" id="exitFull">Exit full screen</button>
     <button class="tools-btn" id="toolsMenu">☰ Open / close menu</button>
+    <button class="tools-btn" id="toolsShortcuts">⌨ Keyboard shortcuts</button>
     <label class="tools-switch"><span>Dark mode</span><span class="switch"><input type="checkbox" id="darkModeToggle"><span></span></span></label>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -124,7 +124,6 @@ html{scroll-behavior:smooth}
 :focus-visible{outline:2px solid #c2410c;outline-offset:2px;border-radius:6px}
 @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .learning-card,.stat-card,.panel{animation:cardIn .35s ease backwards}
-.learning-card:nth-child(2){animation-delay:.05s}.learning-card:nth-child(3){animation-delay:.1s}.learning-card:nth-child(4){animation-delay:.15s}
 .btn,.nav-item,.lesson-item,.tools-fab{transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
 .btn:hover{transform:translateY(-1px)}
 .learning-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0001}
@@ -133,3 +132,21 @@ html{scroll-behavior:smooth}
 @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:.2}}
 .typing-prompt .tc.cur{animation:caretBlink 1s infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.main-area .footer{margin-top:auto}
+.typing-prompt .tc{display:inline-block;min-width:.32em}
+.typing-prompt .tc.sp{width:.55em}
+body.dark .topbar{background:#1a1d20ee}
+body.dark .streak-card{background:#1a1d20}
+body.dark .quick-actions button{background:#22262a;color:#edeae2;border-color:#2e3236}
+body.dark .quick-actions button span{color:#fb923c}
+body.dark .test-setup select,body.dark .setting-row select{background:#22262a;color:#edeae2}
+body.dark .review-keys span{background:#22262a;color:#edeae2}
+body.light .review-keys span{background:#f5f6fb;color:#38465e}
+body.light .btn-outline{color:#1b1d1f;border-color:#c9c2b8}
+.account-menu small{word-break:normal;line-height:1.8}
+.acct-email{word-break:break-all}
+.rain-area{position:relative;height:180px;overflow:hidden;background:#f5f6fb;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.rain-letter{position:absolute;font:800 22px Manrope;color:#c2410c}
+.game-timer{font-size:11px;color:var(--muted);margin-top:10px}
+.game-timer b{color:#c2410c;font-size:14px}

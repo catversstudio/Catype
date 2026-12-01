@@ -11,7 +11,7 @@ function hideControls(){document.body.classList.add('controls-hidden');setSideba
 function showControls(){document.body.classList.remove('controls-hidden');document.body.classList.remove('sidebar-hidden');let f=document.getElementById('showControlsFab');if(f)f.hidden=true;}
 document.getElementById('hideTopbar').addEventListener('click',hideControls);
 document.getElementById('showControlsFab').addEventListener('click',showControls);
-document.getElementById('menuBtn').addEventListener('click',()=>{showControls();setSidebar(!isSidebarOpen())});
+document.getElementById('menuBtn').addEventListener('click',()=>{let _w=isSidebarOpen();showControls();setSidebar(!_w)});
 document.getElementById('sidebarClose').addEventListener('click',()=>setSidebar(false));
 document.getElementById('sidebarScrim').addEventListener('click',()=>setSidebar(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
@@ -19,9 +19,9 @@ const toast=document.getElementById('toast');function notify(s){toast.textConten
 const prompt='asdf jkl; asdf jkl; dad sad lad ask fall flask';
 const practiceInput=document.getElementById('practiceInput');let practiceStart=0,practiceTimer=null,practiceLastSec=-1,practiceLastKey=null;let practiceAccepted='',practiceTotalKeys=0,practiceMistakes=0;let testAccepted='',testTotalKeys=0,testMistakes=0;
 const practicePromptEl=document.getElementById('practicePrompt');
-function buildPrompt(el,text){el.textContent='';[...text].forEach(ch=>{let s=document.createElement('span');s.className='tc';s.textContent=ch===' '?'\u00a0':ch;el.appendChild(s)})}
+function buildPrompt(el,text){el.textContent='';[...text].forEach(ch=>{let s=document.createElement('span');s.className=ch===' '?'tc sp':'tc';s.textContent=ch===' '?'\u00a0':ch;el.appendChild(s)})}
 if(practicePromptEl)buildPrompt(practicePromptEl,prompt);
-function paintPrompt(el,text,typed){let spans=el.children;for(let i=0;i<spans.length;i++){let want=i<typed.length?(typed[i]===text[i]?'ok':'bad'):(i===typed.length?'cur':'');if(spans[i].dataset.st!==want){spans[i].dataset.st=want;spans[i].className='tc'+(want?' '+want:'')}}}
+function paintPrompt(el,text,typed){let spans=el.children;for(let i=0;i<spans.length;i++){let want=i<typed.length?(typed[i]===text[i]?'ok':'bad'):(i===typed.length?'cur':'');let isSp=text[i]===' ';if(spans[i].dataset.st!==want||spans[i].dataset.sp!==(isSp?'1':'')){spans[i].dataset.st=want;spans[i].dataset.sp=isSp?'1':'';spans[i].className='tc'+(isSp?' sp':'')+(want?' '+want:'')}}}
 function updateUpcoming(){let el=document.getElementById('upcomingWords');if(!el||!practiceInput)return;let words=prompt.split(' ');let done=practiceInput.value.split(' ').length-1;el.innerHTML=words.slice(Math.max(0,done),Math.max(0,done)+8).map((w,i)=>'<span class="uw'+(i===0?' next':'')+'">'+w+'</span>').join(' ')}
 function metrics(input,prefix){let typed=input.value, correct=0;for(let i=0;i<Math.min(typed.length,prompt.length);i++)if(typed[i]===prompt[i])correct++;let accuracy=typed.length?Math.round(correct/typed.length*100):100;let elapsed=Math.max(1,(Date.now()-(practiceStart||Date.now()))/60000);let wpm=Math.round((typed.length/5)/elapsed);return {typed,correct,accuracy,wpm};}
 function updatePractice(){let m=metrics(practiceInput);paintPrompt(practicePromptEl,prompt,m.typed);updateUpcoming();let next=prompt[practiceInput.value.length];let key=next?[...document.querySelectorAll('#visualKeyboard kbd')].find(k=>k.textContent===next.toUpperCase()):null;if(practiceLastKey&&practiceLastKey!==key)practiceLastKey.style.outline='';if(key){key.style.outline='2px solid #c2410c';practiceLastKey=key}document.getElementById('practiceWpm').textContent=m.wpm;let accShown=practiceTotalKeys?Math.round((practiceTotalKeys-practiceMistakes)/practiceTotalKeys*100):m.accuracy;document.getElementById('practiceAccuracy').textContent=accShown+'%';document.getElementById('practiceProgress').textContent=Math.min(100,Math.round(m.typed.length/prompt.length*100))+'%';let secs=practiceStart?Math.floor((Date.now()-practiceStart)/1000):0;if(secs!==practiceLastSec){practiceLastSec=secs;document.getElementById('practiceTime').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')}document.getElementById('practiceFeedback').textContent=m.typed.length?('Keep a steady rhythm — accuracy '+accShown+'%.'):'Click the typing area to begin.';}
@@ -48,14 +48,16 @@ else if(_val.length>practiceAccepted.length){
 if(!practiceStart){practiceStart=Date.now();setTypingLock(true);if(practiceTimer)clearInterval(practiceTimer);practiceTimer=setInterval(updatePractice,500)}updatePractice();let typed=practiceInput.value;if(typed.length&&typed[typed.length-1]!==prompt[typed.length-1]&&navigator.vibrate)try{navigator.vibrate(35)}catch(e){}if(practiceInput.value.length>=prompt.length){setTypingLock(false);if(practiceTimer){clearInterval(practiceTimer);practiceTimer=null}try{saveSession(metrics(practiceInput),'Practice')}catch(e){}notify('Practice completed — well done!')}});}
 let _rp=document.getElementById('resetPractice');if(_rp)_rp.addEventListener('click',()=>{setTypingLock(false);practiceAccepted='';practiceTotalKeys=0;practiceMistakes=0;practiceInput.value='';practiceStart=0;practiceLastSec=-1;if(practiceTimer){clearInterval(practiceTimer);practiceTimer=null}if(practiceLastKey){practiceLastKey.style.outline='';practiceLastKey=null}paintPrompt(practicePromptEl,prompt,'');updateUpcoming();document.querySelectorAll('#visualKeyboard kbd').forEach(k=>k.style.outline='');updatePractice();notify('Practice restarted')});
 let sessions=JSON.parse(localStorage.getItem('catversSessions')||'[]');
-function saveSession(m,type){if(!m.typed||sessions.some(s=>s.id===window.lastSavedId))return;let item={id:Date.now(),type,wpm:m.wpm,accuracy:m.accuracy,chars:m.typed.length,date:new Date().toLocaleDateString()};sessions.unshift(item);sessions=sessions.slice(0,30);window.lastSavedId=item.id;localStorage.setItem('catversSessions',JSON.stringify(sessions));renderHistory();}
-function renderHistory(){let list=document.getElementById('historyList');if(!list)return;if(!sessions.length){list.textContent='No sessions yet. Complete a practice or typing test to see your history here.';return}list.innerHTML=sessions.map(s=>`<div class="setting-row"><div><b>${s.type}</b><small>${s.date} · ${s.chars} characters</small></div><strong>${s.wpm} WPM · ${s.accuracy}%</strong></div>`).join('');let best=Math.max(...sessions.map(s=>s.wpm));let avg=Math.round(sessions.reduce((a,s)=>a+s.accuracy,0)/sessions.length);document.getElementById('bestWpm').innerHTML=best+' <small>WPM</small>';document.getElementById('avgAcc').innerHTML=avg+' <small>%</small>';document.getElementById('sessions').textContent=sessions.length;document.getElementById('characters').textContent=sessions.reduce((a,s)=>a+s.chars,0)}
+function saveSession(m,type){if(!m.typed||sessions.some(s=>s.id===window.lastSavedId))return;let item={id:Date.now(),ts:Date.now(),type,wpm:m.wpm,accuracy:m.accuracy,chars:m.typed.length,date:new Date().toLocaleDateString()};sessions.unshift(item);sessions=sessions.slice(0,30);window.lastSavedId=item.id;localStorage.setItem('catversSessions',JSON.stringify(sessions));renderHistory();}
+function renderChart(){let bars=document.querySelectorAll('.chart-bars div i');if(!bars.length)return;let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.toDateString());}let counts=days.map(ds=>sessions.filter(s=>new Date(s.ts||Date.now()).toDateString()===ds).length);let max=Math.max(1,...counts);bars.forEach((b,i)=>{b.style.height=(counts[i]?Math.max(8,Math.round(counts[i]/max*100)):4)+'%';});let cap=document.getElementById('chartCaption');if(cap)cap.textContent=sessions.length?'Your activity for the last 7 days.':'No sessions yet — complete a practice or test to see your activity here.';}
+function renderHistory(){let list=document.getElementById('historyList');if(!list)return;renderChart();if(!sessions.length){list.textContent='No sessions yet. Complete a practice or typing test to see your history here.';return}list.innerHTML=sessions.map(s=>`<div class="setting-row"><div><b>${s.type}</b><small>${s.date} · ${s.chars} characters</small></div><strong>${s.wpm} WPM · ${s.accuracy}%</strong></div>`).join('');let best=Math.max(...sessions.map(s=>s.wpm));let avg=Math.round(sessions.reduce((a,s)=>a+s.accuracy,0)/sessions.length);document.getElementById('bestWpm').innerHTML=best+' <small>WPM</small>';document.getElementById('avgAcc').innerHTML=avg+' <small>%</small>';document.getElementById('sessions').textContent=sessions.length;document.getElementById('characters').textContent=sessions.reduce((a,s)=>a+s.chars,0)}
 renderHistory();if(practiceInput)updatePractice();
-let duration=60;document.querySelectorAll('.duration').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.duration').forEach(x=>x.classList.remove('active'));b.classList.add('active');duration=Number(b.dataset.seconds)}));
+let duration=60;document.querySelectorAll('.duration-options .duration').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.duration-options .duration').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.seconds)duration=Number(b.dataset.seconds)}));
 const passage='Learning a new skill takes patience and practice. Good typing is not only about speed. It is about accuracy, rhythm, and staying relaxed. With a little practice each day, your fingers will begin to find the keys naturally.';
 let testTimer=null,testStarted=0,testRemaining=60;
 const testInput=document.getElementById('testInput');
-function startTest(){testAccepted='';testTotalKeys=0;testMistakes=0;document.getElementById('testIdle').hidden=true;document.getElementById('testResult').hidden=true;document.getElementById('testLive').hidden=false;buildPrompt(document.getElementById('testPrompt'),passage);testInput.value='';testInput.disabled=false;testRemaining=duration;testStarted=0;if(testTimer){clearInterval(testTimer);testTimer=null}document.getElementById('testClock').textContent=formatTime(testRemaining);testInput.focus()}
+function testTick(){if(!testStarted)return;let elapsed=Math.floor((Date.now()-testStarted)/1000);testRemaining=Math.max(0,duration-elapsed);document.getElementById('testClock').textContent=formatTime(testRemaining);let tl=document.getElementById('testTimeLive');if(tl)tl.textContent=formatTime(testRemaining);if(!testRemaining)finishTest();}
+function startTest(){testAccepted='';testTotalKeys=0;testMistakes=0;document.getElementById('testIdle').hidden=true;document.getElementById('testResult').hidden=true;document.getElementById('testLive').hidden=false;buildPrompt(document.getElementById('testPrompt'),passage);testInput.value='';testInput.disabled=false;testRemaining=duration;if(testTimer){clearInterval(testTimer);testTimer=null}document.getElementById('testClock').textContent=formatTime(testRemaining);let tt=document.getElementById('testStatusTitle');if(tt)tt.textContent='Test in progress — keep typing!';let wl=document.getElementById('testWpmLive');if(wl)wl.textContent='0';let al=document.getElementById('testAccLive');if(al)al.textContent='100%';testStarted=Date.now();testTimer=setInterval(testTick,250);testInput.focus();notify('Test started — timer is running.');}
 function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 let _st=document.getElementById('startTest');if(_st)_st.addEventListener('click',startTest);
 if(testInput){testInput.addEventListener('input',()=>{
@@ -73,38 +75,28 @@ else if(_v.length>testAccepted.length){
   }
   testAccepted=_v;
 }
-if(!testStarted)setTypingLock(true);paintPrompt(document.getElementById('testPrompt'),passage,testInput.value);if(!testStarted){testStarted=Date.now();if(testTimer)clearInterval(testTimer);testTimer=setInterval(()=>{if(!testStarted)return;let elapsed=Math.floor((Date.now()-testStarted)/1000);testRemaining=Math.max(0,duration-elapsed);document.getElementById('testClock').textContent=formatTime(testRemaining);if(!testRemaining)finishTest()},250)}});}
-function finishTest(){setTypingLock(false);if(testTimer){clearInterval(testTimer);testTimer=null}testStarted=0;testInput.disabled=true;let val=testInput.value,correct=0;for(let i=0;i<Math.min(val.length,passage.length);i++)if(val[i]===passage[i])correct++;let acc=testTotalKeys?Math.round((testTotalKeys-testMistakes)/testTotalKeys*100):(val.length?Math.round(correct/val.length*100):0);let mins=Math.max(1,(Date.now()-(testStarted||Date.now()))/60000);let wpm=Math.round(val.length/5/mins);document.getElementById('testLive').hidden=true;let result=document.getElementById('testResult');result.hidden=false;result.innerHTML=`<div class="eyebrow">TEST COMPLETE</div><h2 style="font:800 27px Manrope;margin:10px 0">Your result</h2><div class="preview-stats"><span><b>${wpm}</b><small>WPM</small></span><span><b>${acc}%</b><small>Accuracy</small></span><span><b>${val.length}</b><small>Characters</small></span></div><p class="muted">This is a demonstration result. Complete more tests to track your improvement.</p><button class="btn btn-primary" id="againTest">Try again →</button>`;saveSession({typed:val,wpm,accuracy:acc},'Typing test');document.getElementById('againTest').addEventListener('click',startTest)}
+if(testStarted)setTypingLock(true);paintPrompt(document.getElementById('testPrompt'),passage,testInput.value);{let mins=Math.max(0.05,(Date.now()-testStarted)/60000);let wpm=Math.round((testAccepted.length/5)/mins);let acc=testTotalKeys?Math.round((testTotalKeys-testMistakes)/testTotalKeys*100):100;let wl=document.getElementById('testWpmLive');if(wl)wl.textContent=wpm;let al=document.getElementById('testAccLive');if(al)al.textContent=acc+'%';}});}
+function finishTest(){setTypingLock(false);if(testTimer){clearInterval(testTimer);testTimer=null}let _started=testStarted;testStarted=0;testInput.disabled=true;let val=testInput.value,correct=0;for(let i=0;i<Math.min(val.length,passage.length);i++)if(val[i]===passage[i])correct++;let acc=testTotalKeys?Math.round((testTotalKeys-testMistakes)/testTotalKeys*100):(val.length?Math.round(correct/val.length*100):0);let mins=Math.max(0.05,(Date.now()-(_started||Date.now()))/60000);let wpm=Math.round((val.length/5)/mins);document.getElementById('testLive').hidden=true;let result=document.getElementById('testResult');result.hidden=false;result.innerHTML=`<div class="eyebrow">TEST COMPLETE</div><h2 style="font:800 27px Manrope;margin:10px 0">Your result</h2><div class="preview-stats"><span><b>${wpm}</b><small>WPM</small></span><span><b>${acc}%</b><small>Accuracy</small></span><span><b>${val.length}</b><small>Characters</small></span></div><p class="muted">This is a demonstration result. Complete more tests to track your improvement.</p><button class="btn btn-primary" id="againTest">Try again →</button>`;saveSession({typed:val,wpm,accuracy:acc},'Typing test');document.getElementById('againTest').addEventListener('click',startTest)}
 let _ft=document.getElementById('finishTest');if(_ft)_ft.addEventListener('click',finishTest);
-document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('gameDemo').hidden=false;document.getElementById('gameTitle').textContent=b.dataset.game;document.getElementById('gameInstruction').textContent=b.dataset.game==='Key Pop'?'Press the highlighted key on your physical keyboard.':b.dataset.game==='Word Sprint'?'Type the word shown below, then press Enter.':'Type the letter shown before your next round.';newGameTarget();document.getElementById('gameDemo').scrollIntoView({behavior:'smooth',block:'center'})}));
-let _cg=document.getElementById('closeGame');if(_cg)_cg.addEventListener('click',()=>document.getElementById('gameDemo').hidden=true);
-let gameScore=0,target='F';function newGameTarget(){target='ASDFJKLQWERT'[Math.floor(Math.random()*12)];document.getElementById('gameTarget').textContent=target;document.getElementById('gameScore').textContent=gameScore}
-let _nt=document.getElementById('newTarget');if(_nt)_nt.addEventListener('click',newGameTarget);
-document.addEventListener('keydown',e=>{if(document.getElementById('gameDemo')&&!document.getElementById('gameDemo').hidden&&e.key.toUpperCase()===target){gameScore++;document.getElementById('gameScore').textContent=gameScore;newGameTarget()}});
-function applyTheme(v){document.body.classList.toggle('dark',v==='dark');document.body.classList.toggle('light',v!=='dark');let s=document.getElementById('themeSelect');if(s)s.value=v;let d=document.getElementById('darkModeToggle');if(d)d.checked=(v==='dark');try{localStorage.setItem('catversTheme',v)}catch(e){}}
-let _ts=document.getElementById('themeSelect');if(_ts)_ts.addEventListener('change',e=>applyTheme(e.target.value));
-let _dm=document.getElementById('darkModeToggle');if(_dm){_dm.checked=document.body.classList.contains('dark');_dm.addEventListener('change',e=>applyTheme(e.target.checked?'dark':'light'));}
-try{if(localStorage.getItem('catversThemeV3')!=='1'){localStorage.setItem('catversThemeV3','1');applyTheme('light');}else{applyTheme(localStorage.getItem('catversTheme')||'light');}}catch(e){applyTheme('light');}
-let _kt=document.getElementById('keyboardToggle');if(_kt)_kt.addEventListener('change',e=>{let kp=document.querySelector('.keyboard-panel');if(kp)kp.style.display=e.target.checked?'block':'none'});
-let _snd=document.getElementById('soundToggle');if(_snd)_snd.addEventListener('change',()=>notify('Sound preference saved for this demo'));
-
-let zoomLevel=Number(localStorage.getItem('catversZoom')||1);
-function applyZoom(){document.body.classList.toggle('zoomed-in',zoomLevel>=1.3);document.querySelector('.app-shell').style.zoom=zoomLevel;let _fb=document.getElementById('toolsFab');if(_fb)_fb.style.zoom=zoomLevel;let _tp=document.getElementById('toolsPanel');if(_tp)_tp.style.zoom=zoomLevel;let l=document.getElementById('zoomLabel');if(l)l.textContent=Math.round(zoomLevel*100)+'%';try{localStorage.setItem('catversZoom',zoomLevel)}catch(e){}}
-let _fab=document.getElementById('toolsFab'),_fabDrag=null,_fabMoved=false;
-try{let _pos=JSON.parse(localStorage.getItem('catversToolsFabPos')||'null');if(_pos&&_pos.left!=null){_fab.style.left=_pos.left+'px';_fab.style.top=_pos.top+'px';_fab.style.right='auto';_fab.style.bottom='auto';}}catch(e){}
-_fab.addEventListener('pointerdown',e=>{e.preventDefault();_fabDrag={x:e.clientX,y:e.clientY,l:_fab.getBoundingClientRect().left/zoomLevel,t:_fab.getBoundingClientRect().top/zoomLevel,dx:0,dy:0};_fabMoved=false;_fab.style.transition='none';try{_fab.setPointerCapture(e.pointerId)}catch(err){}});
-_fab.addEventListener('pointermove',e=>{if(!_fabDrag)return;let dx=e.clientX-_fabDrag.x,dy=e.clientY-_fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)_fabMoved=true;if(_fabMoved){_fabDrag.dx=dx/zoomLevel;_fabDrag.dy=dy/zoomLevel;_fab.style.transform='translate('+_fabDrag.dx+'px,'+_fabDrag.dy+'px)';}});
-_fab.addEventListener('pointerup',e=>{if(_fabDrag&&_fabMoved){let L=Math.max(0,Math.min(window.innerWidth/zoomLevel-_fab.offsetWidth,_fabDrag.l+_fabDrag.dx)),T=Math.max(0,Math.min(window.innerHeight/zoomLevel-_fab.offsetHeight,_fabDrag.t+_fabDrag.dy));_fab.style.transform='';_fab.style.left=L+'px';_fab.style.top=T+'px';_fab.style.right='auto';_fab.style.bottom='auto';try{localStorage.setItem('catversToolsFabPos',JSON.stringify({left:Math.round(L),top:Math.round(T)}))}catch(err){}}_fabDrag=null;if(!_fabMoved){let p=document.getElementById('toolsPanel');p.hidden=!p.hidden;if(!p.hidden)positionToolsPanel();}});
-_fab.addEventListener('pointercancel',()=>{_fab.style.transform='';_fabDrag=null;});
-
-document.getElementById('zoomOut').addEventListener('click',()=>{zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom()});
-document.getElementById('zoomIn').addEventListener('click',()=>{zoomLevel=Math.min(1.6,+(zoomLevel+.1).toFixed(2));applyZoom()});
-document.getElementById('zoomReset').addEventListener('click',()=>{zoomLevel=1;applyZoom()});
-document.getElementById('goFull').addEventListener('click',()=>{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>notify('Fullscreen is not allowed here'))});
-document.getElementById('exitFull').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen()});
-document.getElementById('toolsMenu').addEventListener('click',()=>{showControls();setSidebar(!isSidebarOpen());document.getElementById('toolsPanel').hidden=true});
-
-function requestAppFullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+let gameName='Key Pop',gameScore=0,gameTimeLeft=30,gameTimer=null,gameWord='',gameRain=[];
+const GAME_WORDS=['type','fast','learn','keyboard','practice','speed','words','focus','rhythm','finger','letter','school','happy','water','light','music','story','green','brown','quick','typing','smooth','bright','strong'];
+function stopGame(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}gameRain.forEach(g=>{if(g.fall)clearInterval(g.fall);if(g.el)g.el.remove()});gameRain=[];let ra=document.getElementById('rainArea');if(ra)ra.innerHTML='';}
+function startGameTimer(){if(gameTimer)clearInterval(gameTimer);gameTimeLeft=30;let t=document.getElementById('gameTime');if(t)t.textContent=gameTimeLeft;gameTimer=setInterval(()=>{gameTimeLeft--;if(t)t.textContent=Math.max(0,gameTimeLeft);if(gameTimeLeft<=0){let sc=gameScore;stopGame();notify(gameName+' over — score '+sc+'!');try{saveSession({typed:'x'.repeat(Math.max(1,sc)),wpm:sc,accuracy:100},gameName);}catch(e){}}},1000);}
+function newGameTarget(){let tgt=document.getElementById('gameTarget');let ch='ASDFJKLQWERT'[Math.floor(Math.random()*12)];gameWord=ch;tgt.style.fontSize='48px';tgt.textContent=ch;}
+function newGameWord(){gameWord=GAME_WORDS[Math.floor(Math.random()*GAME_WORDS.length)];let tgt=document.getElementById('gameTarget');tgt.style.fontSize='28px';tgt.textContent=gameWord;}
+function spawnRainLetter(){let ra=document.getElementById('rainArea');if(!ra||ra.hidden)return;let ch='ASDFJKLQWERT'[Math.floor(Math.random()*12)];let el=document.createElement('span');el.className='rain-letter';el.textContent=ch;el.style.left=(5+Math.random()*85)+'%';el.style.top='0px';ra.appendChild(el);let y=0;let fall=setInterval(()=>{y+=4;el.style.top=y+'px';if(y>=150){clearInterval(fall);el.remove();gameRain=gameRain.filter(g=>g.el!==el);}},50);gameRain.push({ch,el,fall});}
+function openGame(name){stopGame();gameName=name;gameScore=0;let s=document.getElementById('gameScore');if(s)s.textContent='0';let d=document.getElementById('gameDemo');d.hidden=false;document.getElementById('gameTitle').textContent=name;let tgt=document.getElementById('gameTarget'),wi=document.getElementById('gameWordInput'),ra=document.getElementById('rainArea');if(wi)wi.hidden=true;if(ra)ra.hidden=true;if(tgt)tgt.style.display='grid';
+ if(name==='Key Pop'){document.getElementById('gameInstruction').textContent='Press the highlighted key on your keyboard. 30 seconds — how many can you pop?';newGameTarget();}
+ else if(name==='Word Sprint'){document.getElementById('gameInstruction').textContent='Type the word shown below, then press Enter.';newGameWord();if(wi){wi.hidden=false;wi.value='';wi.focus();}}
+ else{document.getElementById('gameInstruction').textContent='Type a falling letter before it reaches the bottom!';if(tgt)tgt.style.display='none';if(ra)ra.hidden=false;setInterval(spawnRainLetter,1200);spawnRainLetter();}
+ startGameTimer();d.scrollIntoView({behavior:'smooth',block:'center'});}
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));
+let _cg=document.getElementById('closeGame');if(_cg)_cg.addEventListener('click',()=>{stopGame();document.getElementById('gameDemo').hidden=true;});
+let _nt=document.getElementById('newTarget');if(_nt)_nt.addEventListener('click',()=>{if(gameName==='Word Sprint')newGameWord();else if(gameName==='Letter Rain')spawnRainLetter();else newGameTarget();});
+let _gwi=document.getElementById('gameWordInput');if(_gwi)_gwi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(_gwi.value.trim().toLowerCase()===gameWord.toLowerCase()){gameScore++;document.getElementById('gameScore').textContent=gameScore;newGameWord();}_gwi.value='';}});
+document.addEventListener('keydown',e=>{let d=document.getElementById('gameDemo');if(!d||d.hidden||e.key.length!==1)return;if(gameName==='Word Sprint')return;let k=e.key.toUpperCase();
+ if(gameName==='Key Pop'){if(k===gameWord){gameScore++;document.getElementById('gameScore').textContent=gameScore;newGameTarget();}}
+ else if(gameName==='Letter Rain'){let g=gameRain.find(g=>g.ch===k);if(g){clearInterval(g.fall);g.el.remove();gameRain=gameRain.filter(x=>x!==g);gameScore++;document.getElementById('gameScore').textContent=gameScore;}}});
 let _st2=document.getElementById('startTest');if(_st2)_st2.addEventListener('click',requestAppFullscreen);
 document.querySelectorAll('[data-go="practice"]').forEach(b=>b.addEventListener('click',requestAppFullscreen));
 
@@ -113,7 +105,7 @@ applyZoom();updateUpcoming();
 if(practiceInput)practiceInput.addEventListener('blur',()=>setTypingLock(false));
 if(testInput)testInput.addEventListener('blur',()=>setTypingLock(false));
 
-function positionToolsPanel(){let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(!p||!f)return;let r=f.getBoundingClientRect();let pw=Math.min(230,window.innerWidth-32),ph=Math.min(p.offsetHeight||300,window.innerHeight*0.7);let left=Math.max(8,Math.min(window.innerWidth-pw-8,r.left+ r.width-pw));let top=r.top-ph-10;if(top<8)top=Math.min(window.innerHeight-ph-8,r.bottom+10);p.style.left=left+'px';p.style.top=top+'px';p.style.right='auto';p.style.bottom='auto';}
+function positionToolsPanel(){let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(!p||!f)return;let r=f.getBoundingClientRect();let z=zoomLevel||1;let pw=Math.min(230,window.innerWidth/z-32),ph=Math.min(p.offsetHeight||300,window.innerHeight/z*0.7);let fl=r.left/z,fw=r.width/z,ft=r.top/z,fb=r.bottom/z;let left=Math.max(8,Math.min(window.innerWidth/z-pw-8,fl+fw-pw));let top=ft-ph-10;if(top<8)top=Math.min(window.innerHeight/z-ph-8,fb+10);p.style.left=left+'px';p.style.top=top+'px';p.style.right='auto';p.style.bottom='auto';}
 document.addEventListener('click',e=>{let p=document.getElementById('toolsPanel'),f=document.getElementById('toolsFab');if(p&&!p.hidden&&!p.contains(e.target)&&e.target!==f&&!f.contains(e.target))p.hidden=true;});
 
 
@@ -122,7 +114,7 @@ document.querySelectorAll('[data-go="lesson"]').forEach(b=>b.addEventListener('c
 const FIREBASE_CONFIG={apiKey:'AIzaSyD4ndhoMVDbUJm8VbO_G5xYB6k3B5IDVCQ',authDomain:'catype-beaf8.firebaseapp.com',projectId:'catype-beaf8',storageBucket:'catype-beaf8.firebasestorage.app',messagingSenderId:'1075753464661',appId:'1:1075753464661:web:166dee1bd2da06848e35dc'};
 function setLoggedIn(user){let b=document.getElementById('googleLoginBtn'),o=document.getElementById('googleLogoutBtn');if(b)b.hidden=!!user;if(o)o.hidden=!user;let n=document.querySelector('.mini-profile b');if(n&&user)n.textContent=user.displayName||user.email||'Learner';let pc=document.querySelector('.profile-name');if(pc&&user)pc.textContent=(user.displayName||user.email||'Learner').split(' ')[0];}
 async function initGoogleLogin(){let b=document.getElementById('googleLoginBtn');if(!b)return;if(!FIREBASE_CONFIG.apiKey){b.addEventListener('click',()=>notify('Google login ke liye Firebase config chahiye — apna Firebase config bhejo, main laga dunga.'));return;}
-let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>{window._firebaseUser=u||null;setLoggedIn(u||null);});b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
+let a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';a.onload=()=>{let c=document.createElement('script');c.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';c.onload=()=>{firebase.initializeApp(FIREBASE_CONFIG);let auth=firebase.auth();auth.onAuthStateChanged(u=>{window._firebaseUser=u||null;setLoggedIn(u||null);});b.addEventListener('click',async()=>{let p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p);}catch(e){if(e&&e.code==='auth/popup-blocked'){notify('Popup blocked — please allow popups for this site, then try again.');}else if(e&&e.code==='auth/cancelled-popup-request'){}else{notify('Google sign-in did not complete. Please try again.');}}});let o=document.getElementById('googleLogoutBtn');if(o)o.addEventListener('click',async()=>{await auth.signOut();setLoggedIn(null);notify('Logged out');});};document.head.appendChild(c);};document.head.appendChild(a);}
 initGoogleLogin();
 
 /* ---- 42 lessons from lessons.json (6 levels) ---- */
@@ -171,12 +163,12 @@ function renderLessonPage() {
   if (!LESSON_DATA) { list.innerHTML = '<p class="muted">Lessons could not be loaded.</p>'; return; }
   list.innerHTML = LESSON_DATA.lessons.map(function (l) {
     let un = isLessonUnlocked(l); let st = lessonStarsFor(l.id);
-    return '<button class="lesson-item' + (curLesson && l.id === curLesson.id ? ' selected' : '') + '" data-lesson="' + l.id + '"' + (un ? '' : ' disabled') + '><span>' + String(l.order).padStart(2, '0') + '</span><b>' + escHtml(l.title) + '</b><i>' + (un ? (st ? '★'.repeat(st) : 'Open') : 'Locked') + '</i></button>';
+    return '<button class="lesson-item' + (curLesson && l.id === curLesson.id ? ' selected' : '') + '" data-lesson="' + l.id + '"><span>' + String(l.order).padStart(2, '0') + '</span><b>' + escHtml(l.title) + '</b><i>' + (un ? (st ? '★'.repeat(st) : 'Open') : 'Locked') + '</i></button>';
   }).join('');
   list.querySelectorAll('[data-lesson]').forEach(function (b) {
     b.addEventListener('click', function () {
       let l = LESSON_DATA.lessons.find(function (x) { return x.id === b.dataset.lesson; });
-      if (!isLessonUnlocked(l)) { notify('Pehle pichla lesson pass karo — 1 star chahiye.'); return; }
+      if (!isLessonUnlocked(l)) { notify('Complete the previous lesson to unlock this one — you need 1 star.'); return; }
       try { history.replaceState(null, '', 'lesson.html?lesson=' + l.id); } catch (e) {}
       loadLesson(l.id); markLessonSelected();
     });
@@ -215,7 +207,7 @@ function renderLessonDetail() {
   if (next) next.addEventListener('click', function () {
     let nx = LESSON_DATA.lessons.find(function (l) { return l.order === curLesson.order + 1; });
     if (!nx) { notify('Final exam complete — you are a master typist!'); return; }
-    if (!isLessonUnlocked(nx)) { notify('Pehle is lesson ko pass karo — 1 star chahiye.'); return; }
+    if (!isLessonUnlocked(nx)) { notify('Pass this lesson first — you need 1 star.'); return; }
     try { history.replaceState(null, '', 'lesson.html?lesson=' + nx.id); } catch (e) {}
     loadLesson(nx.id); markLessonSelected();
   });
@@ -269,10 +261,11 @@ function finishLessonDrill(wpm, acc) {
   try { saveSession({ typed: lessonAccepted, wpm: wpm, accuracy: acc }, 'Lesson ' + curLesson.id); } catch (e) {}
   let r = document.getElementById('lessonResult');
   if (r) r.innerHTML = '<div class="tip-box">✦ Drill complete — ' + wpm + ' WPM, ' + acc + '% accuracy. Stars: ' + (stars ? '★'.repeat(stars) : 'No star yet — pass needs ' + p.minWpm + ' WPM and ' + p.minAccuracy + '%. Try again!') + '</div>';
-  notify(stars ? 'Lesson passed — ' + stars + ' star' + (stars > 1 ? 's' : '') + '!' : 'Drill done — pass ke liye ' + p.minWpm + ' WPM aur ' + p.minAccuracy + '% chahiye.');
+  notify(stars ? 'Lesson passed — ' + stars + ' star' + (stars > 1 ? 's' : '') + '!' : 'Drill done — you need ' + p.minWpm + ' WPM and ' + p.minAccuracy + '% accuracy to pass. Try again!');
   updateLessonCounts(); renderLessonPage();
 }
 let _ssb=document.getElementById('showShortcutsBtn');if(_ssb)_ssb.addEventListener('click',toggleShortcutsHelp);
+let _tsh=document.getElementById('toolsShortcuts');if(_tsh)_tsh.addEventListener('click',()=>{document.getElementById('toolsPanel').hidden=true;toggleShortcutsHelp();});
 loadLessons();
 
 /* ---- My Account menu: profile chip (top right) and sidebar dots ---- */
@@ -283,7 +276,7 @@ function toggleAccountMenu(anchor){
   let name='Guest learner',email='Not signed in';
   try{let u=window._firebaseUser;if(u){name=u.displayName||'Learner';email=u.email||'';}}catch(e){}
   let mp=document.querySelector('.mini-profile b');if(mp&&mp.textContent&&mp.textContent!=='Guest learner')name=mp.textContent;
-  m.innerHTML='<b>'+name+'</b><small>'+email+'</small><a class="btn btn-primary full" href="progress.html">My progress</a><a class="btn btn-outline full" href="settings.html" style="color:#c2410c;border-color:#c2410c">Settings</a><button class="btn btn-outline full" id="accountGoogleBtn">Continue with Google</button>';
+  m.innerHTML='<b>'+name+'</b><small class="acct-email">'+email+'</small><a class="btn btn-primary full" href="progress.html">My progress</a><a class="btn btn-outline full" href="settings.html" style="color:#c2410c;border-color:#c2410c">Settings</a><button class="btn btn-outline full" id="accountGoogleBtn">Continue with Google</button>';
   document.body.appendChild(m);
   let r=anchor.getBoundingClientRect();
   m.style.left=Math.max(8,Math.min(window.innerWidth-238,r.right-230))+'px';
@@ -305,13 +298,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){let h=document.getElementById('shortcutsHelp');if(h){h.remove();return;}let am=document.getElementById('accountMenu');if(am){am.remove();return;}let p=document.getElementById('toolsPanel');if(p&&!p.hidden){p.hidden=true;return;}}
   if(isTypingTarget(e))return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
+  let _gd=document.getElementById('gameDemo');if(_gd&&!_gd.hidden&&typeof gameName!=='undefined'&&gameName!=='Word Sprint')return;
   let k=e.key;
   if(k==='?'){e.preventDefault();toggleShortcutsHelp();return;}
   if(k>='1'&&k<='9'){let pg=PAGE_ORDER[Number(k)-1];if(pg&&pg!==currentPageKey())go(pg);return;}
   if(k==='t'||k==='T'){let p=document.getElementById('toolsPanel');if(p){p.hidden=!p.hidden;if(!p.hidden)positionToolsPanel();}return;}
   if(k==='d'||k==='D'){let dm=document.getElementById('darkModeToggle');if(dm){dm.checked=!dm.checked;dm.dispatchEvent(new Event('change'));}else applyTheme(document.body.classList.contains('dark')?'light':'dark');return;}
   if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else requestAppFullscreen();return;}
-  if(k==='m'||k==='M'){showControls();setSidebar(!isSidebarOpen());return;}
+  if(k==='m'||k==='M'){let _w=isSidebarOpen();showControls();setSidebar(!_w);return;}
   if(k==='+'||k==='='){zoomLevel=Math.min(1.6,+(zoomLevel+.1).toFixed(2));applyZoom();return;}
   if(k==='-'){zoomLevel=Math.max(.7,+(zoomLevel-.1).toFixed(2));applyZoom();return;}
   if(k==='0'){zoomLevel=1;applyZoom();return;}
